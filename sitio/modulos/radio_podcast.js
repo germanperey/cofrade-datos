@@ -24,7 +24,9 @@ st.textContent=
 +'#cnMenu .cn-car-f svg{stroke-width:2.8}'
 +'#cnMenu .cn-car-dial{display:block;text-align:center;margin:-4px 0 12px;font:600 13px/1.3 var(--sans,system-ui,sans-serif);color:#8A6416;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(201,161,74,.6)}'
 // mosaico «Podcast», igual a los otros tres
-+'#cnMenu .cn-rap .cn-pod-btn{order:4;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:76px;margin:0;padding:10px 4px;border:1px solid rgba(201,161,74,.55);border-radius:16px;background:linear-gradient(180deg,var(--card,#fff) 0%,rgba(201,161,74,.10) 100%);color:var(--tinta);font:600 13.5px/1.2 var(--sans,system-ui,sans-serif);text-align:center;box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 8px 20px -14px rgba(11,31,58,.55);cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1),border-color .16s}'
+/* Regla 747 (Germán, 01-01-2027, 22:44): Podcast pasa al tercer mosaico, visible sin deslizar, y Radios al quinto */
++'#cnMenu .cn-rap .cn-radio-m>button{order:4!important}'
++'#cnMenu .cn-rap .cn-pod-btn{order:2!important;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:76px;margin:0;padding:10px 4px;border:1px solid rgba(201,161,74,.55);border-radius:16px;background:linear-gradient(180deg,var(--card,#fff) 0%,rgba(201,161,74,.10) 100%);color:var(--tinta);font:600 13.5px/1.2 var(--sans,system-ui,sans-serif);text-align:center;box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 8px 20px -14px rgba(11,31,58,.55);cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1),border-color .16s}'
 +'#cnMenu .cn-rap .cn-pod-btn:hover{transform:translateY(-1px);border-color:#C9A14A}#cnMenu .cn-rap .cn-pod-btn svg{width:26px;height:26px;color:#B8892B}'
 +'#cnMenu .cn-rap .cn-pod-btn[aria-pressed="true"]{border-color:#C9A14A;background:linear-gradient(180deg,rgba(226,190,106,.34),rgba(201,161,74,.18))}'
 // vista Podcast

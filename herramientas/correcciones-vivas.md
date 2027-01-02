@@ -3568,3 +3568,7 @@ Prueba: panoramas_traduccion_estable_745
 ## 746 · La cuña de Inbestu da su correo (01-01-2027)
 Germán (18:02): «en el Podcast, para las publicidades que hacen las voces, la publicidad de Inbestu debe indicar que el correo de contacto es contacto@inbestu.com». La última frase de la cuña decía «Contáctalos en cofrad.es»; ahora dice «Escríbeles a contacto@inbestu.com» (en inglés, «Write to them at contacto@inbestu.com»). `radio_cunas.para_voz` lo pronuncia «contacto arroba inbestu punto com» y «contacto at inbestu dot com». Al cambiar `datos/radio/cunas.json`, GitHub vuelve a grabar las cuñas solo.
 Prueba: inbestu_correo_746
+
+## 747 · Podcast antes que Radios en el Índice (01-01-2027)
+Germán (22:44): «Invierte la ubicación de "Radios" y "Podcast", para que los Podcast tengan mayor visibilidad». En la fila de mosaicos del Índice el orden queda Resumen, Escuchar, Podcast (visibles sin deslizar) y después Alertas y Radios. Solo cambia el orden visual (CSS order); las funciones y los textos para lectores de pantalla no cambian.
+Prueba: podcast_antes_que_radios_747
