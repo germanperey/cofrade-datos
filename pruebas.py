@@ -15104,6 +15104,22 @@ def brillo_en_secuencia_y_volver_751():
 
 PRUEBAS.append(brillo_en_secuencia_y_volver_751)
 
+
+def portada_amanecer_752():
+    """Regla 752: portada B2 en modo claro; el modo oscuro conserva el azul y los brillos siguen intactos."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "const AMANECER_REGLAS = " in w and "linear-gradient(180deg,#FEF6E6 0%,#FBEBCB 55%,#FAEBCD 100%)" in w
+    assert "html[data-theme=\"light\"]" in w and "@media not all and (prefers-color-scheme:dark){" in w and "html:not([data-theme=\"dark\"])" in w
+    assert "<style>${AMANECER_CSS}</style></section>" in w, "el estilo va al final de la portada"
+    assert "animation:cnGlow 2.6s ease-in-out infinite" in w and "animation:cnSecPlataGlow 7.2s linear infinite" in w, "los brillos no se tocan"
+    reglas = w[w.index("const AMANECER_REGLAS = "):w.index("const AMANECER_CSS")]
+    assert "animation" not in reglas, "la portada nueva no cambia ninguna animación"
+    assert "#8A6416" in reglas and "radial-gradient(700px 260px at 30% 92%" in reglas, "borde del botón y haz de luz hacia Leer Edición"
+    assert "AMANECER_CSS" in open("sitio/worker.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(portada_amanecer_752)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

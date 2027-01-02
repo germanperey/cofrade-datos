@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "389f18f076b9";
+const VERSION_SITIO = "adab1f1a3b15";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -16134,6 +16134,10 @@ function cintaIndicadores(p, h) {
   const l = it.join("");
   return `<div class="cnt" role="region" aria-label="Indicadores del día"><div class="cnt-pista"><div class="cnt-g">${l}</div><div class="cnt-g" aria-hidden="true" inert>${l}</div></div></div>`;
 }
+// Regla 752 (Germán, 02-01-2027, 08:08): portada «Amanecer ajustado» (piloto B2) en modo claro. El modo oscuro conserva el azul.
+// Solo cambian colores y fondo: los brillos, reflejos y animaciones de los botones (cnGlow, cnSecOro, cnSecPlata) quedan intactos.
+const AMANECER_REGLAS = `§ .lujo{background:radial-gradient(900px 420px at 88% 0%,rgba(255,255,255,.95) 0%,rgba(255,240,205,.55) 40%,transparent 72%),radial-gradient(700px 260px at 30% 92%,rgba(255,226,150,.5) 0%,transparent 70%),linear-gradient(180deg,#FEF6E6 0%,#FBEBCB 55%,#FAEBCD 100%);color:#0B1F3A;border-bottom:1px solid rgba(138,75,18,.22)}\n§ .lujo::before{background:linear-gradient(90deg,transparent 0,rgba(138,75,18,.25) 50%,transparent 100%) top/100% 1px no-repeat}\n§ .lujo .agua{opacity:.07}§ .lujo .kicker{color:#8A4B12}§ .lujo h1{color:#0B1F3A}§ .lujo h1 em{color:#8A4B12}§ .lujo .lede{color:#3D3A33}\n§ .lujo .cnl-n{color:#5A4A35}§ .lujo .cnl-n.ok{color:#1E6B34}§ .lujo .cnl-n.mal{color:#A12A1C}\n§ .lujo .cnl-f input[type=email]{background:#fff;border-color:rgba(138,75,18,.3)}\n§ .lujo .cnl-f .btn.plata{background:#0B1F3A;color:#FDF3DE;border:1px solid #0B1F3A;box-shadow:0 8px 20px -10px rgba(11,31,58,.6)}\n§ .lujo .btn.oro.cn-glow{border:1.5px solid #8A6416}\n§ .lujo .btn.claro{border-color:rgba(138,75,18,.55);color:#0B1F3A;background:rgba(255,255,255,.45)}§ .lujo .btn.claro:hover{background:rgba(255,255,255,.8)}\n§ .lujo a.btn.plata[href="/bienvenida"]{border:1px solid rgba(11,31,58,.28)}\n§ .lujo .sellos{color:#5A4A35}§ .lujo .sellos li::before{color:#8A6416}\n§ .lujo .pizarra{background:linear-gradient(180deg,#12305a,#0B1F3A);border-color:rgba(201,161,74,.45);box-shadow:0 30px 70px -30px rgba(11,31,58,.55)}\n§ .lujo .cnt{background:rgba(255,255,255,.6);border-bottom-color:rgba(138,75,18,.22)}§ .lujo .cnt-i{color:#3D3A33;border-right-color:rgba(138,75,18,.15)}§ .lujo .cnt-n{color:#8A4B12}\n§ .lujo .cnt-i b{color:#0B1F3A}§ .lujo .cnt-i:hover b,§ .lujo .cnt-i:focus-visible b{color:#000}§ .lujo .cnt-v{color:#5B6472}§ .lujo .cnt-v.sube{color:#1E7B3A}§ .lujo .cnt-v.baja{color:#B3261E}`;
+const AMANECER_CSS = AMANECER_REGLAS.replaceAll("§", 'html[data-theme="light"]') + "@media not all and (prefers-color-scheme:dark){" + AMANECER_REGLAS.replaceAll("§", 'html:not([data-theme="dark"])') + "}";
 const CINTA_CSS = `.cnt{position:relative;overflow:hidden;border-bottom:1px solid rgba(230,199,122,.16);background:rgba(4,12,26,.35);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .cnt-pista{display:flex;width:max-content;animation:cntMueve 46s linear infinite}.cnt:hover .cnt-pista,.cnt:focus-within .cnt-pista{animation-play-state:paused}
 .cnt-g{display:flex;flex:none}.cnt-i{display:inline-flex;align-items:baseline;gap:8px;padding:10px 22px;color:#E9E3D6;text-decoration:none;font:500 13.5px/1.2 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;border-right:1px solid rgba(230,199,122,.12)}
@@ -16366,7 +16370,7 @@ async function cuerpoPortada(ctx, env) {
 ${cajaLectores(env)}
 <div class="acciones"><a class="btn oro cn-glow" href="/edicion">Leer Edición${ultima === hoy ? " de hoy" : ""} →</a><a class="btn plata" href="/bienvenida">Datos para Turistas</a><a class="btn claro" href="#puente">Dashboard Financiero</a><a class="btn claro" href="/edicion?podcast=1">Podcast</a></div>
 <ul class="sellos"><li>${ultima ? (ultima === hoy ? "Edición de hoy publicada" : "Última edición: " + esc(fechaLarga(ultima))) : "Primera edición muy pronto"}</li><li>Cada dato con su fuente</li><li>Bienvenido a Chile, la joya del Pacífico, y un excelente país para invertir</li></ul></div>
-${piz || `<aside class="pizarra"><div class="piz-cab">Hoy · <span data-iso="${hoy}">${esc(fechaLarga(hoy))}</span></div><p style="margin:6px 0 0;color:#D8D2C4">${esc(estado)}</p></aside>`}</div></section>`;
+${piz || `<aside class="pizarra"><div class="piz-cab">Hoy · <span data-iso="${hoy}">${esc(fechaLarga(hoy))}</span></div><p style="margin:6px 0 0;color:#D8D2C4">${esc(estado)}</p></aside>`}</div><style>${AMANECER_CSS}</style></section>`;
   const cuerpo = `<style>${DIVIDENDO_CSS}</style>${bloqueDividendo(tasas, p)}${INSTALAR_HTML}<style>${LECTORES_CSS}</style>${EVENTOS_JS}${LECTORES_JS}
 ${vozPortada(ultima, hoy)}${idiomasPortada()}<style>${RSI_CSS}</style>${seccionRadiosPortada()}
 ${cintaConcurso()}${INVITA_PORTADA}
