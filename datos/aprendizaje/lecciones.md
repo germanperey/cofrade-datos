@@ -79,6 +79,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Sube siempre la prueba nueva en el mismo envío que el código correspondiente tras correr todas las pruebas. (vigila: Centinela de contenidos) · desde 2027-01-01
+  Comprobación: pytest con validación estricta de archivos descubiertos antes del despliegue.
 - REINCIDENCIA · Subir siempre las pruebas de pruebas.py en el mismo envío que el código correspondiente tras correr la suite completa. (vigila: Centinela de contenidos) · desde 2027-01-01
   Comprobación: pytest pruebas.py antes de hacer push en el repositorio.
 - REINCIDENCIA · Sube siempre las pruebas en el mismo envío que el código y ejecuta la suite completa antes de integrar. (vigila: Centinela de contenidos) · desde 2026-12-31
@@ -161,5 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Verificar saldo disponible en Exa antes de iniciar lotes masivos de búsqueda
 - Aplica acento fuerte en la é y muy leve en la á en las frases exclamativas configuradas. (vigila: Auditor de voces) · desde 2026-12-28
   Comprobación: Prueba sintética de espectro de audio que valide mayor amplitud en la vocal é.
-- Carga la pronunciación de la é y aporta calidez en la frase ¡Sé taánnntos!. (vigila: Auditor de voces) · desde 2026-12-28
-  Comprobación: Validación automatizada de tono y nivel de energía en la síntesis de ¡Sé taánnntos!.

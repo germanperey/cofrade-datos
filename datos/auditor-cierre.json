@@ -1,8 +1,8 @@
 {
  "fecha": "2027-01-01",
- "generado": "2027-01-01T10:27:20Z",
- "motor": "Gemini gemini-3.5-flash",
- "correcciones": 4,
+ "generado": "2027-01-02T02:56:07Z",
+ "motor": "Gemini gemini-flash-lite-latest",
+ "correcciones": 7,
  "reglas": [],
  "flujos_con_falla": [
   "Datos oficiales del día"
@@ -10,22 +10,26 @@
  "cronicos": [
   "Datos oficiales del día"
  ],
- "repetidas": 2,
+ "repetidas": 0,
  "fallas": 3,
- "sin_recuperar": [],
+ "sin_recuperar": [
+  "Datos oficiales del día",
+  "Datos oficiales del día",
+  "Datos oficiales del día"
+ ],
  "por_causa": {
   "prueba de pruebas.py que no calzó con el código": 3
  },
  "auditores": {
-  "Auditor de audios": "no corrió hoy",
+  "Auditor de audios": "bien",
   "Auditor de voces": "bien",
   "Revisión visual (GitHub)": "bien",
-  "Revisión visual (tarea de Claude 01:29)": "informe atrasado",
+  "Revisión visual (tarea de Claude 01:29)": "con avisos",
   "Centinela de contenidos": "bien",
   "Vigía del sitio": "bien",
   "Guardián de idiomas": "bien",
   "Semáforo del Panel (Agente reparador)": "con avisos"
  },
- "incidentes": 5,
+ "incidentes": 1,
  "lecciones_vigentes": 60
 }

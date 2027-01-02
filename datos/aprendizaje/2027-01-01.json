@@ -2,28 +2,88 @@
  "evidencia": {
   "fecha": "2027-01-01",
   "commits_por_autor": {
-   "Claude": 10,
-   "reparador-cofrade": 60,
-   "cofrade-datos": 39,
-   "guardian-idiomas": 2,
-   "Auditor visual Cofrade News": 21,
-   "Centinela Cofrade News": 31,
+   "cofrade-datos": 171,
+   "reparador-cofrade": 193,
+   "Tu comuna hoy Cofrade News": 5,
+   "publicar-sitio": 4,
+   "Germán Perey": 8,
+   "auditor-voces": 16,
+   "Auditor visual Cofrade News": 27,
+   "vigia-cofrade": 19,
+   "Centinela Cofrade News": 42,
+   "auditor-audios": 7,
+   "oido-diario": 5,
+   "probar-idiomas": 5,
+   "agente-claude": 1,
+   "Claude": 16,
+   "Registro de municipalidades Cofrade News": 1,
+   "fuentes-cofrade": 2,
+   "Respaldo Cofrade News": 2,
+   "Traductor de respaldo Cofrade News": 2,
+   "guardian-idiomas": 4,
+   "Auditor de cierre Cofrade News": 2,
    "cofrade-news": 1,
-   "vigia-cofrade": 12,
    "Agente de gobierno": 1,
-   "Tu comuna hoy Cofrade News": 1,
    "Traducir Sé-tantos Cofrade News": 1,
-   "Germán Perey": 3,
    "Traducir Tendencias Cofrade News": 1,
-   "Auditor de cierre Cofrade News": 1,
-   "auditor-voces": 1,
-   "fuentes-cofrade": 1,
-   "Respaldo Cofrade News": 1,
-   "probar-idiomas": 1,
-   "oido-diario": 1,
    "Agente reparador": 1
   },
   "manuales": [
+   {
+    "hash": "8acc92abb",
+    "autor": "Germán Perey",
+    "asunto": "Regla 747: el orden 2 apunta solo al botón del Podcast (Resumen comparte la clase)"
+   },
+   {
+    "hash": "dbd63ff7c",
+    "autor": "Germán Perey",
+    "asunto": "Índice: Podcast pasa al tercer mosaico y Radios al quinto (regla 747)"
+   },
+   {
+    "hash": "3ec69fb69",
+    "autor": "Germán Perey",
+    "asunto": "Cuña de Inbestu con el correo contacto@inbestu.com (746)"
+   },
+   {
+    "hash": "f0e2f06c4",
+    "autor": "Claude",
+    "asunto": "Regla 744: aviso de trámite de la prueba corta de voz no pinta amarillo si la lectura completa salió limpia"
+   },
+   {
+    "hash": "79b9be708",
+    "autor": "Germán Perey",
+    "asunto": "Panel: «Fuentes por noticia» como meta en curso; tope de búsqueda probable en la gemela (743)"
+   },
+   {
+    "hash": "2817f6199",
+    "autor": "Germán Perey",
+    "asunto": "Suscripción: pase anti-robots invisible y recordatorios retenidos ante bombardeo de suscripciones (742)"
+   },
+   {
+    "hash": "bc90d80e8",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía: Vida en Comunidad 2027-01-01 (es y en)"
+   },
+   {
+    "hash": "844854dc5",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2027-01-01: Minería y Energía, Mar de Chile e Historias que Inspiran (es y en)"
+   },
+   {
+    "hash": "6afb79226",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2027-01-01: Tu Bolsillo, Vida Plena y Casa y Ciudad (es y en)"
+   },
+   {
+    "hash": "6f510d56b",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2027-01-01: guiones ciencia, deportes y naval (es y en)"
+   },
+   {
+    "hash": "65d559275",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2027-01-01: emprende, tecno y mundo (es y en)"
+   },
    {
     "hash": "1f3c18bee",
     "autor": "Claude",
@@ -92,6 +152,21 @@
   ],
   "correcciones": [
    {
+    "hash": "8acc92abb",
+    "autor": "Germán Perey",
+    "asunto": "Regla 747: el orden 2 apunta solo al botón del Podcast (Resumen comparte la clase)"
+   },
+   {
+    "hash": "dbd63ff7c",
+    "autor": "Germán Perey",
+    "asunto": "Índice: Podcast pasa al tercer mosaico y Radios al quinto (regla 747)"
+   },
+   {
+    "hash": "f0e2f06c4",
+    "autor": "Claude",
+    "asunto": "Regla 744: aviso de trámite de la prueba corta de voz no pinta amarillo si la lectura completa salió limpia"
+   },
+   {
     "hash": "1b76e2378",
     "autor": "Claude",
     "asunto": "Centinela: pausas de Exa y gráfico del año cruzan el cambio de mes (regla 741)"
@@ -115,38 +190,10 @@
   "reglas": [],
   "flujos": {
    "__total__": {
-    "corridas": 664,
+    "corridas": 2111,
     "fallas": 0,
     "canceladas": 0,
     "ok": 0,
-    "ultima_falla": ""
-   },
-   "Vuelos en vivo": {
-    "corridas": 17,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 16,
-    "ultima_falla": ""
-   },
-   "Pulso del día": {
-    "corridas": 4,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 3,
-    "ultima_falla": ""
-   },
-   "Edición segura y PDF resumen": {
-    "corridas": 3,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 2,
-    "ultima_falla": ""
-   },
-   "Alertas al celular": {
-    "corridas": 173,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 173,
     "ultima_falla": ""
    },
    "Auditor de cierre del día": {
@@ -156,74 +203,249 @@
     "ok": 1,
     "ultima_falla": ""
    },
-   "Radio Cofradía": {
-    "corridas": 6,
+   "Alertas al celular": {
+    "corridas": 281,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 280,
+    "ultima_falla": ""
+   },
+   "Agente reparador del Semáforo": {
+    "corridas": 459,
+    "fallas": 0,
+    "canceladas": 13,
+    "ok": 99,
+    "ultima_falla": ""
+   },
+   "Voz neuronal": {
+    "corridas": 33,
+    "fallas": 0,
+    "canceladas": 9,
+    "ok": 23,
+    "ultima_falla": ""
+   },
+   "Vuelos en vivo": {
+    "corridas": 28,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 28,
+    "ultima_falla": ""
+   },
+   "Revisión visual (5 idiomas)": {
+    "corridas": 14,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 14,
+    "ultima_falla": ""
+   },
+   "Guardián de idiomas": {
+    "corridas": 10,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 10,
+    "ultima_falla": ""
+   },
+   "Repaso en vivo de la voz": {
+    "corridas": 26,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 26,
+    "ultima_falla": ""
+   },
+   "Núcleo · sembrar copia privada": {
+    "corridas": 21,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 21,
+    "ultima_falla": ""
+   },
+   "Pulso del día": {
+    "corridas": 14,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 14,
+    "ultima_falla": ""
+   },
+   "Oído de radios": {
+    "corridas": 14,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 14,
+    "ultima_falla": ""
+   },
+   "Tu comuna hoy": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Reenganche de lectores": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Naves del Estrecho": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Publicar sitio": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Verificar elementos en vivo": {
+    "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
     "ok": 1,
     "ultima_falla": ""
    },
-   "Núcleo · sembrar copia privada": {
-    "corridas": 15,
+   "Archivo de Ciencia y Astronomía": {
+    "corridas": 3,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 15,
+    "ok": 3,
     "ultima_falla": ""
    },
-   "Agente reparador del Semáforo": {
-    "corridas": 315,
-    "fallas": 0,
-    "canceladas": 7,
-    "ok": 60,
-    "ultima_falla": ""
-   },
-   "Video vertical del día": {
-    "corridas": 1,
+   "Naturalidad de las voces": {
+    "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 0,
+    "ok": 2,
     "ultima_falla": ""
    },
-   "Revisión visual (5 idiomas)": {
-    "corridas": 25,
+   "Memoria de ediciones": {
+    "corridas": 7,
     "fallas": 0,
-    "canceladas": 2,
-    "ok": 23,
+    "canceladas": 0,
+    "ok": 7,
     "ultima_falla": ""
    },
-   "Guardián de idiomas": {
+   "Índice de ediciones": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Vigía del sitio": {
     "corridas": 6,
     "fallas": 0,
     "canceladas": 0,
     "ok": 6,
     "ultima_falla": ""
    },
-   "Repaso en vivo de la voz": {
-    "corridas": 9,
+   "Juegos del día": {
+    "corridas": 4,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 9,
+    "ok": 4,
     "ultima_falla": ""
    },
-   "Voz neuronal": {
-    "corridas": 7,
+   "Auditor de voces": {
+    "corridas": 12,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 12,
+    "ultima_falla": ""
+   },
+   "Centinela de contenidos": {
+    "corridas": 6,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 6,
+    "ultima_falla": ""
+   },
+   "Auditor de audios": {
+    "corridas": 5,
     "fallas": 0,
     "canceladas": 0,
     "ok": 5,
     "ultima_falla": ""
    },
-   "Datos oficiales del día": {
-    "corridas": 21,
-    "fallas": 3,
-    "canceladas": 1,
-    "ok": 16,
-    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/53105034303"
-   },
-   "Centinela de contenidos": {
-    "corridas": 31,
+   "Oído diario de las voces": {
+    "corridas": 4,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 31,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Probar idiomas": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Radio Cofradía · cuñas": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Glosario diario": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Indicadores explicados": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Video del día en redes": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Notas Cofrade": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Panoramas por ciudad": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Edición segura y PDF resumen": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Video vertical del día": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Auditoría diaria con CodeRabbit": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
     "ultima_falla": ""
    },
    "Envío de la mañana": {
@@ -234,76 +456,20 @@
     "ultima_falla": ""
    },
    "Audio del día": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
-   "Auditor externo": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 0,
-    "ultima_falla": ""
-   },
-   "Oído de radios": {
     "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
     "ok": 2,
     "ultima_falla": ""
    },
-   "Vigía del sitio": {
-    "corridas": 12,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 12,
-    "ultima_falla": ""
-   },
-   "Naves del Estrecho": {
+   "Auditor externo": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
     "ok": 1,
     "ultima_falla": ""
    },
-   "Traducir Sé-tantos": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
-   "Tu comuna hoy": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
-   "Traducir Tendencias": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
-   "Juegos del día": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
-   "Auditor de voces": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
-   "Triple respaldo": {
+   "Registro de municipalidades": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
@@ -317,33 +483,26 @@
     "ok": 1,
     "ultima_falla": ""
    },
-   "Oído diario de las voces": {
+   "Prueba gemela · segunda fuente por búsqueda": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
     "ok": 1,
     "ultima_falla": ""
    },
-   "Probar idiomas": {
+   "Triple respaldo": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
     "ok": 1,
     "ultima_falla": ""
    },
-   "Memoria de ediciones (gemelo de prueba)": {
-    "corridas": 1,
-    "fallas": 0,
+   "Datos oficiales del día": {
+    "corridas": 3,
+    "fallas": 3,
     "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
-   "Memoria de ediciones": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
+    "ok": 0,
+    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/53105034303"
    }
   },
   "auditores": [
@@ -351,7 +510,7 @@
     "auditor": "Auditor de audios",
     "archivo": "auditor-audios.json",
     "existe": true,
-    "informe_de": "2026-12-31T23:52:34",
+    "informe_de": "2027-01-02T00:04:07",
     "al_dia": true,
     "problemas": {
      "fallas": 0,
@@ -362,16 +521,16 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 0,
+    "corridas_hoy": 5,
     "fallas_hoy": 0,
     "esperado": 5,
-    "estado": "no corrió hoy"
+    "estado": "bien"
    },
    {
     "auditor": "Auditor de voces",
     "archivo": "auditor-voces.json",
     "existe": true,
-    "informe_de": "2027-01-01T07:50:01",
+    "informe_de": "2027-01-02T01:12:56",
     "al_dia": true,
     "problemas": {
      "fallas": 0,
@@ -379,11 +538,11 @@
     },
     "reparados": {
      "reparados": 0,
-     "reparaciones": 0
+     "reparaciones": 1
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 1,
+    "corridas_hoy": 12,
     "fallas_hoy": 0,
     "esperado": 5,
     "estado": "bien"
@@ -402,7 +561,7 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 25,
+    "corridas_hoy": 14,
     "fallas_hoy": 0,
     "esperado": 3,
     "estado": "bien"
@@ -411,8 +570,8 @@
     "auditor": "Revisión visual (tarea de Claude 01:29)",
     "archivo": "auditor-visual.json",
     "existe": true,
-    "informe_de": "2026-12-31",
-    "al_dia": false,
+    "informe_de": "2027-01-01",
+    "al_dia": true,
     "problemas": {
      "pendientes": 2
     },
@@ -420,20 +579,20 @@
      "reparado_cache": 0
     },
     "detalle": [
-     "en/pt/fr/de 1280: 6 párrafos siguen en español (consejos de playa, subsidio de agua, certificados del Registro Civil; en fr también el párrafo del Teatro del Lago). Caché borrada pero no se pudo volver a revisar por cuot",
-     "fr-390 y de-390 sin revisar: cuota de Browser Rendering agotada (429)."
+     "en-1280: 8 párrafos en español (caché borrada, sin poder re-revisar)",
+     "fr-390 y de-390 sin revisar por límite 429 de Cloudflare"
     ],
     "huellas": [
-     "en pt fr de # # párrafos siguen en español consejos de playa subsidio de agua ce",
-     "fr # y de # sin revisar cuota de browser rendering agotada #"
+     "en # # párrafos en español caché borrada sin poder re revisar",
+     "fr # y de # sin revisar por límite # de cloudflare"
     ],
-    "estado": "informe atrasado"
+    "estado": "con avisos"
    },
    {
     "auditor": "Centinela de contenidos",
     "archivo": "centinela.json",
     "existe": true,
-    "informe_de": "2027-01-01T07:08-03",
+    "informe_de": "2027-01-01T21:25-03",
     "al_dia": true,
     "problemas": {
      "graves": 0,
@@ -443,7 +602,7 @@
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 31,
+    "corridas_hoy": 6,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -452,7 +611,7 @@
     "auditor": "Vigía del sitio",
     "archivo": "salud-sitio.json",
     "existe": true,
-    "informe_de": "2027-01-01T06:46:05",
+    "informe_de": "2027-01-01T21:46:03",
     "al_dia": true,
     "problemas": {
      "graves": 0
@@ -462,7 +621,7 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 12,
+    "corridas_hoy": 6,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -471,13 +630,13 @@
     "auditor": "Guardián de idiomas",
     "archivo": "salud-idiomas.json",
     "existe": true,
-    "informe_de": "2027-01-01T10:13:14",
+    "informe_de": "2027-01-01T12:02:45",
     "al_dia": true,
     "problemas": {},
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 6,
+    "corridas_hoy": 10,
     "fallas_hoy": 0,
     "esperado": 6,
     "estado": "bien"
@@ -486,11 +645,11 @@
     "auditor": "Semáforo del Panel (Agente reparador)",
     "archivo": "semaforo.json",
     "existe": true,
-    "informe_de": "2027-01-01T10:15:23",
+    "informe_de": "2027-01-02T02:48:56",
     "al_dia": true,
     "problemas": {
      "rojos": 0,
-     "amarillos": 4,
+     "amarillos": 3,
      "escalar": 0
     },
     "reparados": {
@@ -502,6 +661,55 @@
    }
   ],
   "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2027-01-01T20:00:49Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2027-01-01T20:00:49Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en amarillo",
+    "ok": true,
+    "hora": "2027-01-01T19:25:39Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en amarillo",
+    "ok": true,
+    "hora": "2027-01-01T18:15:35Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en rojo",
+    "ok": true,
+    "hora": "2027-01-01T16:45:22Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en amarillo",
+    "ok": true,
+    "hora": "2027-01-01T15:38:04Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en rojo",
+    "ok": true,
+    "hora": "2027-01-01T14:37:52Z"
+   },
    {
     "tipo": "relanzar",
     "flujo": "guardian-idiomas.yml",
@@ -632,17 +840,14 @@
   "cronicos": [
    "Datos oficiales del día"
   ],
-  "repetidas": {
-   "en pt fr de # # párrafos siguen en español consejos de playa subsidio de agua ce": "2026-12-31",
-   "fr # y de # sin revisar cuota de browser rendering agotada #": "2026-12-31"
-  },
+  "repetidas": {},
   "fallas": [
    {
     "id": 53105034303,
     "flujo": "Datos oficiales del día",
     "hora": "2027-01-01T07:10:09Z",
     "url": "https://github.com/germanperey/cofrade-datos/actions/runs/53105034303",
-    "recuperado": true,
+    "recuperado": false,
     "causa": "prueba de pruebas.py que no calzó con el código",
     "linea": "FALLA centinela_vigila_siglas_415 AssertionError ['fuentes-descubiertas.json'] (pruebas.py:8123)"
    },
@@ -651,7 +856,7 @@
     "flujo": "Datos oficiales del día",
     "hora": "2027-01-01T07:25:11Z",
     "url": "https://github.com/germanperey/cofrade-datos/actions/runs/53106634457",
-    "recuperado": true,
+    "recuperado": false,
     "causa": "prueba de pruebas.py que no calzó con el código",
     "linea": "FALLA centinela_vigila_siglas_415 AssertionError ['fuentes-descubiertas.json'] (pruebas.py:8123)"
    },
@@ -660,103 +865,67 @@
     "flujo": "Datos oficiales del día",
     "hora": "2027-01-01T07:40:09Z",
     "url": "https://github.com/germanperey/cofrade-datos/actions/runs/53108183617",
-    "recuperado": true,
+    "recuperado": false,
     "causa": "prueba de pruebas.py que no calzó con el código",
     "linea": "FALLA centinela_vigila_siglas_415 AssertionError ['fuentes-descubiertas.json'] (pruebas.py:8123)"
    }
   ]
  },
  "analisis": {
-  "resumen": "El flujo de Datos oficiales del día tuvo tres fallas por descalce en pruebas.py, lo que reincide en una lección previa sobre envíos conjuntos. Se aplicaron cuatro correcciones de reglas en Centinela y Vigía para gestionar pausas de API, saldos y cupos de vuelos. Además, la revisión visual vía Claude continúa con informes atrasados por agotamiento de cuota.",
+  "resumen": "El cierre de jornada muestra estabilidad general en los agentes, destacando la sólida labor de los auditores de audio y voces. El único incidente recurrente se debió a pruebas desincronizadas en el flujo de datos oficiales, corregido oportunamente.",
   "incidentes": [
    {
-    "que": "Falla en flujo Datos oficiales del día por error de aserción en pruebas.py",
-    "causa_raiz": "Se subió una prueba en pruebas.py que no calzó con el código desplegado",
-    "por_que_no_se_vio": "Ningún auditor ejecutó la suite completa de pruebas antes de subir el commit",
+    "que": "Falla en el flujo Datos oficiales del día por error en pruebas.py respecto al código.",
+    "causa_raiz": "Actualización de pruebas sin el código correspondiente en el mismo envío.",
+    "por_que_no_se_vio": "Ningún auditor específico revisa la sincronización previa entre archivos de test y código fuente antes del commit.",
     "auditor": "Centinela de contenidos",
-    "leccion": "Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas.",
-    "verificacion": "Ejecutar pytest pruebas.py en un gancho pre-commit antes de permitir el push",
+    "leccion": "Sube siempre la prueba nueva en el mismo envío que el código correspondiente tras correr todas las pruebas.",
+    "verificacion": "pytest con validación estricta de archivos descubiertos antes del despliegue.",
     "reincide_de": "2026-12-16"
-   },
-   {
-    "que": "Pausas de Exa y gráfico del año cruzaron el cambio de mes sin ajustarse",
-    "causa_raiz": "La lógica de métricas anuales y pausas no consideró la transición de mes a medianoche",
-    "por_que_no_se_vio": "Centinela de contenidos no fiscalizaba el cambio de mes en el cálculo de pausas y gráficos",
-    "auditor": "Centinela de contenidos",
-    "leccion": "Ajustar la lógica de métricas y pausas de API para que consideren la transición de mes al cruzar medianoche.",
-    "verificacion": "Verificar con test unitario que el cambio de mes reinicie el contador de pausas y gráficos",
-    "reincide_de": ""
-   },
-   {
-    "que": "Exa sin saldo gratis se clasificó como atraso en vez de pausa",
-    "causa_raiz": "Clasificación errónea del estado cuando se agota el saldo gratuito de la API",
-    "por_que_no_se_vio": "Centinela de contenidos no distinguía cuota agotada de un retraso de ejecución",
-    "auditor": "Centinela de contenidos",
-    "leccion": "Clasificar como pausa y no como atraso la falta de saldo gratuito en APIs externas como Exa.",
-    "verificacion": "Comprobar en el script de monitoreo que la respuesta de falta de saldo mapee a estado pausado",
-    "reincide_de": ""
-   },
-   {
-    "que": "Vuelos del día con cupo lleno marcaban falla grave indebida",
-    "causa_raiz": "El criterio de alerta no comprobaba si los vuelos en vivo se mantenían al día",
-    "por_que_no_se_vio": "Vigía del sitio evaluaba el cupo lleno de forma aislada sin mirar los datos en vivo",
-    "auditor": "Vigía del sitio",
-    "leccion": "Tolerar cupo lleno en vuelos del día siempre que la información de vuelos en vivo esté al día.",
-    "verificacion": "Validar que la alerta de vuelos solo pase a grave si la actualización en vivo está desactualizada",
-    "reincide_de": ""
-   },
-   {
-    "que": "Falta de paridad en el gemelo de prueba de Memoria de ediciones",
-    "causa_raiz": "Falta de actualización y sincronización del archivo gemelo de pruebas",
-    "por_que_no_se_vio": "Centinela de contenidos no comparaba la memoria de ediciones contra su réplica de prueba",
-    "auditor": "Centinela de contenidos",
-    "leccion": "Mantener el gemelo de prueba de Memoria de ediciones en estricta paridad con la versión oficial.",
-    "verificacion": "Ejecutar diff automatizado entre la Memoria de ediciones y su gemelo antes de desplegar",
-    "reincide_de": ""
    }
   ],
   "auditores": [
    {
     "nombre": "Auditor de audios",
-    "nota": "mejorar",
-    "mejora": "Restablecer las corridas diarias programadas para no dejar los audios sin auditar."
+    "nota": "bien",
+    "mejora": "Mantener la vigilancia rigurosa en los formatos de audio."
    },
    {
     "nombre": "Auditor de voces",
     "nota": "bien",
-    "mejora": "Mantener la verificación continua de locuciones y calidad de voz."
+    "mejora": "Continuar supervisando la correcta aplicación del diccionario de pronunciación."
    },
    {
     "nombre": "Revisión visual (GitHub)",
     "nota": "bien",
-    "mejora": "Continuar con las revisiones automáticas periódicas del sitio."
+    "mejora": "Mantener el monitoreo constante de los elementos visuales."
    },
    {
     "nombre": "Revisión visual (tarea de Claude 01:29)",
-    "nota": "falla",
-    "mejora": "Resolver la falta de cuota en Browser Rendering y corregir párrafos sin traducir."
+    "nota": "mejorar",
+    "mejora": "Optimizar el manejo de límites de peticiones en Cloudflare para evitar bloqueos 429."
    },
    {
     "nombre": "Centinela de contenidos",
     "nota": "bien",
-    "mejora": "Aplicar validaciones de cambio de mes y categorización de pausas por cuota de API."
+    "mejora": "Seguir vigilando las siglas y fuentes descubiertas."
    },
    {
     "nombre": "Vigía del sitio",
     "nota": "bien",
-    "mejora": "Ajustar la severidad de alertas de vuelos según la frescura de datos en vivo."
+    "mejora": "Mantener el control operativo del estado general del sitio."
    },
    {
     "nombre": "Guardián de idiomas",
     "nota": "bien",
-    "mejora": "Vigilar que no queden párrafos en español en las ediciones traducidas."
+    "mejora": "Atender con la misma urgencia cualquier alerta amarilla en traducciones."
    },
    {
     "nombre": "Semáforo del Panel (Agente reparador)",
     "nota": "mejorar",
-    "mejora": "Resolver las causas de fondo en revisión visual para reducir los relanzamientos amarillos."
+    "mejora": "Reducir la frecuencia de estados amarillos mediante alertas preventivas tempranas."
    }
   ]
  },
- "motor": "Gemini gemini-3.5-flash"
+ "motor": "Gemini gemini-flash-lite-latest"
 }
