@@ -16,6 +16,10 @@ on:
         description: "Fecha AAAA-MM-DD (vacío = hoy en Chile)"
         required: false
         default: ""
+      version:
+        description: "1 = búsqueda de la regla 725 · 2 = regla 762 (más buscadores y reintentos)"
+        required: false
+        default: "2"
 permissions:
   contents: read
 jobs:
@@ -36,6 +40,8 @@ jobs:
           CN_BUSQUEDA_TOPE: ${{ github.event.inputs.tope }}
           CN_BUSQUEDA_SEG: ${{ github.event.inputs.segundos }}
           CN_BUSCAR_FUENTES: "1"
+          CN_VERSION: ${{ github.event.inputs.version }}
+          CN_DIAG: "1"
         run: |
           F="${CN_FECHA}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
           git fetch -q origin ediciones --depth 1
@@ -45,7 +51,7 @@ jobs:
           sys.path.insert(0, "herramientas")
           import ajustes_dia as A
           h = open("/tmp/ed.html", encoding="utf-8").read()
-          def contar(x):
+          def contar(x, por=None):
               t = d = 0
               for sec in A.SECS_FUENTES:
                   m = re.search(r'(<section class="sec[^"]*" id="%s">)(.*?)(</section>)' % re.escape(sec), x, re.S)
@@ -53,12 +59,24 @@ jobs:
                       continue
                   it = re.findall(r"<li><strong>.*?</li>", m.group(2), re.S)
                   t += len(it)
-                  d += sum(1 for y in it if 'class="f2"' in y or 'class="tambien"' in y)
+                  k = sum(1 for y in it if 'class="f2"' in y or 'class="tambien"' in y)
+                  d += k
+                  if por is not None and it:
+                      por[sec] = f"{k}/{len(it)}"
               return t, d
           t0 = time.time()
-          antes = contar(h)
-          h2, c = A.fuentes_buscadas(h)
-          despues = contar(h2)
+          import os
+          p1, p2 = {}, {}
+          antes = contar(h, p1)
+          if os.environ.get("CN_VERSION", "2") == "2":
+              A._google_permitido(A._google_rss("prueba"))
+              print("GEMELA Google Noticias permitido por robots.txt:", bool(A._ROBOTS_GN.get("ok")))
+              h2, c = A.fuentes_buscadas_v2(h)
+          else:
+              h2, c = A.fuentes_buscadas(h)
+          despues = contar(h2, p2)
+          print("GEMELA por sección antes:", p1)
+          print("GEMELA por sección después:", p2)
           print(f"GEMELA antes: {antes[1]} de {antes[0]} noticias con 2 o más medios")
           print(f"GEMELA después: {despues[1]} de {despues[0]} ({time.time() - t0:.0f} s, {len(c)} sumadas)")
           for x in c:

@@ -50,6 +50,7 @@ jobs:
         env:
           CN_FECHA: ${{ github.event.inputs.fecha }}
           CN_BUSCAR_FUENTES: "1"   # regla 725: segunda fuente por búsqueda (gemela del 31-12 a las 08:59: de 15 a 22 de 72 noticias)
+          CN_FUENTES_V2: "1"   # regla 762: gemela del 02-01 a las 11:45, de 29 a 37 de 86 noticias (13 s), sin notas ajenas
         run: |
           F="${CN_FECHA}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
           echo "fecha=$F" >> "$GITHUB_OUTPUT"

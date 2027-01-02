@@ -1,0 +1,63 @@
+name: Piloto de conductoras (voz limpia)
+# 02-01-2027 · Germán (12:09): en el piloto dentro del programa «todas las voces sonaban exactamente igual a Lorenzo con Paloma».
+# Causa: en el trozo hablaba casi siempre Lorenzo, la conductora tenía frases cortas y todas pasaban por el mismo sonido de estudio,
+# que las empareja. Este piloto graba a cada conductora SOLA, con el mismo texto, sin retoques, y cada una se presenta por su nombre
+# al empezar, para que la diferencia se oiga de inmediato. No toca la radio ni el sitio: los MP3 quedan en el release «radio-demo».
+on:
+  workflow_dispatch:
+    inputs:
+      voces:
+        description: "Nombre=voz separados por coma"
+        required: false
+        default: "Paloma=es-US-PalomaNeural,Salome=es-CO-SalomeNeural,Elvira=es-ES-ElviraNeural,Catalina=es-CL-CatalinaNeural"
+      ritmo:
+        description: "Velocidad igual para todas (ej. +5%)"
+        required: false
+        default: "+5%"
+permissions:
+  contents: write
+jobs:
+  grabar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
+        with:
+          python-version: "3.11"
+      - name: Herramientas
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install --quiet "edge-tts>=7.4,<8"
+      - name: Grabar cada conductora sola
+        env:
+          CN_VOCES: ${{ inputs.voces }}
+          CN_RITMO: ${{ inputs.ritmo }}
+        run: |
+          mkdir -p /tmp/out
+          python3 - <<'PY'
+          import asyncio, os, subprocess
+          import edge_tts
+          TEXTO = ("¡Hola, hola! Soy {n}, y te acompaño hoy en Tu Bolsillo, de Cofrade News. Empezamos con una buena noticia para la "
+                   "casa: desde enero, la cuenta de la luz baja en promedio cuatro coma seis por ciento, aunque en tres regiones del sur "
+                   "va a subir. ¿Y sabes qué más? Tottus anunció que renueva sus supermercados en Chile con una inversión de cincuenta "
+                   "millones de dólares. Así que, si vas a comprar este fin de semana, quizás encuentres tu local con otra cara. "
+                   "Bueno, quédate conmigo, que todavía hay mucho más que contarte.")
+          ritmo = os.environ.get("CN_RITMO") or "+5%"
+          for par in os.environ["CN_VOCES"].split(","):
+              nombre, voz = [x.strip() for x in par.split("=")]
+              n = {"Salome": "Salomé"}.get(nombre, nombre)
+              ruta = f"/tmp/out/conductora-{nombre}.mp3"
+              asyncio.run(edge_tts.Communicate(TEXTO.format(n=n), voz, rate=ritmo).save(ruta))
+              d = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", ruta], capture_output=True, text=True).stdout.strip()
+              print(f"{nombre}: {voz} · {d} s · {os.path.getsize(ruta)} bytes")
+          PY
+          ls -la /tmp/out
+      - name: Subir
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view radio-demo >/dev/null 2>&1 || gh release create radio-demo --title "Radio Cofradía · demo de voces" --notes "Muestras de voces para elegir."
+          gh release upload radio-demo /tmp/out/*.mp3 --clobber

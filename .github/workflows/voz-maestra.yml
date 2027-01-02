@@ -1,0 +1,82 @@
+name: Voz maestra
+# Regla 760 (02-01-2027): la voz pagada del Resumen (Google Gemini, Sulafat) enseña a las voces gratis del Podcast y del lector.
+# Analiza palabra por palabra los 5 resúmenes del día (ritmo, pausas por signo, melodía, acento, alargamientos, volumen), hace decir
+# el mismo texto a las voces del Podcast y a todas las voces gratis en español, las compara y prueba una receta. No pide nada nuevo
+# a Gemini: usa el audio que ya se hizo. Guarda datos/voz-maestra.json y sube los audios piloto a la publicación voz-maestra-AAAA-MM-DD.
+on:
+  schedule:
+    - cron: "5 14 * * *"   # 11:05 de Chile: el Resumen ya está hecho y el Oído diario (12:20) alcanza a usar sus palabras
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha AAAA-MM-DD (vacío = hoy en Chile)"
+        required: false
+        default: ""
+      rapido:
+        description: "1 = solo las voces del Podcast (sin el concurso de todas las voces)"
+        required: false
+        default: "0"
+permissions:
+  contents: write
+concurrency:
+  group: voz-maestra
+  cancel-in-progress: false
+jobs:
+  analizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          persist-credentials: true
+      - uses: ./.github/actions/nucleo   # regla 462: completa el núcleo privado (sin pisar nada del público)
+        with:
+          token: ${{ secrets.NUCLEO_TOKEN }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1   # v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830   # v4
+        with:
+          path: |
+            ~/.cache/torch
+            ~/.cache/huggingface
+          key: voz-maestra-v1
+      - name: Programas
+        run: |
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet numpy soundfile praat-parselmouth "edge-tts>=6.1,<8" "faster-whisper>=1.0,<2" requests
+      - name: Bajar los resúmenes del día
+        env:
+          CN_FECHA: ${{ github.event.inputs.fecha }}
+        run: |
+          F="${CN_FECHA}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
+          echo "F=$F" >> "$GITHUB_ENV"
+          mkdir -p /tmp/vm && cd /tmp/vm
+          git -C "$GITHUB_WORKSPACE" fetch -q origin audio --depth 1
+          for f in $(git -C "$GITHUB_WORKSPACE" ls-tree --name-only origin/audio | grep -E "^Cofrade-News-$F-resumen(-[a-z]{2})?\.(mp3|json)$"); do
+            git -C "$GITHUB_WORKSPACE" show "origin/audio:$f" > "$f"
+          done
+          ls -la
+      - name: Analizar
+        env:
+          CN_RAPIDO: ${{ github.event.inputs.rapido }}
+        run: |
+          R=""; [ "${CN_RAPIDO}" = "1" ] && R="--rapido"
+          python3 herramientas/voz_maestra.py analizar --fecha "$F" --carpeta /tmp/vm $R
+      - name: Subir los audios piloto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls /tmp/vm/pilotos/*.mp3 >/dev/null 2>&1 || { echo "Sin pilotos hoy"; exit 0; }
+          T="voz-maestra-$F"
+          gh release view "$T" >/dev/null 2>&1 || gh release create "$T" --title "Voz maestra · $F" --notes "La voz pagada del Resumen (0) frente a las voces gratis como suenan hoy (2 y 4) y con la receta (1 y 3). Regla 760."
+          gh release upload "$T" /tmp/vm/pilotos/*.mp3 --clobber
+      - name: Guardar
+        run: |
+          git config user.name "cofrade-datos"; git config user.email "actions@users.noreply.github.com"
+          git add datos/voz-maestra.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Voz maestra $F"
+          ok=0; for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 8; done
+          [ "$ok" = 1 ] || { echo "::error::No se pudo guardar la voz maestra"; exit 1; }
