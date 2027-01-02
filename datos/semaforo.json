@@ -1,5 +1,5 @@
 {
- "generado": "2027-01-02T14:55:24Z",
+ "generado": "2027-01-02T15:00:30Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 3,
@@ -77,19 +77,20 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "28 % del cupo gratis diario de lecturas (1.422.299 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 56 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "28 % del cupo gratis diario de lecturas (1.424.301 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 39 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "1 idioma con la voz incompleta: fr: solo 1064 de 1161 frases de hoy están grabadas (92 %): la edición cambió; sin la voz grabada: «Prévisions de croissance au Chili pour les 4 prochaines années.» · 🔧 En reparación automática desde las 11:00; si sigue así, el Agente de Claude busca la causa y la corr",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2027-01-02T15:00:30Z"
   }
  ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Centinela",
@@ -108,7 +109,7 @@
   },
   {
    "luz": "Auditor de voces",
-   "desde": "2027-01-02T14:00:29Z",
+   "desde": "2027-01-02T15:00:30Z",
    "flujos": [
     "auditor-voces.yml"
    ]
