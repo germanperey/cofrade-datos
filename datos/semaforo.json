@@ -1,24 +1,25 @@
 {
- "generado": "2027-01-02T14:00:29Z",
+ "generado": "2027-01-02T14:10:25Z",
  "estado": "r",
  "rojos": 1,
- "amarillos": 3,
+ "amarillos": 4,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 09:46; 0 correcciones automáticas."
+   "detalle": "Revisada a las 11:07; 11 correcciones automáticas."
   },
   {
    "nombre": "Fuentes por noticia",
    "estado": "a",
-   "detalle": "29 de 86 noticias (34 %) con dos o más medios · 229 fuentes sanas en el directorio. Desde el 31-12-2026: -4 puntos y +11 fuentes. · 📈 Meta en curso (verde desde 60 %): sube con el buscador diario de fuentes y la búsqueda de un segundo medio en cada edición.",
+   "detalle": "37 de 86 noticias (43 %) con dos o más medios · 229 fuentes sanas en el directorio. Desde el 31-12-2026: +5 puntos y +11 fuentes. · 📈 Meta en curso (verde desde 60 %): sube con el buscador diario de fuentes y la búsqueda de un segundo medio en cada edición.",
    "reparando": false
   },
   {
    "nombre": "Centinela",
-   "estado": "v",
-   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
+   "estado": "a",
+   "detalle": "1 avisos menores (sin fallas graves). · 🔧 En reparación automática desde las 10:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Vigía del sitio",
@@ -38,7 +39,7 @@
   {
    "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "2 idiomas con la voz incompleta: fr: 1 frases con la voz del aparato en la lectura completa (ej.: L'état-major ukrainien a également fait état de 44 blessés ; Moscou a ) · de: 3 frases con la voz del aparato en la lectura completa (ej.: Kast im gleichen Zeitraum: 3 von 8 (38 Prozent seiner 8 Leitverspreche) · 🔧 En reparación automática desde las 09:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "1 idioma con la voz incompleta: es: 50 frases con la voz del aparato en la lectura completa (ej.: Hoy no hay escalas de cruceros ni naves informadas en las fuentes públ) · 🔧 En reparación automática desde las 11:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -77,19 +78,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "27 % del cupo gratis diario de lecturas (1.358.206 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 72 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "27 % del cupo gratis diario de lecturas (1.366.386 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 67 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
-   "ok": true,
-   "hora": "2027-01-02T14:00:29Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
