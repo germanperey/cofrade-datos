@@ -15219,6 +15219,44 @@ def vigia_portada_nueva_759():
 
 PRUEBAS.append(vigia_portada_nueva_759)
 
+def voz_maestra_760():
+    """Regla 760: la voz maestra (Gemini) enseña a las gratis. Sílabas y acento del español, alineación con cifras, topes de la
+    receta, memoria de 7 días y el puente al Oído diario."""
+    import importlib
+    RAIZ = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
+    V = importlib.import_module("voz_maestra")
+    for w, e in (("teléfono", 3), ("Chile", 2), ("ciudad", 1), ("país", 1), ("Teherán", 1), ("USM", None), ("hoy", None)):
+        assert V.tonica_esperada(w) == e, (w, V.tonica_esperada(w))
+    assert V.silabas("aéreo") == 4 and V.silabas("ciudad") == 2
+    tk = V.tokens("En economía: Expertos, dos caminos. ¿Sí?")
+    assert tk[1] == ("economía", "dos_puntos") and tk[2] == ("Expertos", "coma") and tk[-1] == ("Sí", "pregunta"), tk
+    g = V.tokens("Veintiocho millones de dólares. Chao.")
+    f = V.alinear(g, [("28", 0, .4), ("millones", .4, .8), ("de", .8, .9), ("dólares.", .9, 1.4), ("Chao.", 1.9, 2.2)], "es")
+    assert f[0]["oida"] and f[0]["ini"] == 0 and all(x["ini"] is not None for x in f), f
+    f = V.alinear(V.tokens("uno dos tres cuatro"), [("uno", 0, .3), ("cuatro", 1.5, 1.9)], "es")
+    assert not f[1]["oida"] and f[0]["fin"] <= f[1]["ini"] < f[2]["ini"] < f[3]["ini"], f   # interpoladas en orden
+    m = {"silabas_por_seg": 6.0, "melodia_st": 10.0, "pausas": {"coma": {"mediana": .2, "n": 5}, "sin_signo": {"mediana": .03, "n": 90}}}
+    r = V.receta(m, {"silabas_por_seg": 3.0, "melodia_st": 4.0}, 9, 12)
+    assert r["rate"] == 24 and r["melodia"] == 1.45 and r["pausas"] == {"coma": .2} and r["pitch"] == 12, r   # topes ±15 y 1,45
+    with tempfile.TemporaryDirectory() as d:
+        ruta = os.path.join(d, "vm.json")
+        for k in range(9):
+            V.guardar({"fecha": f"2027-01-{k+1:02d}", "maestra": {"es": {"silabas_por_seg": 5 + k, "pausas": {"coma": {"mediana": .1 * k}}}},
+                       "alumnas": [], "para_el_oido": ["Kauel"]}, ruta)
+        data = json.load(open(ruta, encoding="utf-8"))
+        assert data["perfil_7d"]["es"]["dias"] == 7 and data["perfil_7d"]["es"]["silabas_por_seg"] == 10, data["perfil_7d"]
+        assert V.para_el_oido(ruta=ruta) == ["Kauel"] and V.para_el_oido(ruta=os.path.join(d, "no.json")) == []
+    src = open(os.path.join(RAIZ, "herramientas", "oido_diario.py"), encoding="utf-8").read()
+    assert "voz_maestra.para_el_oido()" in src
+    wf = open(os.path.join(RAIZ, ".github", "workflows", "voz-maestra.yml"), encoding="utf-8").read()
+    assert 'cron: "5 14 * * *"' in wf and "voz-maestra-$F" in wf
+    return "voz maestra: acento, alineación, receta con topes, 7 días y puente al oído"
+
+
+PRUEBAS.append(voz_maestra_760)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -143,6 +143,7 @@ MANIFIESTO = [
     ("hilos.json", "fecha", 2, False, "memoria.yml", "Podcast: noticias en desarrollo con su cronología (regla 520)"),
     ("voz-aprendizaje.json", "fecha", 2, False, "voz-aprendizaje.yml", "Oído diario: lo que las voces aprendieron a pronunciar solas (regla 459)"),
     ("voz-naturalidad.json", "commit", 2, False, "voz-naturalidad.yml (regla 729)", "Nota diaria de naturalidad de las voces (UTMOS, 1 a 5) con tendencia de 7 días (regla 733)"),
+    ("voz-maestra.json", "commit", 2, False, "voz-maestra.yml (regla 760)", "Voz maestra: perfil diario de la voz pagada del Resumen, comparación con las voces gratis y recetas"),
     ("voz-aprendida.json", "commit", 365, False, "voz-aprendizaje.yml", "Diccionario que el oído diario aprendió solo; puede pasar días sin palabras nuevas (regla 459)"),
     ("glosario.json", "commit", 365, False, "a mano y editor diario (regla 618)", "Notas explicativas: conceptos difíciles explicados en simple en 5 idiomas; puede pasar semanas sin términos nuevos"),
     ("idiomas-prueba.json", "fecha", 2, False, "probar-idiomas.yml", "Prueba de idiomas ida y vuelta en la edición publicada (regla 482)"),

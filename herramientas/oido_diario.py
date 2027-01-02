@@ -191,6 +191,12 @@ def palabras_del_dia(fecha, tope=40):
             continue
         cuenta[w] = len(re.findall(r"(?<!\w)" + re.escape(w) + r"(?!\w)", todo))
     aud = palabras_auditor(fecha, tope)   # regla 634: lo que marcó el Auditor de voces va primero
+    # regla 760: luego las que la voz maestra (Gemini) dice claras y la voz del Podcast no
+    try:
+        import voz_maestra
+        aud += [w for w in voz_maestra.para_el_oido() if w not in aud and w not in ya]
+    except Exception:   # noqa: BLE001 — sin la voz maestra el oído sigue como antes
+        pass
     return (aud + [w for w, _ in sorted(cuenta.items(), key=lambda x: -x[1]) if w not in aud])[:tope]
 
 
