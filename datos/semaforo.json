@@ -1,5 +1,5 @@
 {
- "generado": "2027-01-02T14:45:25Z",
+ "generado": "2027-01-02T14:55:24Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 3,
@@ -7,12 +7,12 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 11:07; 11 correcciones automáticas."
+   "detalle": "Revisada a las 11:47; 1 correcciones automáticas."
   },
   {
    "nombre": "Fuentes por noticia",
    "estado": "a",
-   "detalle": "37 de 86 noticias (43 %) con dos o más medios · 229 fuentes sanas en el directorio. Desde el 31-12-2026: +5 puntos y +11 fuentes. · 📈 Meta en curso (verde desde 60 %): sube con el buscador diario de fuentes y la búsqueda de un segundo medio en cada edición.",
+   "detalle": "37 de 86 noticias (43 %) con dos o más medios · 225 fuentes sanas en el directorio. Desde el 31-12-2026: +5 puntos y +7 fuentes. · 📈 Meta en curso (verde desde 60 %): sube con el buscador diario de fuentes y la búsqueda de un segundo medio en cada edición.",
    "reparando": false
   },
   {
@@ -44,7 +44,7 @@
   {
    "nombre": "Auditor de audios",
    "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (02-01-2027, 11:56 UTC)."
+   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (02-01-2027, 14:46 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -77,12 +77,19 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "28 % del cupo gratis diario de lecturas (1.405.341 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 57 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "28 % del cupo gratis diario de lecturas (1.422.299 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 56 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
- "escalar": [],
+ "escalar": [
+  {
+   "luz": "Auditor de voces",
+   "estado": "r",
+   "detalle": "1 idioma con la voz incompleta: fr: solo 1064 de 1161 frases de hoy están grabadas (92 %): la edición cambió; sin la voz grabada: «Prévisions de croissance au Chili pour les 4 prochaines années.» · 🔧 En reparación automática desde las 11:00; si sigue así, el Agente de Claude busca la causa y la corr",
+   "por": "siguió igual después de su reparación"
+  }
+ ],
  "reparando": [
   {
    "luz": "Centinela",
@@ -104,13 +111,6 @@
    "desde": "2027-01-02T14:00:29Z",
    "flujos": [
     "auditor-voces.yml"
-   ]
-  },
-  {
-   "luz": "Auditor de audios",
-   "desde": "2027-01-02T11:55:23Z",
-   "flujos": [
-    "auditor-audios.yml"
    ]
   }
  ]
