@@ -433,7 +433,10 @@ def esperar_libre(flujo, limite=2700):
         if not corriendo(flujo):
             return True
         time.sleep(60)
-    return False
+    # Regla 761 (02-01-2027, Agente reparador: la grabación terminó a las 13:20:58 UTC y el auditor se rindió a las 13:21:57 sin
+    # volver a mirar, porque el último minuto de espera se fue en el sleep). Una última mirada al vencer el plazo; el presupuesto
+    # ya guarda 2,5 rondas, así que la segunda ronda cabe.
+    return not corriendo(flujo)
 
 
 def aviso_tras_espera(pendientes):

@@ -15257,6 +15257,31 @@ def voz_maestra_760():
 PRUEBAS.append(voz_maestra_760)
 
 
+def auditor_voces_ultima_mirada_761():
+    """Regla 761: si la grabación termina justo en el último minuto de espera, el auditor la ve libre en una última mirada."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("av761", os.path.join(RAIZ, "herramientas", "auditor_voces.py"))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    reloj = iter([0, 0, 61])
+    estados = iter([True, False])
+    dormir, tiempo = m.time.sleep, m.time.time
+    m.time.sleep = lambda s: None
+    m.time.time = lambda: next(reloj)
+    m.corriendo = lambda flujo: next(estados)
+    try:
+        assert m.esperar_libre("voz-neuronal.yml", limite=60) is True
+        m.corriendo = lambda flujo: True
+        reloj2 = iter([0, 0, 61])
+        m.time.time = lambda: next(reloj2)
+        assert m.esperar_libre("voz-neuronal.yml", limite=60) is False
+    finally:
+        m.time.sleep, m.time.time = dormir, tiempo
+    return "auditor de voces: última mirada al vencer la espera"
+
+
+PRUEBAS.append(auditor_voces_ultima_mirada_761)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
