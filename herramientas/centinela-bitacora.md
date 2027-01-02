@@ -31,3 +31,4 @@
 - 2026-12-30 · Centinela: 103 archivos al día, 0 graves, 0 avisos, 0 crónicos; edición publicada; no se relanzó nada
 - 2026-12-31 · CENTINELA 2026-12-31 · 103 archivos · 103 al día · 0 graves · 0 avisos · 0 crónicos; solo aviso: datos/voz-naturalidad.json sin manifiesto (NUEVO). Nada relanzado.
 - 2027-01-01 · Centinela: 105 archivos al día, 0 graves, 0 avisos, 0 crónicos. No relancé nada.
+- 2027-01-02 · CENTINELA 2027-01-02 · 106 archivos · 106 al día · 0 graves · 0 avisos · 0 crónicos (nada relanzado; voz en francés al 92 % de grabación, la regraba el Auditor de voces)
