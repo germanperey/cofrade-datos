@@ -140,6 +140,16 @@
     "Disallow: /*?s="
    ]
   },
+  "www.revistaei.cl": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /*/feed/"
+   ]
+  },
+  "www.mch.cl": {
+   "estado": 200,
+   "reglas": []
+  },
   "www.redimin.cl": {
    "estado": 200,
    "reglas": [
@@ -165,10 +175,12 @@
     "Disallow: /*?redirect_to="
    ]
   },
-  "www.revistaei.cl": {
+  "www.portalminero.com": {
    "estado": 200,
    "reglas": [
-    "Disallow: /*/feed/"
+    "Allow: /",
+    "Disallow: /panel/",
+    "Disallow: /b/"
    ]
   },
   "www.mch.cl": {
@@ -208,20 +220,13 @@
    "estado": "SSLError",
    "reglas": []
   },
-  "chocale.cl": {
-   "estado": 200,
-   "reglas": []
-  },
   "www.revistanos.cl": {
    "estado": 200,
    "reglas": []
   },
-  "www.infobae.com": {
+  "chocale.cl": {
    "estado": 200,
-   "reglas": [
-    "Disallow: /buscador",
-    "Disallow: /metrics"
-   ]
+   "reglas": []
   },
   "www.latercera.com": {
    "estado": 200,
@@ -231,10 +236,17 @@
     "Disallow: /search/?q=*"
    ]
   },
-  "www.eldinamo.cl": {
+  "www.infobae.com": {
    "estado": 200,
    "reglas": [
-    "Disallow: /draft/"
+    "Disallow: /buscador",
+    "Disallow: /metrics"
+   ]
+  },
+  "www.ex-ante.cl": {
+   "estado": 200,
+   "reglas": [
+    "Allow: /"
    ]
   },
   "www.elmostrador.cl": {
@@ -251,10 +263,10 @@
     "Disallow: /*?new_size_elmo=*"
    ]
   },
-  "www.ex-ante.cl": {
+  "www.eldinamo.cl": {
    "estado": 200,
    "reglas": [
-    "Allow: /"
+    "Disallow: /draft/"
    ]
   },
   "www.cooperativa.cl": {
@@ -319,9 +331,12 @@
     "Allow: /ai.json"
    ]
   },
-  "portalinnova.cl": {
+  "www.lanacion.cl": {
    "estado": 200,
-   "reglas": []
+   "reglas": [
+    "Disallow: /wp-content/uploads/wpo-plugins-tables-list.json",
+    "Disallow: /wp-content/uploads/wpo-plugins-tables-list.json"
+   ]
   },
   "www.cnnchile.com": {
    "estado": 200,
@@ -329,12 +344,13 @@
     "Disallow: /draft/"
    ]
   },
-  "www.lanacion.cl": {
+  "portalinnova.cl": {
    "estado": 200,
-   "reglas": [
-    "Disallow: /wp-content/uploads/wpo-plugins-tables-list.json",
-    "Disallow: /wp-content/uploads/wpo-plugins-tables-list.json"
-   ]
+   "reglas": []
+  },
+  "www.france24.com": {
+   "estado": 200,
+   "reglas": []
   },
   "feeds.bbci.co.uk": {
    "estado": 200,
@@ -360,10 +376,6 @@
     "Disallow: /1/hi/england/beds/bucks/herts/3663494.stm",
     "Disallow: /2/hi/uk_news/england/beds/bucks/herts/3663494.stm"
    ]
-  },
-  "www.france24.com": {
-   "estado": 200,
-   "reglas": []
   },
   "www.aljazeera.com": {
    "estado": 200,
@@ -412,6 +424,13 @@
     "Disallow: /blaize/*"
    ]
   },
+  "www.cpc.cl": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /wp-admin/",
+    "Allow: /wp-admin/admin-ajax.php"
+   ]
+  },
   "www.ft.com": {
    "estado": 200,
    "reglas": [
@@ -431,42 +450,6 @@
     "Disallow: /signup",
     "Allow: /__origami/",
     "Allow: /__assets/"
-   ]
-  },
-  "www.elfinanciero.com.mx": {
-   "estado": 200,
-   "reglas": [
-    "Allow: /arc/outboundfeeds/google-news-feed$"
-   ]
-  },
-  "e00-expansion.uecdn.es": {
-   "estado": 200,
-   "reglas": [
-    "Disallow: /s/",
-    "Disallow: /registro/*",
-    "Disallow: /buscador/*",
-    "Disallow: /usuario/panelcontrol/AtencionCliente",
-    "Disallow: /ed/*",
-    "Allow: /ed/elecciones-generales/",
-    "Disallow: /especiales/philips*",
-    "Disallow: /micuenta/",
-    "Disallow: /economia/agenda-hoy.html?fecha=*",
-    "Disallow: *zonadescargas/obtenerDocumento.html?codigo=*",
-    "Disallow: /ultima_hora/index.html?year=*",
-    "Disallow: /edicion_impresa/calendario.html?month=*",
-    "Disallow: /includes/calendarios/calendarioRadar.html?year*",
-    "Disallow: /opinion/documentos/hemeroteca.html?*",
-    "Disallow: /*?_ptid=",
-    "Disallow: /*&_ptid=",
-    "Disallow: /apw.js",
-    "Allow: /ed/premium.html"
-   ]
-  },
-  "www.cpc.cl": {
-   "estado": 200,
-   "reglas": [
-    "Disallow: /wp-admin/",
-    "Allow: /wp-admin/admin-ajax.php"
    ]
   },
   "oilprice.com": {
@@ -532,6 +515,35 @@
     "Disallow: /Energy/Energy-General/The-No1-Energy-Stock-for-2024.html",
     "Disallow: /Energy/Energy-General/Forgotten-Gas-Reserves-Could-Be-A-Gamechanger-For-European-Energy.html",
     "Disallow: /Energy/Energy-General/Meet-the-Man-Using-AI-To-Revive-An-Oil-Gas-Play-Supermajors-Left-For-Dead.html"
+   ]
+  },
+  "e00-expansion.uecdn.es": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /s/",
+    "Disallow: /registro/*",
+    "Disallow: /buscador/*",
+    "Disallow: /usuario/panelcontrol/AtencionCliente",
+    "Disallow: /ed/*",
+    "Allow: /ed/elecciones-generales/",
+    "Disallow: /especiales/philips*",
+    "Disallow: /micuenta/",
+    "Disallow: /economia/agenda-hoy.html?fecha=*",
+    "Disallow: *zonadescargas/obtenerDocumento.html?codigo=*",
+    "Disallow: /ultima_hora/index.html?year=*",
+    "Disallow: /edicion_impresa/calendario.html?month=*",
+    "Disallow: /includes/calendarios/calendarioRadar.html?year*",
+    "Disallow: /opinion/documentos/hemeroteca.html?*",
+    "Disallow: /*?_ptid=",
+    "Disallow: /*&_ptid=",
+    "Disallow: /apw.js",
+    "Allow: /ed/premium.html"
+   ]
+  },
+  "www.elfinanciero.com.mx": {
+   "estado": 200,
+   "reglas": [
+    "Allow: /arc/outboundfeeds/google-news-feed$"
    ]
   },
   "www.theguardian.com": {
@@ -644,6 +656,48 @@
     "Allow: /"
    ]
   },
+  "www.adnradio.cl": {
+   "estado": 200,
+   "reglas": [
+    "Allow: /",
+    "Disallow: /*core_dmena",
+    "Disallow: /pxlctl.gif",
+    "Disallow: /pxlctl2.gif",
+    "Disallow: /*.swf$",
+    "Disallow: /includes/",
+    "Disallow: /mnt/",
+    "Disallow: /pf/api/",
+    "Disallow: /embed/",
+    "Disallow: /v2/",
+    "Disallow: /newsletters/",
+    "Disallow: /registro/",
+    "Disallow: /conectar/",
+    "Disallow: /page/aviso-legal.html",
+    "Disallow: /page/politica-de-privacidad.html",
+    "Disallow: /page/politica-de-cookies.html",
+    "Allow: /tag/*/a/",
+    "Allow: /tag/*/b/",
+    "Allow: /tag/*/c/",
+    "Allow: /tag/*/a",
+    "Allow: /tag/*/b",
+    "Allow: /tag/*/c"
+   ]
+  },
+  "www.elciudadano.com": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /wp-admin/",
+    "Disallow: /plugins/feedback.php",
+    "Disallow: /wp-includes",
+    "Disallow: /wp-content/plugins",
+    "Disallow: /wp-content/cache/",
+    "Disallow: /wp-content/themes"
+   ]
+  },
+  "www.diarioelcentro.cl": {
+   "estado": 200,
+   "reglas": []
+  },
   "www.diarioconstitucional.cl": {
    "estado": 200,
    "reglas": [
@@ -709,61 +763,11 @@
     "Allow: /tags/brasil$"
    ]
   },
-  "www.elciudadano.com": {
-   "estado": 200,
-   "reglas": [
-    "Disallow: /wp-admin/",
-    "Disallow: /plugins/feedback.php",
-    "Disallow: /wp-includes",
-    "Disallow: /wp-content/plugins",
-    "Disallow: /wp-content/cache/",
-    "Disallow: /wp-content/themes"
-   ]
-  },
-  "www.diarioelcentro.cl": {
-   "estado": 200,
-   "reglas": []
-  },
-  "www.adnradio.cl": {
-   "estado": 200,
-   "reglas": [
-    "Allow: /",
-    "Disallow: /*core_dmena",
-    "Disallow: /pxlctl.gif",
-    "Disallow: /pxlctl2.gif",
-    "Disallow: /*.swf$",
-    "Disallow: /includes/",
-    "Disallow: /mnt/",
-    "Disallow: /pf/api/",
-    "Disallow: /embed/",
-    "Disallow: /v2/",
-    "Disallow: /newsletters/",
-    "Disallow: /registro/",
-    "Disallow: /conectar/",
-    "Disallow: /page/aviso-legal.html",
-    "Disallow: /page/politica-de-privacidad.html",
-    "Disallow: /page/politica-de-cookies.html",
-    "Allow: /tag/*/a/",
-    "Allow: /tag/*/b/",
-    "Allow: /tag/*/c/",
-    "Allow: /tag/*/a",
-    "Allow: /tag/*/b",
-    "Allow: /tag/*/c"
-   ]
-  },
   "www.elrancaguino.cl": {
    "estado": 200,
    "reglas": [
     "Disallow: /wp-admin/",
     "Allow: /wp-admin/admin-ajax.php"
-   ]
-  },
-  "www.lacuarta.com": {
-   "estado": 200,
-   "reglas": [
-    "Allow: /",
-    "Disallow: /pf/api/v3/*",
-    "Disallow: /search/?q=*"
    ]
   },
   "www.diarioeldia.cl": {
@@ -778,6 +782,21 @@
     "Disallow: /suscribirse/checkout-pendiente"
    ]
   },
+  "www.lacuarta.com": {
+   "estado": 200,
+   "reglas": [
+    "Allow: /",
+    "Disallow: /pf/api/v3/*",
+    "Disallow: /search/?q=*"
+   ]
+  },
+  "www.laprensaaustral.cl": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /wp-admin/",
+    "Allow: /wp-admin/admin-ajax.php"
+   ]
+  },
   "www.ladiscusion.cl": {
    "estado": 200,
    "reglas": [
@@ -789,12 +808,9 @@
     "Disallow: /wp-content/uploads/wp-import-export-lite/"
    ]
   },
-  "www.laprensaaustral.cl": {
-   "estado": 200,
-   "reglas": [
-    "Disallow: /wp-admin/",
-    "Allow: /wp-admin/admin-ajax.php"
-   ]
+  "www.servel.cl": {
+   "estado": 404,
+   "reglas": []
   },
   "www.publimetro.cl": {
    "estado": 200,
@@ -814,10 +830,6 @@
     "Disallow: /buscador/",
     "Disallow: /search/"
    ]
-  },
-  "www.servel.cl": {
-   "estado": 404,
-   "reglas": []
   },
   "www.elperiodista.cl": {
    "estado": 200,
@@ -936,23 +948,9 @@
     "Disallow: /gives*&query=*"
    ]
   },
-  "www.clarin.com": {
+  "www.ciperchile.cl": {
    "estado": 200,
-   "reglas": [
-    "Disallow: /api/",
-    "Disallow: /redaccionfiler/*",
-    "Disallow: /viafoura/*",
-    "Disallow: /autor/*?",
-    "Disallow: /videos/*?",
-    "Disallow: /videoloop/*_3_",
-    "Disallow: /prueba-sistemas/",
-    "Disallow: /cdn-cgi/",
-    "Allow: /_next/static/",
-    "Disallow: /_next/",
-    "Disallow: /videoamp/",
-    "Disallow: /agenda-deportiva/",
-    "Disallow: /filer/"
-   ]
+   "reglas": []
   },
   "www.euronews.com": {
    "estado": 200,
@@ -987,6 +985,53 @@
     "Disallow: /hava-durumu/*p=",
     "Disallow: /idojaras/*p=",
     "Disallow: /build/deferred/"
+   ]
+  },
+  "www.clarin.com": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /api/",
+    "Disallow: /redaccionfiler/*",
+    "Disallow: /viafoura/*",
+    "Disallow: /autor/*?",
+    "Disallow: /videos/*?",
+    "Disallow: /videoloop/*_3_",
+    "Disallow: /prueba-sistemas/",
+    "Disallow: /cdn-cgi/",
+    "Allow: /_next/static/",
+    "Disallow: /_next/",
+    "Disallow: /videoamp/",
+    "Disallow: /agenda-deportiva/",
+    "Disallow: /filer/"
+   ]
+  },
+  "www.japantimes.co.jp": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /ajax/*",
+    "Disallow: /print*",
+    "Disallow: /getRelatedArticles*",
+    "Disallow: /getMostReadArticles*",
+    "Disallow: /article_count/*",
+    "Disallow: /get-menu-header*",
+    "Disallow: /article.php*",
+    "Disallow: /login-mgt",
+    "Disallow: /*.php",
+    "Disallow: /archive/*",
+    "Disallow: /rss",
+    "Disallow: /rssFeed/*",
+    "Disallow: /widget/*",
+    "Disallow: */page/*",
+    "Disallow: /wp-admin/"
+   ]
+  },
+  "www.elcomercio.pe": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /catalogo/",
+    "Disallow: /buscar/",
+    "Disallow: /archivo/todas/19*",
+    "Disallow: /archivo/todas/200*"
    ]
   },
   "www.japantimes.co.jp": {
@@ -1059,47 +1104,26 @@
     "Disallow: /agencias/"
    ]
   },
-  "feeds.npr.org": {
-   "estado": 404,
-   "reglas": []
-  },
   "rss.nytimes.com": {
    "estado": 404,
    "reglas": []
   },
-  "ecosistemastartup.com": {
+  "www.rfi.fr": {
    "estado": 200,
    "reglas": [
-    "Disallow: /wp-admin/",
-    "Allow: /wp-admin/admin-ajax.php"
+    "Disallow: /ro/taxonomy/"
    ]
   },
-  "www.emprendepyme.net": {
+  "feeds.skynews.com": {
    "estado": 200,
    "reglas": [
-    "Disallow: /wp-admin/",
-    "Disallow: /search/*",
-    "Disallow: /?s=",
-    "Disallow: *.pdf$",
-    "Disallow: *.doc$",
-    "Disallow: *.docx$",
-    "Disallow: *.rar$",
-    "Disallow: *.zip$",
-    "Disallow: /feed$",
-    "Disallow: *feed*",
-    "Allow: /wp-admin/admin-ajax.php",
-    "Disallow: /*/page/1",
-    "Disallow: /*/page/2",
-    "Disallow: /*/page/3",
-    "Disallow: /*/page/4",
-    "Disallow: /*/page/5",
-    "Disallow: /*/page/6",
-    "Disallow: /*/page/7",
-    "Disallow: /*/page/8",
-    "Disallow: /*/page/9",
-    "Allow: /*/page/1$",
-    "Allow: /*/page/2$"
+    "Allow: */feed",
+    "Allow: /feed"
    ]
+  },
+  "feeds.npr.org": {
+   "estado": 404,
+   "reglas": []
   },
   "www.rfi.fr": {
    "estado": 200,
@@ -1190,6 +1214,24 @@
     "Disallow: /*?customize_changeset_uuid=*"
    ]
   },
+  "ecosistemastartup.com": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /wp-admin/",
+    "Allow: /wp-admin/admin-ajax.php"
+   ]
+  },
+  "contxto.com": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json",
+    "Disallow: /?s=",
+    "Disallow: /page/*/?s=",
+    "Disallow: /search/",
+    "Disallow: /wp-json/",
+    "Disallow: /?rest_route="
+   ]
+  },
   "timesofindia.indiatimes.com": {
    "estado": 200,
    "reglas": [
@@ -1255,15 +1297,31 @@
     "Disallow: /fbpostaction.cms?article="
    ]
   },
-  "contxto.com": {
+  "www.emprendepyme.net": {
    "estado": 200,
    "reglas": [
-    "Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json",
+    "Disallow: /wp-admin/",
+    "Disallow: /search/*",
     "Disallow: /?s=",
-    "Disallow: /page/*/?s=",
-    "Disallow: /search/",
-    "Disallow: /wp-json/",
-    "Disallow: /?rest_route="
+    "Disallow: *.pdf$",
+    "Disallow: *.doc$",
+    "Disallow: *.docx$",
+    "Disallow: *.rar$",
+    "Disallow: *.zip$",
+    "Disallow: /feed$",
+    "Disallow: *feed*",
+    "Allow: /wp-admin/admin-ajax.php",
+    "Disallow: /*/page/1",
+    "Disallow: /*/page/2",
+    "Disallow: /*/page/3",
+    "Disallow: /*/page/4",
+    "Disallow: /*/page/5",
+    "Disallow: /*/page/6",
+    "Disallow: /*/page/7",
+    "Disallow: /*/page/8",
+    "Disallow: /*/page/9",
+    "Allow: /*/page/1$",
+    "Allow: /*/page/2$"
    ]
   },
   "latamlist.com": {
@@ -1283,6 +1341,20 @@
     "Disallow: /?s=",
     "Disallow: /search/"
    ]
+  },
+  "startupslatam.com": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /wp-admin/",
+    "Allow: /wp-admin/admin-ajax.php",
+    "Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json",
+    "Disallow: /?s=",
+    "Disallow: /search/"
+   ]
+  },
+  "www.tourinnovacion.cl": {
+   "estado": 200,
+   "reglas": []
   },
   "www.wired.com": {
    "estado": 200,
@@ -1322,19 +1394,9 @@
     "Disallow: /uk/"
    ]
   },
-  "www.tourinnovacion.cl": {
+  "www.cnc.cl": {
    "estado": 200,
    "reglas": []
-  },
-  "startupslatam.com": {
-   "estado": 200,
-   "reglas": [
-    "Disallow: /wp-admin/",
-    "Allow: /wp-admin/admin-ajax.php",
-    "Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json",
-    "Disallow: /?s=",
-    "Disallow: /search/"
-   ]
   },
   "www.fayerwayer.com": {
    "estado": 200,
@@ -1461,6 +1523,10 @@
     "Disallow: /frontend_dev.php/"
    ]
   },
+  "feeds.arstechnica.com": {
+   "estado": 404,
+   "reglas": []
+  },
   "www.theverge.com": {
    "estado": 200,
    "reglas": [
@@ -1482,14 +1548,6 @@
     "Disallow: /share/*",
     "Disallow: /share?*"
    ]
-  },
-  "feeds.arstechnica.com": {
-   "estado": 404,
-   "reglas": []
-  },
-  "www.cnc.cl": {
-   "estado": 200,
-   "reglas": []
   },
   "www.engadget.com": {
    "estado": 200,
@@ -1578,6 +1636,10 @@
    "estado": 502,
    "reglas": []
   },
+  "www.biobiochile.cl": {
+   "estado": 200,
+   "reglas": []
+  },
   "www.espn.com": {
    "estado": 200,
    "reglas": [
@@ -1647,10 +1709,6 @@
    "estado": 403,
    "reglas": []
   },
-  "site.api.espn.com": {
-   "estado": 403,
-   "reglas": []
-  },
   "cpichile.org": {
    "estado": 200,
    "reglas": [
@@ -1669,6 +1727,17 @@
    "estado": 403,
    "reglas": []
   },
+  "site.api.espn.com": {
+   "estado": 403,
+   "reglas": []
+  },
+  "jumpernews.com": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /wp-admin/",
+    "Allow: /wp-admin/admin-ajax.php"
+   ]
+  },
   "www.theplaidhorse.com": {
    "estado": 200,
    "reglas": [
@@ -1678,17 +1747,6 @@
     "Disallow: /*?*controller=",
     "Disallow: /*?*ai1ec_post_ids="
    ]
-  },
-  "jumpernews.com": {
-   "estado": 200,
-   "reglas": [
-    "Disallow: /wp-admin/",
-    "Allow: /wp-admin/admin-ajax.php"
-   ]
-  },
-  "www.worldofshowjumping.com": {
-   "estado": 200,
-   "reglas": []
   },
   "inside.fei.org": {
    "estado": 200,
@@ -1755,6 +1813,10 @@
     "Disallow: /?q=admin/"
    ]
   },
+  "www.worldofshowjumping.com": {
+   "estado": 200,
+   "reglas": []
+  },
   "www.ecuestre.es": {
    "estado": 200,
    "reglas": [
@@ -1811,6 +1873,28 @@
    ]
   },
   "www.cbssports.com": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /info/search",
+    "Disallow: /data/*",
+    "Disallow: /partners",
+    "Disallow: /component/*",
+    "Disallow: /get-id*",
+    "Disallow: /get-pass*",
+    "Disallow: /login*",
+    "Disallow: /logout*",
+    "Disallow: /player/avia*",
+    "Disallow: /registration*",
+    "Disallow: /user*",
+    "Disallow: /user/login*",
+    "Disallow: /user/logout*",
+    "Disallow: /watch/navigation-api",
+    "Disallow: /*?*sortdir=*",
+    "Disallow: /*?*sortcol=*",
+    "Disallow: /2/"
+   ]
+  },
+  "www.cruisingworld.com": {
    "estado": 200,
    "reglas": [
     "Disallow: /info/search",
@@ -1940,6 +2024,13 @@
    "estado": 200,
    "reglas": []
   },
+  "www.formula1.com": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /en/latest/tags/*",
+    "Allow: /"
+   ]
+  },
   "www.golfmonthly.com": {
    "estado": 200,
    "reglas": [
@@ -1971,13 +2062,6 @@
   "golf.com": {
    "estado": 200,
    "reglas": []
-  },
-  "www.formula1.com": {
-   "estado": 200,
-   "reglas": [
-    "Disallow: /en/latest/tags/*",
-    "Allow: /"
-   ]
   },
   "www.horseandhound.co.uk": {
    "estado": 200,
@@ -2073,6 +2157,21 @@
     "Disallow: /es/marlins/search"
    ]
   },
+  "www.motorsport.com": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /videos/embed/",
+    "Disallow: /driver/*/bio/",
+    "Disallow: /v/*",
+    "Disallow: /lt/*",
+    "Disallow: /dashboard/*",
+    "Disallow: /search/*",
+    "Disallow: */party-poker/get-odds/*",
+    "Disallow: */first-article/*",
+    "Disallow: /live-timing/widget/*",
+    "Disallow: /live-tv/*"
+   ]
+  },
   "es.motorsport.com": {
    "estado": 200,
    "reglas": [
@@ -2088,19 +2187,12 @@
     "Disallow: /live-tv/*"
    ]
   },
-  "www.motorsport.com": {
+  "www.racefans.net": {
    "estado": 200,
    "reglas": [
-    "Disallow: /videos/embed/",
-    "Disallow: /driver/*/bio/",
-    "Disallow: /v/*",
-    "Disallow: /lt/*",
-    "Disallow: /dashboard/*",
-    "Disallow: /search/*",
-    "Disallow: */party-poker/get-odds/*",
-    "Disallow: */first-article/*",
-    "Disallow: /live-timing/widget/*",
-    "Disallow: /live-tv/*"
+    "Allow: /",
+    "Disallow: /wp-admin/",
+    "Allow: /wp-admin/admin-ajax.php"
    ]
   },
   "www.mundodeportivo.com": {
@@ -2212,6 +2304,15 @@
     "Disallow: /my-comments$"
    ]
   },
+  "swimswam.com": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /wp-admin/",
+    "Disallow: /search/",
+    "Disallow: /*?s=",
+    "Allow: /wp-admin/admin-ajax.php"
+   ]
+  },
   "www.sail-world.com": {
    "estado": 200,
    "reglas": [
@@ -2233,25 +2334,6 @@
     "Disallow: /forum/",
     "Disallow: /search/",
     "Disallow: /search.aspx"
-   ]
-  },
-  "www.tennismajors.com": {
-   "estado": 200,
-   "reglas": [
-    "Disallow: /wp/wp-admin/",
-    "Allow: /wp/wp-admin/admin-ajax.php",
-    "Disallow: /cdn-cgi/"
-   ]
-  },
-  "www.rugbypass.com": {
-   "estado": 200,
-   "reglas": [
-    "Disallow: */*%*",
-    "Disallow: */?amp=*",
-    "Disallow: */?fb_comment_id=*",
-    "Disallow: */?ht-comment-id=*",
-    "Disallow: */?c=*",
-    "Allow: /llms.txt"
    ]
   },
   "www.skysports.com": {
@@ -2317,10 +2399,23 @@
     "Disallow: /watch/tv-guide-roi"
    ]
   },
-  "www.sciencedaily.com": {
+  "www.rugbypass.com": {
    "estado": 200,
    "reglas": [
-    "Disallow: /test/"
+    "Disallow: */*%*",
+    "Disallow: */?amp=*",
+    "Disallow: */?fb_comment_id=*",
+    "Disallow: */?ht-comment-id=*",
+    "Disallow: */?c=*",
+    "Allow: /llms.txt"
+   ]
+  },
+  "www.tennismajors.com": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /wp/wp-admin/",
+    "Allow: /wp/wp-admin/admin-ajax.php",
+    "Disallow: /cdn-cgi/"
    ]
   },
   "velo.outsideonline.com": {
@@ -2333,15 +2428,10 @@
     "Disallow: /preview/"
    ]
   },
-  "phys.org": {
+  "www.sciencedaily.com": {
    "estado": 200,
    "reglas": [
-    "Allow: /",
-    "Disallow: /search/",
-    "Disallow: /rss-feed/search/",
-    "Disallow: /rss-feed/breaking/search/",
-    "Disallow: /rss-feed/tags/",
-    "Disallow: /*/sort/"
+    "Disallow: /test/"
    ]
   },
   "medicalxpress.com": {
@@ -2358,6 +2448,17 @@
   "www.nih.gov": {
    "estado": 403,
    "reglas": []
+  },
+  "medicalxpress.com": {
+   "estado": 200,
+   "reglas": [
+    "Allow: /",
+    "Disallow: /search/",
+    "Disallow: /rss-feed/search/",
+    "Disallow: /rss-feed/breaking/search/",
+    "Disallow: /rss-feed/tags/",
+    "Disallow: /*/sort/"
+   ]
   },
   "www.livescience.com": {
    "estado": 200,
@@ -2381,6 +2482,42 @@
     "Disallow: /infinite-scroll-article/*",
     "Disallow: /infinite-scroll-review/*",
     "Disallow: /infinite-scroll-recipe/*"
+   ]
+  },
+  "www.newscientist.com": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /21632812681/",
+    "Disallow: /activate-subscription/",
+    "Disallow: /feed/",
+    "Disallow: /login/",
+    "Disallow: /logout/",
+    "Disallow: /lost-password/",
+    "Disallow: /my-account/",
+    "Disallow: /registration/",
+    "Disallow: /search/",
+    "Disallow: /upfront/",
+    "Disallow: /wp-admin/",
+    "Disallow: /api/",
+    "Disallow: /build/",
+    "Disallow: /nsj/jobsjson/",
+    "Disallow: /nsj/logon/",
+    "Disallow: /nsj/newalert/",
+    "Disallow: /nsj/analytics/",
+    "Disallow: /nsj/apply-profile/",
+    "Disallow: /nsj/document/",
+    "Disallow: /nsj/emailjob/",
+    "Disallow: /nsj/external-redirect-registration/",
+    "Disallow: /nsj/invalid-request/",
+    "Disallow: /nsj/jbequicksignup/",
+    "Disallow: /nsj/jobsrss/",
+    "Disallow: /nsj/previewjob/",
+    "Disallow: /nsj/searchjobs/",
+    "Disallow: /nsj/session-img/",
+    "Disallow: /nsj/your-jobs/",
+    "Disallow: /nsj/profile/",
+    "Disallow: /nsj/remindme/",
+    "Disallow: /nsj/searchjobs/"
    ]
   },
   "www.nature.com": {
@@ -2436,46 +2573,48 @@
     "Disallow: */cas-redirect/*"
    ]
   },
-  "www.newscientist.com": {
+  "www.muyinteresante.com": {
    "estado": 200,
    "reglas": [
-    "Disallow: /21632812681/",
-    "Disallow: /activate-subscription/",
-    "Disallow: /feed/",
-    "Disallow: /login/",
-    "Disallow: /logout/",
-    "Disallow: /lost-password/",
-    "Disallow: /my-account/",
-    "Disallow: /registration/",
-    "Disallow: /search/",
-    "Disallow: /upfront/",
-    "Disallow: /wp-admin/",
-    "Disallow: /api/",
-    "Disallow: /build/",
-    "Disallow: /nsj/jobsjson/",
-    "Disallow: /nsj/logon/",
-    "Disallow: /nsj/newalert/",
-    "Disallow: /nsj/analytics/",
-    "Disallow: /nsj/apply-profile/",
-    "Disallow: /nsj/document/",
-    "Disallow: /nsj/emailjob/",
-    "Disallow: /nsj/external-redirect-registration/",
-    "Disallow: /nsj/invalid-request/",
-    "Disallow: /nsj/jbequicksignup/",
-    "Disallow: /nsj/jobsrss/",
-    "Disallow: /nsj/previewjob/",
-    "Disallow: /nsj/searchjobs/",
-    "Disallow: /nsj/session-img/",
-    "Disallow: /nsj/your-jobs/",
-    "Disallow: /nsj/profile/",
-    "Disallow: /nsj/remindme/",
-    "Disallow: /nsj/searchjobs/"
+    "Disallow: */8668/*",
+    "Disallow: */21614288668/*"
    ]
   },
   "www.sciencenews.org": {
    "estado": 200,
    "reglas": [
     "Allow: /",
+    "Disallow: /wp-admin/",
+    "Allow: /wp-admin/admin-ajax.php"
+   ]
+  },
+  "www.agenciasinc.es": {
+   "estado": 200,
+   "reglas": [
+    "Allow: /",
+    "Allow: /assets/",
+    "Allow: /var/ezwebin_site/storage/",
+    "Disallow: /En-exclusiva/",
+    "Disallow: /admin/",
+    "Disallow: /sincadmin/",
+    "Disallow: /share/",
+    "Disallow: /audios/",
+    "Disallow: /UserFiles/",
+    "Disallow: /layout/",
+    "Disallow: /promo/",
+    "Disallow: /print/",
+    "Disallow: /instituciones/",
+    "Disallow: /institutions/",
+    "Disallow: /utils/",
+    "Disallow: /en/",
+    "Disallow: /eng/",
+    "Disallow: /content/keyword/",
+    "Disallow: /content/download/"
+   ]
+  },
+  "www.quantamagazine.org": {
+   "estado": 200,
+   "reglas": [
     "Disallow: /wp-admin/",
     "Allow: /wp-admin/admin-ajax.php"
    ]
@@ -2505,44 +2644,6 @@
     "Allow: /action/showBook",
     "Allow: /action/showCoverImage",
     "Allow: /action/downloadSupplement"
-   ]
-  },
-  "www.quantamagazine.org": {
-   "estado": 200,
-   "reglas": [
-    "Disallow: /wp-admin/",
-    "Allow: /wp-admin/admin-ajax.php"
-   ]
-  },
-  "www.muyinteresante.com": {
-   "estado": 200,
-   "reglas": [
-    "Disallow: */8668/*",
-    "Disallow: */21614288668/*"
-   ]
-  },
-  "www.agenciasinc.es": {
-   "estado": 200,
-   "reglas": [
-    "Allow: /",
-    "Allow: /assets/",
-    "Allow: /var/ezwebin_site/storage/",
-    "Disallow: /En-exclusiva/",
-    "Disallow: /admin/",
-    "Disallow: /sincadmin/",
-    "Disallow: /share/",
-    "Disallow: /audios/",
-    "Disallow: /UserFiles/",
-    "Disallow: /layout/",
-    "Disallow: /promo/",
-    "Disallow: /print/",
-    "Disallow: /instituciones/",
-    "Disallow: /institutions/",
-    "Disallow: /utils/",
-    "Disallow: /en/",
-    "Disallow: /eng/",
-    "Disallow: /content/keyword/",
-    "Disallow: /content/download/"
    ]
   },
   "www.smithsonianmag.com": {
@@ -2661,6 +2762,10 @@
     "Disallow: /wp-content/observing-tools/almanac/welcome.htm"
    ]
   },
+  "www.esa.int": {
+   "estado": 200,
+   "reglas": []
+  },
   "www.almaobservatory.org": {
    "estado": 200,
    "reglas": [
@@ -2771,6 +2876,19 @@
    "estado": "ReadTimeout",
    "reglas": []
   },
+  "www.nasaspaceflight.com": {
+   "estado": 200,
+   "reglas": [
+    "Allow: /"
+   ]
+  },
+  "www.universetoday.com": {
+   "estado": 200,
+   "reglas": [
+    "Allow: /",
+    "Disallow: /index-*.html"
+   ]
+  },
   "cadem.cl": {
    "estado": 200,
    "reglas": [
@@ -2778,9 +2896,34 @@
     "Allow: /wp-admin/admin-ajax.php"
    ]
   },
+  "www.corma.cl": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /calendar/action~posterboard/",
+    "Disallow: /calendar/action~agenda/",
+    "Disallow: /calendar/action~oneday/",
+    "Disallow: /calendar/action~month/",
+    "Disallow: /calendar/action~week/",
+    "Disallow: /calendar/action~stream/",
+    "Disallow: /calendar/action~undefined/",
+    "Disallow: /calendar/action~http:/",
+    "Disallow: /calendar/action~default/",
+    "Disallow: /calendar/action~poster/",
+    "Disallow: /calendar/action~*/",
+    "Disallow: /*controller=ai1ec_exporter_controller*",
+    "Disallow: /*/action~*/"
+   ]
+  },
   "www.aqua.cl": {
    "estado": 200,
    "reglas": []
+  },
+  "consejominero.cl": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /wp-admin/",
+    "Allow: /wp-admin/admin-ajax.php"
+   ]
   },
   "www.conaf.cl": {
    "estado": 200,
@@ -2847,6 +2990,13 @@
     "Allow: /wp-admin/admin-ajax.php"
    ]
   },
+  "generadoras.cl": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /wp-admin/",
+    "Allow: /wp-admin/admin-ajax.php"
+   ]
+  },
   "www.mining-technology.com": {
    "estado": 200,
    "reglas": [
@@ -2876,6 +3026,16 @@
     "Disallow: /*sso_start="
    ]
   },
+  "www.odepa.gob.cl": {
+   "estado": 200,
+   "reglas": []
+  },
+  "portalportuario.cl": {
+   "estado": 200,
+   "reglas": [
+    "Allow: /"
+   ]
+  },
   "splash247.com": {
    "estado": 200,
    "reglas": [
@@ -2889,6 +3049,22 @@
     "Disallow: /*/trackback/",
     "Allow: /wp-admin/admin-ajax.php",
     "Disallow: /wp-content/uploads/wp-import-export-lite/"
+   ]
+  },
+  "www.salmonchile.cl": {
+   "estado": 200,
+   "reglas": [
+    "Allow: /",
+    "Disallow: /wp-content/uploads/*.mp4$",
+    "Disallow: /wp-content/uploads/*.webm$",
+    "Disallow: /wp-content/uploads/*.mov$"
+   ]
+  },
+  "www.sna.cl": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /wp-admin/",
+    "Allow: /wp-admin/admin-ajax.php"
    ]
   },
   "theloadstar.com": {
@@ -2968,21 +3144,9 @@
     "Disallow: /search"
    ]
   },
-  "www.salmonchile.cl": {
+  "www.defensenews.com": {
    "estado": 200,
-   "reglas": [
-    "Allow: /",
-    "Disallow: /wp-content/uploads/*.mp4$",
-    "Disallow: /wp-content/uploads/*.webm$",
-    "Disallow: /wp-content/uploads/*.mov$"
-   ]
-  },
-  "www.sna.cl": {
-   "estado": 200,
-   "reglas": [
-    "Disallow: /wp-admin/",
-    "Allow: /wp-admin/admin-ajax.php"
-   ]
+   "reglas": []
   },
   "breakingdefense.com": {
    "estado": 200,
@@ -2992,15 +3156,19 @@
     "Allow: /wp-admin/admin-ajax.php"
    ]
   },
+  "api.gdeltproject.org": {
+   "estado": 404,
+   "reglas": []
+  },
   "www.crisisgroup.org": {
    "estado": 403,
    "reglas": []
   },
-  "www.defensenews.com": {
+  "www.longwarjournal.org": {
    "estado": 200,
    "reglas": []
   },
-  "www.longwarjournal.org": {
+  "kyivindependent.com": {
    "estado": 200,
    "reglas": []
   },
@@ -3055,23 +3223,6 @@
     "Disallow: /index.php/user/logout",
     "Disallow: /index.php/media/oembed",
     "Disallow: /index.php/*/media/oembed"
-   ]
-  },
-  "kyivindependent.com": {
-   "estado": 200,
-   "reglas": [
-    "Disallow: /ghost/",
-    "Disallow: /p/",
-    "Disallow: /preview/",
-    "Disallow: /email/",
-    "Disallow: /members/",
-    "Disallow: /r/",
-    "Disallow: /crowdfunding/",
-    "Disallow: /?*",
-    "Disallow: /?ref=*",
-    "Disallow: /?fbclid=*",
-    "Disallow: /?__cf*",
-    "Disallow: /*gsid=*"
    ]
   },
   "www.dabangasudan.org": {
@@ -3158,10 +3309,6 @@
     "Disallow: /article/*/count-view.html"
    ]
   },
-  "warontherocks.com": {
-   "estado": 200,
-   "reglas": []
-  },
   "www.billboard.com": {
    "estado": 200,
    "reglas": [
@@ -3176,6 +3323,10 @@
     "Disallow: /*preview=true",
     "Disallow: /*theme_preview=true"
    ]
+  },
+  "warontherocks.com": {
+   "estado": 200,
+   "reglas": []
   },
   "deadline.com": {
    "estado": 200,
@@ -3257,6 +3408,22 @@
     "Disallow: /goto*"
    ]
   },
+  "www.ukrinform.net": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /redirect",
+    "Disallow: /search",
+    "Disallow: /counter"
+   ]
+  },
+  "letraslibres.com": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /wp-admin/",
+    "Allow: /wp-admin/admin-ajax.php",
+    "Disallow: /?s="
+   ]
+  },
   "lithub.com": {
    "estado": 200,
    "reglas": [
@@ -3269,14 +3436,6 @@
     "Disallow: *?s=*",
     "Disallow: /search/*",
     "Allow: /wp-admin/admin-ajax.php"
-   ]
-  },
-  "letraslibres.com": {
-   "estado": 200,
-   "reglas": [
-    "Disallow: /wp-admin/",
-    "Allow: /wp-admin/admin-ajax.php",
-    "Disallow: /?s="
    ]
   },
   "pitchfork.com": {
@@ -3348,21 +3507,6 @@
     "Disallow: /_video/partner/"
    ]
   },
-  "www.hollywoodreporter.com": {
-   "estado": 200,
-   "reglas": [
-    "Disallow: /wp-admin/",
-    "Allow: /wp-admin/admin-ajax.php",
-    "Disallow: /?s=",
-    "Disallow: /*/?s=",
-    "Disallow: /search/",
-    "Disallow: /search?",
-    "Disallow: *?v02",
-    "Disallow: *?replytocom",
-    "Disallow: /*preview=true",
-    "Disallow: /*theme_preview=true"
-   ]
-  },
   "variety.com": {
    "estado": 200,
    "reglas": [
@@ -3380,19 +3524,26 @@
     "Disallow: /*theme_preview=true"
    ]
   },
+  "www.hollywoodreporter.com": {
+   "estado": 200,
+   "reglas": [
+    "Disallow: /wp-admin/",
+    "Allow: /wp-admin/admin-ajax.php",
+    "Disallow: /?s=",
+    "Disallow: /*/?s=",
+    "Disallow: /search/",
+    "Disallow: /search?",
+    "Disallow: *?v02",
+    "Disallow: *?replytocom",
+    "Disallow: /*preview=true",
+    "Disallow: /*theme_preview=true"
+   ]
+  },
   "www.sernatur.cl": {
    "estado": 200,
    "reglas": [
     "Disallow: /suggest/?*"
    ]
-  },
-  "www.marcachile.cl": {
-   "estado": 403,
-   "reglas": []
-  },
-  "www.anid.cl": {
-   "estado": 200,
-   "reglas": []
   },
   "www.futuro.cl": {
    "estado": 200,
@@ -3403,16 +3554,20 @@
     "Disallow: /*/?s"
    ]
   },
+  "www.anid.cl": {
+   "estado": 200,
+   "reglas": []
+  },
+  "www.marcachile.cl": {
+   "estado": 403,
+   "reglas": []
+  },
   "www.fundacionimagendechile.cl": {
    "estado": 403,
    "reglas": []
   },
   "www.mediabanco.com": {
    "estado": 200,
-   "reglas": []
-  },
-  "api.gdeltproject.org": {
-   "estado": 404,
    "reglas": []
   },
   "query1.finance.yahoo.com": {
