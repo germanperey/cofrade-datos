@@ -1,18 +1,18 @@
 {
- "generado": "2027-01-02T10:10:51Z",
- "estado": "r",
- "rojos": 1,
- "amarillos": 4,
+ "generado": "2027-01-02T10:15:21Z",
+ "estado": "a",
+ "rojos": 0,
+ "amarillos": 5,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 06:52; 53 correcciones automáticas."
+   "detalle": "Revisada a las 07:11; 5 correcciones automáticas."
   },
   {
    "nombre": "Fuentes por noticia",
-   "estado": "r",
-   "detalle": "17 de 86 noticias (20 %) con dos o más medios · 229 fuentes sanas en el directorio. Desde el 31-12-2026: -18 puntos y +11 fuentes. · 📈 Meta en curso (verde desde 60 %): sube con el buscador diario de fuentes y la búsqueda de un segundo medio en cada edición.",
+   "estado": "a",
+   "detalle": "28 de 86 noticias (33 %) con dos o más medios · 229 fuentes sanas en el directorio. Desde el 31-12-2026: -5 puntos y +11 fuentes. · 📈 Meta en curso (verde desde 60 %): sube con el buscador diario de fuentes y la búsqueda de un segundo medio en cada edición.",
    "reparando": false
   },
   {
@@ -34,7 +34,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "4 vistas con detalles: pt-1280, pt-390, fr-1280, fr-390 (GitHub 07:06). · 🔧 En reparación automática desde las 06:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "4 vistas con detalles: pt-1280, pt-390, fr-1280, fr-390 (GitHub 07:06). · 🔧 En reparación automática desde las 07:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -78,26 +78,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "11 % del cupo gratis diario de lecturas (529.532 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 19 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "11 % del cupo gratis diario de lecturas (531.835 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 19 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2027-01-02T10:10:51Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2027-01-02T10:10:51Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
