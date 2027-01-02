@@ -15022,7 +15022,8 @@ def podcast_antes_que_radios_747():
     """Regla 747: en el Índice, Podcast va en el tercer mosaico y Radios en el quinto."""
     import re
     js = open("sitio/modulos/radio_podcast.js", encoding="utf-8").read()
-    assert re.search(r"\.cn-pod-btn\{order:2!important", js), "Podcast debe tener order:2"
+    assert '.cn-pod-btn[aria-controls="cnPod"]{order:2!important}' in js, "Podcast (solo su botón) debe tener order:2"
+    assert not re.search(r"\.cn-pod-btn\{order:2", js), "el order:2 no puede tocar a Resumen, que comparte la clase cn-pod-btn"
     assert ".cn-radio-m>button{order:4!important}" in js, "Radios debe tener order:4"
     res = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
     assert ".cn-res-btn{order:-1!important}" in res, "Resumen debe seguir primero"
