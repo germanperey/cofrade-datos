@@ -2,10 +2,10 @@
  "fecha": "2027-01-02",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
-  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 105 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: Voz maestra: perfil diario de la voz pagada del Resumen, comparación con las voces gratis y recetas (el archivo no existe)",
+  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 106 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
  ],
- "generado": "2027-01-02T09:25-03:00",
+ "generado": "2027-01-02T10:53-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -277,10 +277,10 @@
    "dueno": "vuelos-vivo.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 2275 datos",
+   "detalle": "del 02-01 (0 d) · 2530 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 2275
+   "elementos": 2530
   },
   {
    "archivo": "ciencia-archivo.json",
@@ -288,10 +288,10 @@
    "dueno": "ciencia-archivo.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 372 datos",
+   "detalle": "del 02-01 (0 d) · 370 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 372
+   "elementos": 370
   },
   {
    "archivo": "senado-votaciones.json",
@@ -527,10 +527,10 @@
    "dueno": "vigia.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 135 datos",
+   "detalle": "del 02-01 (0 d) · 141 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 135
+   "elementos": 141
   },
   {
    "archivo": "salud-idiomas.json",
@@ -626,10 +626,10 @@
    "dueno": "indice-ediciones.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 198 datos",
+   "detalle": "del 02-01 (0 d) · 201 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 198
+   "elementos": 201
   },
   {
    "archivo": "exa-uso.json",
@@ -678,10 +678,10 @@
    "dueno": "auditor-voces.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 71 datos",
+   "detalle": "del 02-01 (0 d) · 64 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 71
+   "elementos": 64
   },
   {
    "archivo": "turistas-hoy.json",
@@ -700,10 +700,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 57 datos",
+   "detalle": "del 02-01 (0 d) · 60 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 57
+   "elementos": 60
   },
   {
    "archivo": "reparador.json",
@@ -777,9 +777,9 @@
    "dueno": "kpi-explica.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 01-01 (1 d) · 4 datos",
-   "fecha": "2027-01-01",
-   "edad": 1,
+   "detalle": "del 02-01 (0 d) · 4 datos",
+   "fecha": "2027-01-02",
+   "edad": 0,
    "elementos": 4
   },
   {
@@ -788,9 +788,9 @@
    "dueno": "juegos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 01-01 (1 d) · 4 datos",
-   "fecha": "2027-01-01",
-   "edad": 1,
+   "detalle": "del 02-01 (0 d) · 4 datos",
+   "fecha": "2027-01-02",
+   "edad": 0,
    "elementos": 4
   },
   {
@@ -1047,6 +1047,14 @@
    "elementos": 620
   },
   {
+   "archivo": "voz-maestra.json",
+   "lector": "Voz maestra: perfil diario de la voz pagada del Resumen, comparación con las voces gratis y recetas",
+   "dueno": "voz-maestra.yml (regla 760)",
+   "grave": false,
+   "estado": "FALTA",
+   "detalle": "el archivo no existe"
+  },
+  {
    "archivo": "voz-aprendida.json",
    "lector": "Diccionario que el oído diario aprendió solo; puede pasar días sin palabras nuevas (regla 459)",
    "dueno": "voz-aprendizaje.yml",
@@ -1063,10 +1071,10 @@
    "dueno": "a mano y editor diario (regla 618)",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 2461 datos",
+   "detalle": "del 02-01 (0 d) · 2617 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 2461
+   "elementos": 2617
   },
   {
    "archivo": "idiomas-prueba.json",
@@ -1074,10 +1082,10 @@
    "dueno": "probar-idiomas.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 1572 datos",
+   "detalle": "del 02-01 (0 d) · 1618 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 1572
+   "elementos": 1618
   },
   {
    "archivo": "velocidad.json",
@@ -1166,12 +1174,11 @@
   ],
   "sin_recuperar": [],
   "voces": [
-   "de: 109 frases con la voz del aparato en la lectura completa (ej.: Erste: Die USA und Israel starten eine neue Offensive gegen den Iran, )",
-   "fr: 95 frases con la voz del aparato en la lectura completa (ej.: Première: Les États-Unis et Israël lancent une nouvelle offensive cont)",
-   "pt: 6 frases con la voz del aparato en la lectura completa (ej.: O fundo co-financiado até ao 85 por cento a empresas de base científic)"
+   "de: 3 frases con la voz del aparato en la lectura completa (ej.: Kast im gleichen Zeitraum: 3 von 8 (38 Prozent seiner 8 Leitverspreche)",
+   "fr: 1 frases con la voz del aparato en la lectura completa (ej.: L'état-major ukrainien a également fait état de 44 blessés ; Moscou a )"
   ],
   "memoria": 60
  },
  "graves": 0,
- "avisos": 0
+ "avisos": 1
 }
