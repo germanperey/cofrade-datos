@@ -1,5 +1,5 @@
 {
- "generado": "2027-01-02T14:15:23Z",
+ "generado": "2027-01-02T14:25:22Z",
  "intentos": {
   "luz:Centinela": "2027-01-02T13:55:21Z",
   "luz:Revisión visual en 5 idiomas": "2027-01-02T10:10:51Z",
@@ -61,7 +61,8 @@
   "exa_agotado:2027-01": "2027-01-01T00:00:45Z",
   "diaria:Crecimiento de lectores:2027-01-01": "2027-01-01T00:00:45Z",
   "fuentes:2027-01-02": "2027-01-02T00:00:27Z",
-  "diaria:Crecimiento de lectores:2027-01-02": "2027-01-02T00:00:27Z"
+  "diaria:Crecimiento de lectores:2027-01-02": "2027-01-02T00:00:27Z",
+  "reloj:voz-maestra.yml": "2027-01-02T14:05:00Z"
  },
  "previos": {
   "flujo:oido-prueba.yml": 49322237432,
@@ -82,6 +83,13 @@
   "flujo:panoramas.yml": 52514379324
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "voz-maestra.yml",
+   "motivo": "no partió a las 14:05 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2027-01-02T14:25:22Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "auditor-voces.yml",
@@ -491,13 +499,6 @@
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
-   "motivo": "Centinela en rojo",
-   "ok": true,
-   "hora": "2026-12-31T10:46:06Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
    "motivo": "Centinela en rojo",
    "ok": true,
    "hora": "2026-12-31T10:46:06Z"
