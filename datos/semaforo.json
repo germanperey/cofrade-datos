@@ -1,13 +1,13 @@
 {
- "generado": "2027-01-02T11:45:23Z",
+ "generado": "2027-01-02T11:55:23Z",
  "estado": "r",
- "rojos": 1,
+ "rojos": 2,
  "amarillos": 4,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 08:40; 0 correcciones automáticas."
+   "detalle": "Revisada a las 08:50; 0 correcciones automáticas."
   },
   {
    "nombre": "Fuentes por noticia",
@@ -39,13 +39,14 @@
   {
    "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "2 idiomas con la voz incompleta: en: 5 frases con la voz del aparato en la lectura completa (ej.: Cielo: January 1, 2027 antes del alba, event. la Luna menguante a unos) · fr: 9 frases con la voz del aparato en la lectura completa (ej.: Le fonds cofinance jusqu'à 85 pour cent aux entreprises ayant une base) · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "2 idiomas con la voz incompleta: en: 5 frases con la voz del aparato en la lectura completa (ej.: Cielo: January 1, 2027 antes del alba, event. la Luna menguante a unos) · fr: 9 frases con la voz del aparato en la lectura completa (ej.: Le fonds cofinance jusqu'à 85 pour cent aux entreprises ayant une base) · 🔧 En reparación automática desde las 08:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de audios",
-   "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (01-01-2027, 10:47 UTC)."
+   "estado": "r",
+   "detalle": "1 audios con problemas que no pudo reparar solo: radio-marchile.en: falta publicar marchile.en.mp3 y marchile.en.json · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Banderas del sitio",
@@ -55,7 +56,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2027-01-02 11:16 UTC · cc613cc7"
+   "detalle": "PUBLICADO · 2027-01-02 11:47 UTC · 3a880861"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -78,17 +79,17 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "14 % del cupo gratis diario de lecturas (683.702 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 37 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "15 % del cupo gratis diario de lecturas (754.645 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 45 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
+   "flujo": "auditor-audios.yml",
+   "motivo": "Auditor de audios en rojo",
    "ok": true,
-   "hora": "2027-01-02T11:45:23Z"
+   "hora": "2027-01-02T11:55:23Z"
   }
  ],
  "escalar": [],
@@ -106,6 +107,13 @@
    "desde": "2027-01-02T11:45:23Z",
    "flujos": [
     "auditor-voces.yml"
+   ]
+  },
+  {
+   "luz": "Auditor de audios",
+   "desde": "2027-01-02T11:55:23Z",
+   "flujos": [
+    "auditor-audios.yml"
    ]
   }
  ]
