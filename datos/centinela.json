@@ -2,10 +2,10 @@
  "fecha": "2027-01-02",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: Cupo gratis de Exa (gasto del mes) (trae 5 datos y hace 7 días traía 20 (perdió más de la mitad))",
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 106 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
  ],
- "generado": "2027-01-02T12:31-03:00",
+ "generado": "2027-01-02T12:44-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -636,8 +636,8 @@
    "lector": "Cupo gratis de Exa (gasto del mes)",
    "dueno": "pulso.yml",
    "grave": false,
-   "estado": "ACHICADO",
-   "detalle": "trae 5 datos y hace 7 días traía 20 (perdió más de la mitad)",
+   "estado": "OK",
+   "detalle": "del 02-01 (0 d) · 5 datos",
    "fecha": "2027-01-02",
    "edad": 0,
    "elementos": 5
@@ -681,10 +681,10 @@
    "dueno": "auditor-voces.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 57 datos",
+   "detalle": "del 02-01 (0 d) · 69 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 57
+   "elementos": 69
   },
   {
    "archivo": "turistas-hoy.json",
@@ -703,10 +703,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 55 datos",
+   "detalle": "del 02-01 (0 d) · 56 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 55
+   "elementos": 56
   },
   {
    "archivo": "reparador.json",
@@ -1033,10 +1033,10 @@
    "dueno": "voz-aprendizaje.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 1227 datos",
+   "detalle": "del 02-01 (0 d) · 1267 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 1227
+   "elementos": 1267
   },
   {
    "archivo": "voz-naturalidad.json",
@@ -1179,9 +1179,13 @@
    "Sube siempre la prueba nueva de pruebas.py en el mismo envío que el código que prueba, tras correr las 308 pruebas completas."
   ],
   "sin_recuperar": [],
-  "voces": [],
+  "voces": [
+   "de: 1 frases con la voz del aparato en la lectura completa (ej.: Frachter: 2; Fähren: 3; Schlepper und Versorger: 2.)",
+   "fr: 1 frases con la voz del aparato en la lectura completa (ej.: Cargos: 2; Bacs: 3; Remorqueurs et soutien: 2.)",
+   "pt: 2 frases con la voz del aparato en la lectura completa (ej.: Dólar observado: 1.025,86 pesos chilenos, sobe 0,38 por cento (04/01/2)"
+  ],
   "memoria": 60
  },
  "graves": 0,
- "avisos": 1
+ "avisos": 0
 }
