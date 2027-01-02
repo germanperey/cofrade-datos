@@ -439,14 +439,14 @@ async function traducirIA(t, env, l = "en") {
 // 04-12-2026 (ajuste 62): también portugués, francés y alemán (/pt.json, /fr.json, /de.json); su memoria va en la tabla
 // «traducciones_l» de la misma base D1 (es, idioma, traducción), que se crea sola la primera vez.
 async function traduccionesPortada(env, ctx, l = "en") {
-  const { cuerpo, p } = await cuerpoPortada(ctx, env);
+  const { cuerpo, p, hero } = await cuerpoPortada(ctx, env);   // regla 755: también la portada de arriba (noticia del día, botones)
   const cache = caches.default;
-  const clave = new Request("https://cache.cofrad.es/" + (l === "en" ? "en-portada-v2/" : `tr-portada-v1/${l}/`) + encodeURIComponent((p && p.generado) || "sin-pulso") + "/" + fechaChile());
+  const clave = new Request("https://cache.cofrad.es/" + (l === "en" ? "en-portada-v3/" : `tr-portada-v2/${l}/`) + encodeURIComponent((p && p.generado) || "sin-pulso") + "/" + fechaChile());
   const c = await cache.match(clave);
   if (c) return c.json();
   const res = {};
   const paraIA = [];
-  for (const t of textos(cuerpo, l)) {
+  for (const t of textos((hero || "") + cuerpo, l)) {
     const f = fijoL(t, l);
     if (f !== null) res[t] = f;
     else if (/[a-záéíóúñ]{2}/.test(t)) paraIA.push(t);   // cifras como «US$6,30» o siglas no se mandan a traducir
@@ -1198,6 +1198,7 @@ document.addEventListener('DOMContentLoaded',rotulo)})();`;   // el inglés guar
 
 // Diccionario de los textos fijos de la portada (los dinámicos se traducen en /en.json)
 const EN_FIJO = {
+  "Lo que mueve la aguja hoy": "What moves the needle today", "Escúchalo en 2 minutos": "Listen in 2 minutes", "El resumen de hoy, en voz": "Today’s summary, read aloud", "Lee la Edición de hoy": "Read today’s edition", "Lee la última Edición": "Read the latest edition", "Leído en": "Read in", "esta semana": "this week",   // regla 755: portada B2 Pro
   "Edición de hoy": "Today's edition", "Diario de hoy": "Today News", "En vivo": "Live", "Archivo": "Archive", "Archivos": "Archives", "Socios": "Members", "Sponsors": "Sponsors", "Publicite": "Advertise",
   "Cofrade News, portada": "Cofrade News, home", "Cambiar entre modo claro y oscuro": "Switch between light and dark mode", "Secciones": "Sections",
   "El diario de la mañana · gratuito": "The morning paper · free",
@@ -1975,12 +1976,7 @@ ${cintaConcurso()}${INVITA_PORTADA}
 <section id="en-vivo" aria-labelledby="t-vivo"><h3 id="t-vivo"><span class="vivo">En vivo</span></h3>
 <p class="sub">${hora ? `Actualizado a las ${esc(hora)}${p.proxima ? ` · próxima actualización ${esc(p.proxima)}` : ""}.` : "Se actualiza cada 2 horas, de 07:00 a 23:00."} ${p && p.aire && (p.aire.ciudades || []).length ? VIVO_FUENTES_AIRE : VIVO_FUENTES}</p>
 ${bloqueCifras(p)}<style>${RADIOS_PORTADA_CSS}</style>${bloqueRadiosPortada()}${reproductorRadio({ fab: true })}${bloqueTierra(p)}${bloqueTitulares(p)}</section>${SUBIR_PORTADA}
-<section aria-labelledby="t-gal"><h2 class="titulo-lujo" id="t-gal">Así se ve por dentro</h2><p class="sub">Algunos de los gráficos de la edición, tal como los recibes cada mañana.</p>
-<div class="galeria">
-<div class="g-fila"><figure style="--r:2.347"><img src="/capturas/indicadores.webp" alt="Gráfico del dólar en los últimos dos meses" loading="lazy" width="1000" height="426"><figcaption><b>Indicadores y monedas</b>El dólar día a día, con la UF, el euro y el yuan.</figcaption></figure><figure style="--r:1.086"><img src="/capturas/mercados.webp" alt="Variación diaria de los mercados" loading="lazy" width="962" height="886"><figcaption><b>Mercados</b>Wall Street, cobre, petróleo, IPSA y bolsas de Europa.</figcaption></figure></div>
-<div class="g-fila"><figure style="--r:1.387;--f:#FBF8F2"><img src="/capturas/perspectivas-2050.webp" alt="Inversión en megaproyectos por sector" loading="lazy" width="1000" height="721"><figcaption><b>Perspectivas 2050</b>Inversión en megaproyectos por sector.</figcaption></figure><figure style="--r:2.725;--f:#FBF8F2"><img src="/capturas/estrecho.webp" alt="Mapa del Estrecho de Magallanes" loading="lazy" width="1000" height="367"><figcaption><b>Mar y navegación</b>Oleaje, mareas y el paso por el Estrecho de Magallanes.</figcaption></figure></div>
-<div class="g-fila"><figure style="--r:0.564"><img src="/capturas/industrias.webp" alt="Mapa de Chile por industria" loading="lazy" width="700" height="1242"><figcaption><b>Industrias de Chile</b>Qué produce cada región.</figcaption></figure><figure style="--r:3.135"><img src="/capturas/gobiernos.webp" alt="Indicadores económicos por gobierno" loading="lazy" width="1000" height="319"><figcaption><b>Avances por gobierno</b>Crecimiento, inflación, desempleo y deuda.</figcaption></figure></div>
-</div></section>
+
 <section id="puente" style="border:0;padding:0"><div class="puente"><img class="agua" src="/marca-agua.webp" alt="" aria-hidden="true">
 <span class="kicker">Para socios · Inauguración el 15 de diciembre</span><h2>Puente de Mando · Dashboard Financiero</h2>
 <p class="lede">Para quienes toman decisiones: bolsa chilena y extranjera, ETF, cripto y blockchain, el dinero que entra y sale de Chile, y el radar político y regulatorio que mueve los mercados. Todo en un solo lugar, explicado en simple.</p>

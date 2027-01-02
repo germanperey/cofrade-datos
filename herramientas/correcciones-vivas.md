@@ -3603,3 +3603,11 @@ Prueba: portada_b2_pro_753
 ## 754 · En el Índice, el botón ya abierto sigue en la secuencia con brillo plateado (02-01-2027)
 Germán (08:41): «cuando alguno de esos botones ya se ha abierto antes, el efecto glow no va a cambiar, pero sí va a cambiar el color del brillo [...] en vez de ser un brillo dorado, que sea un brillo gris [...] un poco más tenue». Resumen, Escuchar y Podcast siguen la secuencia de la regla 751; el que el lector ya abrió hoy pasa a un halo plateado más suave, sincronizado con el mismo reloj. Al día siguiente vuelve al dorado.
 Prueba: glow_visto_plateado_754
+
+## 755 · La portada nueva se traduce completa y el audio cambia de idioma (02-01-2027)
+Germán (09:01): «Cuando quise traducirlo a otro idioma, se mantiene en español. Eso es un error [...] junto con traducir el idioma, tienes que cambiar el audio. El audio del resumen de los 2 minutos del día [...] Ese cambio es urgente». La traducción de la portada armaba su diccionario solo con la parte de abajo; ahora incluye también la portada de arriba (noticia del día, las otras 2, clima, botones), con caché nueva (en-portada-v3 y tr-portada-v2). Los textos fijos nuevos van en inglés, portugués, francés y alemán. «Escúchalo en 2 minutos» toca el audio del idioma elegido y, si el lector cambia de idioma mientras suena, pasa al audio de ese idioma; si ese audio no está, suena el de español.
+Prueba: portada_traducida_755
+
+## 756 · Fuera la galería «Así se ve por dentro» de la portada (02-01-2027)
+Germán (09:01): «saquémoslos del Home para que el lector entre finalmente a la edición del día, descubra cómo son los gráficos». Se quita la sección con las capturas de gráficos; las imágenes siguen guardadas por si se necesitan en otra parte.
+Prueba: sin_galeria_portada_756

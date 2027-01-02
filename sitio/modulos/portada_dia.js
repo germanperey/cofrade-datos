@@ -6,7 +6,8 @@
 //    flecha instala Cofrade News en el teléfono o el computador (usa el mismo botón «Instalar» de la portada, que ya sabe qué hacer en
 //    iPhone, Android y computador). La flecha late y brilla porque es el botón que trae lectores de vuelta cada día.
 //  · Fecha, ícono del tiempo y mínima y máxima de Santiago (Open-Meteo), un poco más grandes.
-//  · «Escúchalo en 2 minutos» toca el resumen en audio del día (dura cerca de 1 min 50 s) en el idioma del lector.
+//  · «Escúchalo en 2 minutos» toca el resumen en audio del día (dura cerca de 1 min 50 s) en el idioma del lector; si cambia el idioma
+//    mientras suena, pasa al audio de ese idioma (regla 755). Los textos de esta portada entran al diccionario de traducción (regla 755).
 //  · «Lee la Edición de hoy» y «Datos para Turistas» van siempre juntos, uno al lado del otro; en pantallas chicas, mientras el lector
 //    todavía no llega a ellos, aparecen en una barra fija abajo.
 //  · «Leído en más de N países esta semana»: países con 5 lectores o más en 7 días, contados en la base del sitio (sin robots de nube),
@@ -174,5 +175,6 @@ bb.addEventListener('click',function(){var b=D.getElementById('instalar-b');if(b
 var au=null;function src(){var l=w.__lang||'es';return '/audio/'+pl.getAttribute('data-f')+(l&&l!=='es'?'-'+l:'')+'.mp3'}
 pl.addEventListener('click',function(){try{if(!au){au=new Audio();au.preload='none';au.addEventListener('ended',function(){pl.setAttribute('aria-pressed','false')});au.addEventListener('pause',function(){pl.setAttribute('aria-pressed','false')});au.addEventListener('play',function(){pl.setAttribute('aria-pressed','true')});au.addEventListener('error',function(){if(au.__es)return;au.__es=1;au.src='/audio/'+pl.getAttribute('data-f')+'.mp3';au.play().catch(function(){})})}
 if(!au.paused){au.pause();return}var s=src();if(au.__s!==s){au.__s=s;au.__es=0;au.src=s}[].forEach.call(D.querySelectorAll('audio,video'),function(a){if(a!==au&&!a.paused)a.pause()});au.play().catch(function(){});try{if(w.cnEv)w.cnEv('portada_escuchar')}catch(e){}}catch(e){}});
+try{new MutationObserver(function(){if(!au)return;var s=src();if(au.__s===s)return;var sonaba=!au.paused;au.__s=s;au.__es=0;au.src=s;if(sonaba)au.play().catch(function(){})}).observe(D.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}
 function mira(){if(!acc||!fija)return;var r=acc.getBoundingClientRect(),h=w.innerHeight||D.documentElement.clientHeight;var on=r.top>h-8;fija.classList.toggle('ver',on);D.documentElement.classList.toggle('pd-fija-on',on)}
 if(acc&&fija){w.addEventListener('scroll',mira,{passive:true});w.addEventListener('resize',mira);setTimeout(mira,400)}})()</script>`;

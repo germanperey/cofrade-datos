@@ -15158,6 +15158,32 @@ def glow_visto_plateado_754():
 
 PRUEBAS.append(glow_visto_plateado_754)
 
+
+def portada_traducida_755():
+    """Regla 755: el diccionario de traducción incluye la portada de arriba y el audio sigue al idioma."""
+    import json
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "const { cuerpo, p, hero } = await cuerpoPortada(ctx, env);" in w and 'textos((hero || "") + cuerpo, l)' in w
+    assert '"en-portada-v3/"' in w and "tr-portada-v2/" in w, "caché nueva para no servir el diccionario viejo"
+    assert '"Lo que mueve la aguja hoy": "What moves the needle today"' in w and '"Escúchalo en 2 minutos": "Listen in 2 minutes"' in w
+    d = json.load(open("sitio/modulos/portada_idiomas.json", encoding="utf-8"))
+    for l in ("pt", "fr", "de"):
+        for k in ("Lo que mueve la aguja hoy", "Escúchalo en 2 minutos", "El resumen de hoy, en voz", "Lee la Edición de hoy", "Lee la última Edición", "Leído en", "esta semana"):
+            assert d[l].get(k), (l, k)
+    m = open("sitio/modulos/portada_dia.js", encoding="utf-8").read()
+    assert "attributeFilter:['lang']" in m and "var l=w.__lang||'es'" in m and "au.src='/audio/'+pl.getAttribute('data-f')+'.mp3'" in m
+
+
+PRUEBAS.append(portada_traducida_755)
+
+def sin_galeria_portada_756():
+    """Regla 756: la portada ya no muestra «Así se ve por dentro»."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert '<section aria-labelledby="t-gal">' not in w and 'src="/capturas/indicadores.webp"' not in w
+
+
+PRUEBAS.append(sin_galeria_portada_756)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
