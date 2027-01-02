@@ -5,7 +5,7 @@
   "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 105 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2027-01-02T05:25-03:00",
+ "generado": "2027-01-02T05:45-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -101,10 +101,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 16127 datos",
+   "detalle": "del 02-01 (0 d) · 16128 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 16127
+   "elementos": 16128
   },
   {
    "archivo": "uv.csv",
@@ -167,10 +167,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 7469 datos",
+   "detalle": "del 02-01 (0 d) · 7495 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 7469
+   "elementos": 7495
   },
   {
    "archivo": "estado.json",
@@ -178,10 +178,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 2239 datos",
+   "detalle": "del 02-01 (0 d) · 2238 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 2239
+   "elementos": 2238
   },
   {
    "archivo": "conflictos-radar.json",
@@ -266,10 +266,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 01-01 (1 d) · 700 datos",
+   "detalle": "del 01-01 (1 d) · 698 datos",
    "fecha": "2027-01-01",
    "edad": 1,
-   "elementos": 700
+   "elementos": 698
   },
   {
    "archivo": "vuelos-vivo.json",
@@ -406,10 +406,10 @@
    "dueno": "tarea:trig_01TfNXi26KfTWEzqAZfa38Fb",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 1007 datos",
+   "detalle": "del 02-01 (0 d) · 1003 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 1007
+   "elementos": 1003
   },
   {
    "archivo": "ediciones.json",
@@ -461,10 +461,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 2655 datos",
+   "detalle": "del 02-01 (0 d) · 2659 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 2655
+   "elementos": 2659
   },
   {
    "archivo": "publicidad.json",
@@ -821,10 +821,10 @@
    "dueno": "auditor-cierre.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 01-01 (1 d) · 20 datos",
-   "fecha": "2027-01-01",
-   "edad": 1,
-   "elementos": 20
+   "detalle": "del 02-01 (0 d) · 18 datos",
+   "fecha": "2027-01-02",
+   "edad": 0,
+   "elementos": 18
   },
   {
    "archivo": "comunas-hoy.json",
@@ -854,10 +854,10 @@
    "dueno": "a mano, piloto 24-12-2026",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 01-01 (1 d) · 1078 datos",
-   "fecha": "2027-01-01",
-   "edad": 1,
-   "elementos": 1078
+   "detalle": "del 02-01 (0 d) · 1179 datos",
+   "fecha": "2027-01-02",
+   "edad": 0,
+   "elementos": 1179
   },
   {
    "archivo": "tendencias-tr.json",
@@ -1156,18 +1156,16 @@
    "Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficia",
    "Si cambia un texto que el lector dice (noticias de comunas, traducciones), la voz de Catalina se graba de nuevo al tiro, esperando a que el sitio ya muestre el ",
    "Cuando GitHub se cae (no conecta al puerto 443, error 503, «bad pack header», «RPC failed») no es un error del programa: el Agente reparador relanza el flujo y ",
+   "Divide en lotes o aumenta el tiempo límite de ejecución en los pasos masivos de voz para evitar cancelaciones por tiempo agotado.",
    "Sube siempre la prueba nueva en el mismo envío que el código correspondiente tras correr todas las pruebas.",
    "Subir siempre las pruebas de pruebas.py en el mismo envío que el código correspondiente tras correr la suite completa.",
    "Sube siempre las pruebas en el mismo envío que el código y ejecuta la suite completa antes de integrar.",
    "Administrar el flujo de peticiones a Cloudflare Browser Rendering para no exceder la cuota diaria 429.",
    "Sube siempre la prueba nueva de pruebas.py en el mismo envío que el código que prueba, tras correr las 308 pruebas completas.",
-   "Sube siempre las pruebas.py y el código a probar en el mismo commit tras correr la suite completa.",
-   "Sube siempre las pruebas de pruebas.py y el código modificado en el mismo envío para evitar descalces."
+   "Sube siempre las pruebas.py y el código a probar en el mismo commit tras correr la suite completa."
   ],
   "sin_recuperar": [
-   "Datos oficiales del día",
-   "Datos oficiales del día",
-   "Datos oficiales del día"
+   "Voz neuronal"
   ],
   "voces": [],
   "memoria": 60
