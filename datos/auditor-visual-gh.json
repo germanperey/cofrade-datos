@@ -1,109 +1,59 @@
 {
  "fecha": "2027-01-01",
- "hora": "06:15",
+ "hora": "06:22",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 26
+   "segundos": 25
   },
   "es-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 34
+   "segundos": 33
   },
   "en-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en en quedan 9 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 50»"
-    }
-   ],
-   "segundos": 28,
-   "espanol": [
-    "Calculado por Cofrade News con el voto de cada parlamentario en las 50",
-    "Calculado por Cofrade News con el voto de cada parlamentario en las 50",
-    "Calculado por Cofrade News con el voto de cada parlamentario en las 50",
-    "Para saber los Wh: multiplica los mAh por el voltaje y divide por 1.00",
-    "No pueden viajar en ningún equipaje los licores de 70% o más, la benc",
-    "Puedes comprar los útiles y el uniforme en la tienda que quieras. No t",
-    "Las recomendaciones del Ministerio de Salud para evitar la picadura de",
-    "Inclina los billetes de $10,000 y $20,000: los soles de la franja 3D s",
-    "Toca: el billete tiene relieve en el retrato, los números y los textos"
-   ],
-   "resto": {
-    "cache": 1835,
-    "pedidos": 88,
-    "sin_tr": 74,
-    "ejemplos": [
-     "Regula los sistemas de inteligencia artificial, la robótica y las tecnologías conexas, en ",
-     "Equipaje de mano: qué puedes subir al avión",
-     "Vigente hasta el April 2, 2027",
-     "Las reglas de la DGAC para power bank, líquidos y aerosoles.",
-     "Power bank: máximo 2 por persona, solo en el equipaje de mano y de hasta 100 Wh cada uno. ",
-     "El power bank no se puede recargar a bordo y la aerolínea puede prohibirlo, así que pregún",
-     "Para saber los Wh: multiplica los mAh por el voltaje y divide por 1,000. Uno de 20,000 mAh",
-     "Revisa la lista de la DGAC"
-    ]
-   },
-   "red": [
-    "falló https://www.cofrad.es/cdn-cgi/rum?"
-   ]
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 36
+   "segundos": 34
   },
   "pt-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 29
+   "segundos": 26
   },
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 39
+   "segundos": 36
   },
   "fr-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 29
+   "segundos": 26
   },
   "fr-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 38
+   "segundos": 35
   },
   "de-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 30
+   "segundos": 26
   },
   "de-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí de y la página quedó en en-US"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 56,
-   "red": [
-    "503 https://www.cofrad.es/edicion/2027-01-01?voz=0&l=de"
-   ]
+   "ok": true,
+   "problemas": [],
+   "segundos": 36
   }
  },
  "reparado_cache": [],
- "pendientes": [
-  "en-1280: idioma_mezclado · en en quedan 9 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 50»",
-  "de-390: idioma · pedí de y la página quedó en en-US",
-  "de-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
- ]
+ "pendientes": []
 }
