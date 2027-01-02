@@ -1,8 +1,8 @@
 {
- "generado": "2027-01-02T13:45:21Z",
+ "generado": "2027-01-02T13:55:21Z",
  "estado": "r",
  "rojos": 1,
- "amarillos": 3,
+ "amarillos": 4,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -17,8 +17,9 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "v",
-   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
+   "estado": "a",
+   "detalle": "1 avisos menores (sin fallas graves). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Vigía del sitio",
@@ -77,20 +78,36 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "26 % del cupo gratis diario de lecturas (1.284.106 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 82 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "26 % del cupo gratis diario de lecturas (1.316.026 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 80 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "2 idiomas con la voz incompleta: fr: 1 frases con la voz del aparato en la lectura completa (ej.: L'état-major ukrainien a également fait état de 44 blessés ; Moscou a ) · de: 3 frases con la voz del aparato en la lectura completa (ej.: Kast im gleichen Zeitraum: 3 von 8 (38 Prozent seiner 8 Leitver",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2027-01-02T13:55:21Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2027-01-02T13:55:21Z"
   }
  ],
+ "escalar": [],
  "reparando": [
+  {
+   "luz": "Centinela",
+   "desde": "2027-01-02T13:55:21Z",
+   "flujos": [
+    "vigia.yml",
+    "centinela.yml"
+   ]
+  },
   {
    "luz": "Vigía del sitio",
    "desde": "2027-01-02T12:55:24Z",

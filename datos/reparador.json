@@ -1,7 +1,7 @@
 {
- "generado": "2027-01-02T13:45:21Z",
+ "generado": "2027-01-02T13:55:21Z",
  "intentos": {
-  "luz:Centinela": "2027-01-01T07:00:27Z",
+  "luz:Centinela": "2027-01-02T13:55:21Z",
   "luz:Revisión visual en 5 idiomas": "2027-01-02T10:10:51Z",
   "luz:Vigía del sitio": "2027-01-02T12:55:24Z",
   "luz:Auditor de voces": "2027-01-02T12:55:24Z",
@@ -82,6 +82,20 @@
   "flujo:panoramas.yml": 52514379324
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2027-01-02T13:55:21Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2027-01-02T13:55:21Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
@@ -487,20 +501,6 @@
    "motivo": "Idiomas (PT, FR, DE) en rojo",
    "ok": true,
    "hora": "2026-12-31T10:30:30Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-31T10:25:22Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-31T10:25:22Z"
   }
  ]
 }
