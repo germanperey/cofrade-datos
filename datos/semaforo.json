@@ -1,8 +1,8 @@
 {
- "generado": "2027-01-02T13:55:21Z",
+ "generado": "2027-01-02T14:00:29Z",
  "estado": "r",
  "rojos": 1,
- "amarillos": 4,
+ "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -17,9 +17,8 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "a",
-   "detalle": "1 avisos menores (sin fallas graves). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
   },
   {
    "nombre": "Vigía del sitio",
@@ -78,24 +77,17 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "26 % del cupo gratis diario de lecturas (1.316.026 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 80 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "27 % del cupo gratis diario de lecturas (1.358.206 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 72 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en amarillo",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
    "ok": true,
-   "hora": "2027-01-02T13:55:21Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2027-01-02T13:55:21Z"
+   "hora": "2027-01-02T14:00:29Z"
   }
  ],
  "escalar": [],
@@ -117,7 +109,7 @@
   },
   {
    "luz": "Auditor de voces",
-   "desde": "2027-01-02T12:55:24Z",
+   "desde": "2027-01-02T14:00:29Z",
    "flujos": [
     "auditor-voces.yml"
    ]

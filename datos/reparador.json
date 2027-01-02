@@ -1,10 +1,10 @@
 {
- "generado": "2027-01-02T13:55:21Z",
+ "generado": "2027-01-02T14:00:29Z",
  "intentos": {
   "luz:Centinela": "2027-01-02T13:55:21Z",
   "luz:Revisión visual en 5 idiomas": "2027-01-02T10:10:51Z",
   "luz:Vigía del sitio": "2027-01-02T12:55:24Z",
-  "luz:Auditor de voces": "2027-01-02T12:55:24Z",
+  "luz:Auditor de voces": "2027-01-02T14:00:29Z",
   "luz:Auditor de audios": "2027-01-02T11:55:23Z",
   "reloj:centinela.yml": "2026-12-19T00:20:00Z",
   "reloj:cofrade-datos.yml": "2026-12-18T10:37:00Z",
@@ -82,6 +82,13 @@
   "flujo:panoramas.yml": 52514379324
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2027-01-02T14:00:29Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
@@ -494,13 +501,6 @@
    "motivo": "Centinela en rojo",
    "ok": true,
    "hora": "2026-12-31T10:46:06Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Idiomas (PT, FR, DE) en rojo",
-   "ok": true,
-   "hora": "2026-12-31T10:30:30Z"
   }
  ]
 }
