@@ -1,13 +1,13 @@
 {
- "generado": "2027-01-02T12:45:20Z",
+ "generado": "2027-01-02T12:55:24Z",
  "estado": "r",
- "rojos": 1,
+ "rojos": 2,
  "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 09:01; 0 correcciones automáticas."
+   "detalle": "Revisada a las 09:46; 0 correcciones automáticas."
   },
   {
    "nombre": "Fuentes por noticia",
@@ -22,8 +22,9 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "v",
-   "detalle": "47 revisiones en verde (portada, edición, socios, mercados…)."
+   "estado": "r",
+   "detalle": "1 fallas: Portada completa (galería y «En vivo»). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -65,7 +66,7 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 01:29 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 12:50 UTC)."
   },
   {
    "nombre": "Crecimiento de lectores",
@@ -77,11 +78,26 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "18 % del cupo gratis diario de lecturas (912.789 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 60 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "22 % del cupo gratis diario de lecturas (1.098.256 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 81 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Vigía del sitio en rojo",
+   "ok": true,
+   "hora": "2027-01-02T12:55:24Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2027-01-02T12:55:24Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
@@ -93,8 +109,15 @@
    ]
   },
   {
+   "luz": "Vigía del sitio",
+   "desde": "2027-01-02T12:55:24Z",
+   "flujos": [
+    "vigia.yml"
+   ]
+  },
+  {
    "luz": "Auditor de voces",
-   "desde": "2027-01-02T11:45:23Z",
+   "desde": "2027-01-02T12:55:24Z",
    "flujos": [
     "auditor-voces.yml"
    ]
