@@ -1023,9 +1023,16 @@ def fuentes_buscadas_v2(h, hoy=None, pedir=None, tope=None, segundos=None, secs=
         gq = q2 if len(q2.split()) >= 2 else q1
         if len(gq.split()) >= 2 and _google_permitido(_google_rss(gq)):
             consultas.append((_google_rss(gq), _leer_google))
+        diag = []
         for url, lector in consultas:
             res = buscar(url, lector)
+            n_bruto = len(res)
             res = [n for n in res if not n["fecha"] or desde <= n["fecha"] <= hasta]
+            if os.environ.get("CN_DIAG") == "1":
+                w = _palabras(titulo)
+                mejor = max(((len(w & _palabras(n["titulo"])) / max(1, len(w)), n["fuente"], n["titulo"][:70],
+                              _confiable_v2(n["fuente"], n.get("sitio") or n["url"], propios)) for n in res), default=None)
+                diag.append(f"{'G' if 'google' in url else 'B'}:{n_bruto}/{len(res)} mejor={mejor}")
             res = [dict(n, fuente=_nombre_lindo(_sin_msn(n["fuente"]), n.get("sitio") or n["url"])) for n in res
                    if _confiable_v2(n["fuente"], n.get("sitio") or n["url"], propios)]
             for m_, dom, u_ in _cruzar_v2(titulo, bajada, _dominio(a.group(2)), propio, res):
@@ -1036,6 +1043,8 @@ def fuentes_buscadas_v2(h, hoy=None, pedir=None, tope=None, segundos=None, secs=
             if ya + len(encontrados) >= FUENTES_MAX - 1:
                 break
         encontrados = encontrados[: max(0, FUENTES_MAX - 1 - ya)]
+        if os.environ.get("CN_DIAG") == "1":
+            print(f"DIAG «{titulo[:70]}» q1=«{q1}» q2=«{q2}» → {len(encontrados)} · " + " | ".join(diag))
         li = re.sub(r"<!--f2b\d?-->", "", li)
         if not encontrados:
             marca = "<!--f2b-->" if n_prev == 0 else f"<!--f2b{n_prev + 1}-->"

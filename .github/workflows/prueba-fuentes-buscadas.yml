@@ -41,6 +41,7 @@ jobs:
           CN_BUSQUEDA_SEG: ${{ github.event.inputs.segundos }}
           CN_BUSCAR_FUENTES: "1"
           CN_VERSION: ${{ github.event.inputs.version }}
+          CN_DIAG: "1"
         run: |
           F="${CN_FECHA}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
           git fetch -q origin ediciones --depth 1
