@@ -844,6 +844,217 @@ def fuentes_buscadas(h, hoy=None, pedir=None, tope=None, segundos=None):
     return h, corr
 
 
+# ---------- Regla 762 (02-01-2027, Germán 10:51: «en las noticias de Economía, Política, Emprendimiento y crecimiento Inmobiliario
+# estás citando muy pocas fuentes por cada noticia... reforzarlo, mejorarlo, ampliarlo, con varias fuentes adicionales»).
+# Medido el 02-01: economía 3 de 10, política 6 de 9, emprendimiento 1 de 4 e inmobiliario 1 de 5 noticias con dos o más medios.
+# Causas encontradas en la versión 1 (regla 725): una sola búsqueda por noticia con las 8 primeras palabras del título (si el título
+# está redactado distinto, no calza), un solo buscador (Bing), una lista de medios reconocidos sin los medios económicos,
+# inmobiliarios y de emprendimiento de Chile ni las fuentes oficiales, y la marca <!--f2b--> que impide volver a buscar en las
+# corridas siguientes del día (la noticia puede aparecer en otros medios horas después). La versión 2:
+#   1. parte por las 4 secciones que pidió Germán (el cupo se gastaba en deportes);
+#   2. hace hasta 3 búsquedas por noticia: título, nombres propios y cifras, y Google Noticias de los últimos 4 días (su robots.txt
+#      permite /rss/search; el enlace lleva al medio);
+#   3. suma medios económicos, inmobiliarios y de emprendimiento de Chile y las fuentes oficiales (Banco Central, CMF, Hacienda,
+#      INE, Senado, Gobierno, Minvu, CChC, Corfo) a los reconocidos;
+#   4. reintenta hasta 3 veces en el día (<!--f2b-->, <!--f2b2-->, <!--f2b3-->);
+#   5. mantiene la exigencia de la regla 186 para no atribuirle a un medio algo que no publicó (3 palabras clave o más, la mitad del
+#      título, y 3 en común con la bajada).
+# Corre solo con CN_FUENTES_V2=1 hasta que la prueba gemela la apruebe (regla 627).
+SECS_PRIORIDAD = ("economia", "politica", "emprendimiento", "inmobiliario")
+MEDIOS_CONOCIDOS_V2 = MEDIOS_CONOCIDOS | {
+    "estrategia.cl", "diarioestrategia.cl", "americaeconomia.com", "ellibero.cl", "lasegunda.com", "radiouchile.cl", "tvn.cl",
+    "mega.cl", "cnnchile.com", "interferencia.cl", "elmostrador.cl", "duna.cl", "radiobiobio.cl", "tercerapc.cl", "chocale.cl",
+    "emprendedores.cl", "mercadoyempresas.cl", "plataformaurbana.cl", "portalinmobiliario.com", "archdaily.cl", "eleconomistaamerica.cl",
+    "bnamericas.com", "mch.cl", "reporteminero.cl", "elpulso.cl", "fundssociety.com", "sabes.cl", "elsur.cl", "soychile.cl",
+    "bcentral.cl", "cmfchile.cl", "hacienda.cl", "ine.gob.cl", "ine.cl", "senado.cl", "gob.cl", "minvu.gob.cl", "minvu.cl", "cchc.cl",
+    "corfo.cl", "sii.cl", "prochile.gob.cl", "sernac.cl", "dipres.gob.cl", "cochilco.cl", "bolsadesantiago.com", "fne.gob.cl",
+    "economia.gob.cl", "sofofa.cl", "cnc.cl", "cpc.cl", "imf.org", "worldbank.org", "cepal.org", "oecd.org"}
+NOMBRES_CONOCIDOS_V2 = NOMBRES_CONOCIDOS | {
+    "diario estrategia", "estrategia", "america economia", "el libero", "la segunda", "radio universidad de chile", "tvn", "mega",
+    "24horas", "interferencia", "duna", "radio bio bio", "chocale", "emprendedores", "plataforma urbana", "portal inmobiliario",
+    "archdaily", "bnamericas", "mch", "reporte minero", "el sur", "soychile", "banco central de chile", "cmf", "ministerio de hacienda",
+    "ine", "senado", "gobierno de chile", "minvu", "camara chilena de la construccion", "corfo", "sii", "sernac", "cochilco",
+    "bolsa de santiago", "sofofa", "cepal", "fmi", "ocde", "banco mundial", "la tercera pulso", "pulso", "radio duna", "biobio chile"}
+
+
+def _confiable_v2(nombre, url, propios):
+    d = _dominio(url)
+    if any(d == x or d.endswith("." + x) for x in propios | MEDIOS_CONOCIDOS_V2):
+        return True
+    n = _sin_tilde(_sin_msn(nombre).lower()).strip()
+    n = re.sub(r"\.(cl|com|es|mx|ar|net|org)$", "", n)
+    return n in NOMBRES_CONOCIDOS_V2 or any(n.replace(" ", "") + "." + t in propios | MEDIOS_CONOCIDOS_V2 for t in ("cl", "com", "es"))
+
+
+def _consulta_nombres(titulo, bajada):
+    """Nombres propios, siglas y cifras del título y la bajada (hasta 6): lo que cualquier medio repite aunque redacte distinto."""
+    ws = []
+    for m in re.finditer(r"\b(?:[A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñü]{2,}|[A-ZÑ]{2,6}|\d[\d.,]*%?)", titulo + " " + bajada):
+        w = m.group(0)
+        if _sin_tilde(w.lower()) in _VACIAS or w in ws or (m.start() == 0 and not w.isupper() and not any(c.isdigit() for c in w) and w.lower() in ("el", "la", "los", "las")):
+            continue
+        ws.append(w)
+    return " ".join(ws[:6])
+
+
+def _google_rss(q):
+    from urllib.parse import quote
+    return "https://news.google.com/rss/search?q=" + quote(q + " when:4d") + "&hl=es-419&gl=CL&ceid=CL:es-419"
+
+
+def _leer_google(xml):
+    """RSS de Google Noticias → mismo formato que _leer_bing. La fuente es el medio (<source url=…>); el enlace lleva a su nota."""
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    out = []
+    try:
+        raiz = ET.fromstring(xml)
+    except ET.ParseError:
+        return out
+    for it in raiz.iter("item"):
+        tit = (it.findtext("title") or "").strip()
+        src = it.find("source")
+        medio = (src.text or "").strip() if src is not None else ""
+        sitio = src.get("url", "") if src is not None else ""
+        if medio and tit.endswith(" - " + medio):
+            tit = tit[: -len(medio) - 3]
+        url = (it.findtext("link") or "").strip()
+        if not url.startswith("http") or not tit or not sitio:
+            continue
+        try:
+            fe = parsedate_to_datetime(it.findtext("pubDate")).date().isoformat() if it.findtext("pubDate") else ""
+        except (TypeError, ValueError):
+            fe = ""
+        out.append({"titulo": H.unescape(tit), "resumen": H.unescape(re.sub(r"<[^>]+>", " ", it.findtext("description") or "")),
+                    "url": url, "sitio": sitio, "fuente": medio or _dominio(sitio), "fecha": fe})
+    return out
+
+
+_ROBOTS_GN = {}
+
+
+def _google_permitido(u):
+    if "ok" not in _ROBOTS_GN:
+        import urllib.robotparser
+        rp = urllib.robotparser.RobotFileParser()
+        try:
+            rp.parse(_pedir_texto("https://news.google.com/robots.txt", 10).splitlines())
+            _ROBOTS_GN["ok"] = rp
+        except Exception:   # noqa: BLE001 · sin robots.txt legible no se usa Google Noticias (prudencia)
+            _ROBOTS_GN["ok"] = None
+    rp = _ROBOTS_GN["ok"]
+    return bool(rp and rp.can_fetch("CofradeNews", u))
+
+
+def _cruzar_v2(titulo, bajada, propio_dom, propio_nombre, res):
+    """Regla 186 con la clave del medio real (en Google Noticias el enlace es de Google; el medio viene en «sitio")."""
+    w, ws = _palabras(titulo), _palabras(titulo + " " + bajada)
+    if len(w) < 3:
+        return []
+    cand = []
+    for n in res:
+        wr, wt = _palabras(n["titulo"]), _palabras(n["titulo"] + " " + n["resumen"])
+        k = len(w & wr)
+        if k >= 3 and k / len(w) >= 0.5 and len(ws & wt) >= 3:
+            cand.append((k / len(w), n))
+    cand.sort(key=lambda x: -x[0])
+    out, vistos = [], {propio_dom, "nombre:" + _sin_tilde(propio_nombre.lower())}
+    for _, n in cand:
+        dom = _dominio(n.get("sitio") or n["url"])
+        c = ("msn:" + _sin_tilde(n.get("fuente", "").lower())) if dom.endswith("msn.com") else dom
+        nom = "nombre:" + _sin_tilde(n["fuente"].lower())
+        if c in vistos or nom in vistos:
+            continue
+        vistos |= {c, nom}
+        out.append((n["fuente"], c, n["url"]))
+    return out
+
+
+def _intento_f2b(li):
+    m = re.search(r"<!--f2b(\d?)-->", li)
+    return 0 if not m else int(m.group(1) or 1)
+
+
+def fuentes_buscadas_v2(h, hoy=None, pedir=None, tope=None, segundos=None, secs=None):
+    """Regla 762. → (html, correcciones). Igual contrato que fuentes_buscadas; `tope` cuenta pedidos a los buscadores."""
+    if pedir is None and os.environ.get("CN_BUSCAR_FUENTES") != "1":
+        return h, []
+    import time as _t
+    pedir = pedir or _pedir_texto
+    tope = int(os.environ.get("CN_BUSQUEDA_TOPE_V2") or 90) if tope is None else tope
+    lim = _t.time() + (int(os.environ.get("CN_BUSQUEDA_SEG_V2") or 240) if segundos is None else segundos)
+    f = re.search(r'class="fecha-rep"><time datetime="(\d{4}-\d{2}-\d{2})"', h)
+    hoy = hoy or (dt.date.fromisoformat(f.group(1)) if f else dt.date.today())
+    corr, cuenta = [], [0]
+    propios = _dominios_propios()
+    desde, hasta = (hoy - dt.timedelta(days=4)).isoformat(), (hoy + dt.timedelta(days=1)).isoformat()
+
+    def buscar(url, lector):
+        if cuenta[0] >= tope or _t.time() > lim:
+            return []
+        cuenta[0] += 1
+        try:
+            return lector(pedir(url))
+        except Exception:   # noqa: BLE001 · una búsqueda caída nunca bota la edición
+            return []
+
+    def li_nuevo(mm):
+        li = mm.group(0)
+        n_prev = _intento_f2b(li)
+        ya = len(re.findall(r'class="f2"', li))
+        if 'class="tambien"' in li or ya >= FUENTES_MAX - 1 or n_prev >= 3 or cuenta[0] >= tope or _t.time() > lim:
+            return li
+        t = re.search(r"<strong>(.*?)</strong>", li, re.S)
+        a = re.search(r'(<em class="fuente">.*?<a href="([^"]+)"[^>]*>(.*?)</a>)', li, re.S)
+        if not t or not a:
+            return li
+        titulo = H.unescape(re.sub(r"<[^>]+>", "", t.group(1))).strip()
+        sp = re.search(r"<span>(.*?)</span>", li, re.S)
+        bajada = H.unescape(re.sub(r"<[^>]+>", "", sp.group(1))) if sp else ""
+        propio = H.unescape(re.sub(r"<[^>]+>", "", a.group(3))).strip()
+        ya_doms = {_dominio(u) for u in re.findall(r'class="f2" href="([^"]+)"', li)} | {_dominio(a.group(2))}
+        encontrados, vistos_url = [], set()
+        consultas = []
+        q1, q2 = _consulta(titulo), _consulta_nombres(titulo, bajada)
+        if len(q1.split()) >= 3:
+            consultas.append((_bing_rss(q1), _leer_bing))
+        if len(q2.split()) >= 2 and q2 != q1:
+            consultas.append((_bing_rss(q2), _leer_bing))
+        gq = q2 if len(q2.split()) >= 2 else q1
+        if len(gq.split()) >= 2 and _google_permitido(_google_rss(gq)):
+            consultas.append((_google_rss(gq), _leer_google))
+        for url, lector in consultas:
+            res = buscar(url, lector)
+            res = [n for n in res if not n["fecha"] or desde <= n["fecha"] <= hasta]
+            res = [dict(n, fuente=_nombre_lindo(_sin_msn(n["fuente"]), n.get("sitio") or n["url"])) for n in res
+                   if _confiable_v2(n["fuente"], n.get("sitio") or n["url"], propios)]
+            for m_, dom, u_ in _cruzar_v2(titulo, bajada, _dominio(a.group(2)), propio, res):
+                if u_ in vistos_url or dom in ya_doms or any(dom == x[3] for x in encontrados):
+                    continue
+                vistos_url.add(u_)
+                encontrados.append((m_, dom, u_, dom))
+            if ya + len(encontrados) >= FUENTES_MAX - 1:
+                break
+        encontrados = encontrados[: max(0, FUENTES_MAX - 1 - ya)]
+        li = re.sub(r"<!--f2b\d?-->", "", li)
+        if not encontrados:
+            marca = "<!--f2b-->" if n_prev == 0 else f"<!--f2b{n_prev + 1}-->"
+            return li[:-5] + marca + "</li>" if li.endswith("</li>") else li
+        extra = "".join(f' · <a class="f2" href="{H.escape(u)}" target="_blank" rel="noopener">{H.escape(m)}</a>' for m, _, u, _ in encontrados)
+        a2 = re.search(r'(<em class="fuente">.*?<a href="[^"]+"[^>]*>.*?</a>(?:\s*·\s*<a class="f2"[^>]*>.*?</a>)*)', li, re.S)
+        corr.append(f"regla 762: «{titulo[:60]}» suma {', '.join(x[0] for x in encontrados)}")
+        return li[:a2.end(1)] + extra + li[a2.end(1):] if a2 else li
+
+    orden = list(secs or SECS_PRIORIDAD) + [x for x in SECS_FUENTES if x not in (secs or SECS_PRIORIDAD)]
+    for sec in orden:
+        m = re.search(r'(<section class="sec[^"]*" id="%s">)(.*?)(</section>)' % re.escape(sec), h, re.S)
+        if not m:
+            continue
+        cuerpo = re.sub(r"<li><strong>.*?</li>", li_nuevo, m.group(2), flags=re.S)
+        h = h[:m.start(2)] + cuerpo + h[m.end(2):]
+    return h, corr
+
+
 def cobertura_fuentes(h):
     """Regla 732 (31-12-2026, Germán: «cita al menos dos fuentes por noticia en cada sección»): cuántas noticias de las secciones
     con fuentes traen dos o más medios. → {"noticias": n, "con_dos": k, "pct": %, "por_seccion": {sec: [k, n]}}."""
@@ -1702,7 +1913,7 @@ def aplicar(h):
     corr += c
     h, c = fuentes_cruzadas(h)   # regla 186
     corr += c
-    h, c = fuentes_buscadas(h)   # regla 725: segunda fuente por búsqueda cuando el cruce no la encontró
+    h, c = (fuentes_buscadas_v2 if os.environ.get("CN_FUENTES_V2") == "1" else fuentes_buscadas)(h)   # reglas 725 y 762
     corr += c
     avisos += voto_tardio(h)
     h, c, a = indicadores_completos(h)

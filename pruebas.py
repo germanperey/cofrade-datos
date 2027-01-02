@@ -15282,6 +15282,55 @@ def auditor_voces_ultima_mirada_761():
 PRUEBAS.append(auditor_voces_ultima_mirada_761)
 
 
+def fuentes_v2_762():
+    """Regla 762: más fuentes por noticia. Reintenta la marca f2b, usa Google Noticias con el medio real, descarta sitios
+    desconocidos, no pasa de 3 medios y parte por Economía, Política, Emprendimiento e Inmobiliario. Apagada hasta CN_FUENTES_V2=1."""
+    import importlib, urllib.robotparser
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    A = importlib.import_module("ajustes_dia")
+    rp = urllib.robotparser.RobotFileParser(); rp.parse(["User-agent: *", "Allow: /rss/"]); A._ROBOTS_GN["ok"] = rp
+    viejo = A._dominios_propios
+    A._dominios_propios = lambda datos="datos": set()
+    try:
+        h = ('<p class="fecha-rep"><time datetime="2027-01-02">x</time></p><section class="sec" id="economia"><ul>'
+             '<li><strong>Gobierno confirma rebaja de cuentas de luz desde enero</strong> <span>La rebaja promedio es de 4,6 por ciento en las '
+             'cuentas de luz con alzas en tres regiones</span> <em class="fuente">Fuente: <a href="https://www.latercera.com/x">La Tercera</a></em></li>'
+             '<li><strong>Kauel levanta veintiocho millones de dólares para vigilar ductos</strong> <span>La startup chilena Kauel usa '
+             'inteligencia artificial</span> <em class="fuente">Fuente: <a href="https://df.cl/k">DF</a></em><!--f2b--></li></ul></section>')
+        bing = ('<rss><channel><item><title>Gobierno confirma rebaja en cuentas de luz desde enero con alzas en regiones</title>'
+                '<link>https://www.biobiochile.cl/a</link><description>rebaja promedio cuentas luz regiones</description>'
+                '<pubDate>Fri, 01 Jan 2027 10:00:00 GMT</pubDate><source>BioBioChile</source></item><item><title>Rebaja de cuentas de luz: '
+                'gobierno confirma baja desde enero</title><link>https://www.cryptoblog.xyz/a</link><description>cuentas luz rebaja</description>'
+                '<pubDate>Fri, 01 Jan 2027 10:00:00 GMT</pubDate><source>cryptoblog</source></item></channel></rss>')
+        goog = ('<rss><channel><item><title>Kauel levanta 28 millones de dólares para vigilar ductos con inteligencia artificial - Diario Estrategia</title>'
+                '<link>https://news.google.com/rss/articles/abc</link><description>startup chilena Kauel ductos inteligencia artificial millones dólares</description>'
+                '<pubDate>Sat, 02 Jan 2027 09:00:00 GMT</pubDate><source url="https://www.estrategia.cl">Diario Estrategia</source></item>'
+                '<item><title>Kauel levanta millones dólares vigilar ductos - Emol</title><link>https://news.google.com/rss/articles/def</link>'
+                '<description>startup chilena Kauel ductos inteligencia artificial</description><pubDate>Sat, 02 Jan 2027 09:00:00 GMT</pubDate>'
+                '<source url="https://www.emol.com">Emol</source></item><item><title>Kauel levanta millones dólares vigilar ductos - Otro</title>'
+                '<link>https://news.google.com/rss/articles/ghi</link><description>startup chilena Kauel ductos inteligencia artificial</description>'
+                '<pubDate>Sat, 02 Jan 2027 09:00:00 GMT</pubDate><source url="https://www.biobiochile.cl">BioBioChile</source></item></channel></rss>')
+        def pedir(u):
+            return goog if "news.google" in u else (bing if "luz" in u.lower() else "<rss><channel></channel></rss>")
+        h2, c = A.fuentes_buscadas_v2(h, pedir=pedir)
+        assert "cryptoblog" not in h2 and "BioBioChile</a></em></li>" in h2.split("Kauel")[0], h2   # desconocido fuera
+        kauel = h2.split("Kauel", 1)[1]
+        assert kauel.count('class="f2"') == 2 and "Diario Estrategia" in kauel and "Emol" in kauel and "f2b" not in kauel, kauel   # tope 3 medios
+        h3, _ = A.fuentes_buscadas_v2(h.replace("<!--f2b-->", "<!--f2b3-->"), pedir=pedir)
+        assert "<!--f2b3-->" in h3 and h3.split("Kauel", 1)[1].count('class="f2"') == 0   # 3 intentos: no se busca más
+        h4, _ = A.fuentes_buscadas_v2(h.replace("Kauel", "Zzz Kauel").replace("startup", "x"), pedir=lambda u: "<rss><channel></channel></rss>")
+        assert "<!--f2b2-->" in h4, h4   # sin respaldo: cuenta un intento más
+        assert A.SECS_PRIORIDAD == ("economia", "politica", "emprendimiento", "inmobiliario")
+        src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas", "ajustes_dia.py"), encoding="utf-8").read()
+        assert 'os.environ.get("CN_FUENTES_V2") == "1"' in src
+    finally:
+        A._dominios_propios = viejo
+    return "fuentes v2: Google con medio real, filtro de desconocidos, tope 3 y reintentos"
+
+
+PRUEBAS.append(fuentes_v2_762)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
