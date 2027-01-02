@@ -1,6 +1,6 @@
 {
- "generado": "2027-01-01T12:35:06-03:00",
- "total": 225,
+ "generado": "2027-01-02T03:54:18-03:00",
+ "total": 229,
  "secciones": {
   "politica/chile": [
    [
@@ -36,11 +36,6 @@
    [
     "El Rancaguino (RSS)",
     "https://www.elrancaguino.cl/feed/",
-    "rss"
-   ],
-   [
-    "El Siglo (RSS)",
-    "https://www.elsiglo.cl/feed/",
     "rss"
    ],
    [
@@ -190,6 +185,16 @@
     "rss"
    ],
    [
+    "Fedefruta (RSS)",
+    "https://www.fedefruta.cl/feed/",
+    "rss"
+   ],
+   [
+    "Generadoras de Chile (RSS)",
+    "https://generadoras.cl/feed/",
+    "rss"
+   ],
+   [
     "Mining Technology (RSS)",
     "https://www.mining-technology.com/feed/",
     "rss"
@@ -329,6 +334,11 @@
    [
     "NYT Política (RSS, inglés)",
     "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml",
+    "rss"
+   ],
+   [
+    "Rfi.fr (RSS)",
+    "https://www.rfi.fr/rss",
     "rss"
    ],
    [
@@ -538,11 +548,6 @@
     "rss"
    ],
    [
-    "Google DeepMind (RSS, inglés)",
-    "https://deepmind.google/blog/rss.xml",
-    "rss"
-   ],
-   [
     "Hacker News portada (RSS oficial)",
     "https://news.ycombinator.com/rss",
     "rss"
@@ -699,11 +704,6 @@
    [
     "EarthSky (RSS)",
     "https://earthsky.org/feed/",
-    "rss"
-   ],
-   [
-    "ESO Blog (RSS)",
-    "https://www.eso.org/public/blog/feed/",
     "rss"
    ],
    [
@@ -866,6 +866,11 @@
    [
     "Formula1.com (RSS)",
     "https://www.formula1.com/content/fom-website/en/latest/all.xml",
+    "rss"
+   ],
+   [
+    "GDELT · Chile: deportes",
+    "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28f%C3%BAtbol+OR+tenis+OR+golf+OR+%22La+Roja%22+OR+campeonato%29&timespan=1d",
     "rss"
    ],
    [
@@ -1115,6 +1120,16 @@
     "rss"
    ],
    [
+    "Consejo de Políticas de Infraestructura (RSS)",
+    "https://www.infraestructurapublica.cl/feed/",
+    "rss"
+   ],
+   [
+    "Electromineria (RSS)",
+    "https://www.electromineria.cl/feed/",
+    "rss"
+   ],
+   [
     "Minería Chilena (RSS)",
     "https://www.mch.cl/feed/",
     "rss"
@@ -1155,26 +1170,27 @@
     "Chócale · Inmobiliarias (RSS)",
     "https://chocale.cl/temas/inmobiliarias/feed/",
     "rss"
+   ],
+   [
+    "Consejo de Políticas de Infraestructura (CPI) · prensa (RSS)",
+    "https://cpichile.org/feed/",
+    "rss"
    ]
   ]
  },
  "fallas": {
-  "https://www.elrancaguino.cl/feed/": 1,
-  "https://consejominero.cl/feed/": 1,
-  "https://www.aqua.cl/feed/": 1,
-  "https://splash247.com/feed/": 1,
-  "https://feeds.arstechnica.com/arstechnica/technology-lab": 1,
-  "https://deepmind.google/blog/rss.xml": 2,
-  "https://www.eso.org/public/blog/feed/": 2,
-  "https://www.almaobservatory.org/en/feed/": 1,
-  "https://www.almaobservatory.org/es/feed/": 1,
-  "https://www.nasaspaceflight.com/feed/": 1,
-  "https://www.anfp.cl/feed/": 1,
-  "https://www.racefans.net/feed/": 1,
-  "https://www.revistaei.cl/feed/": 1,
-  "https://www.mch.cl/feed/": 1,
-  "https://ecosistemastartup.com/feed/": 1,
-  "https://ecosistemastartup.com/category/startups-por-pais/startup-chile/feed/": 1
+  "https://feeds.arstechnica.com/arstechnica/technology-lab": 2,
+  "https://www.nature.com/nature.rss": 1,
+  "https://www.almaobservatory.org/en/feed/": 2,
+  "https://www.almaobservatory.org/es/feed/": 2,
+  "https://www.espn.com/espn/rss/soccer/news": 1,
+  "https://www.espn.com/espn/rss/nfl/news": 1,
+  "https://www.espn.com/espn/rss/mlb/news": 1,
+  "https://espndeportes.espn.com/espn/rss/news": 1,
+  "https://www.marcachile.cl/feed/": 1,
+  "https://www.fundacionimagendechile.cl/feed/": 1,
+  "https://www.cooperativa.cl/noticias/site/tax/port/all/rss_3___1.xml": 1,
+  "https://chocale.cl/temas/inmobiliarias/feed/": 1
  },
  "nota": "Fuentes verificadas desde GitHub (robots.txt, RSS válido y notas recientes). Las lee bajar.py."
 }
