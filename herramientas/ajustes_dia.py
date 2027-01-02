@@ -868,13 +868,24 @@ MEDIOS_CONOCIDOS_V2 = MEDIOS_CONOCIDOS | {
     "bnamericas.com", "mch.cl", "reporteminero.cl", "elpulso.cl", "fundssociety.com", "sabes.cl", "elsur.cl", "soychile.cl",
     "bcentral.cl", "cmfchile.cl", "hacienda.cl", "ine.gob.cl", "ine.cl", "senado.cl", "gob.cl", "minvu.gob.cl", "minvu.cl", "cchc.cl",
     "corfo.cl", "sii.cl", "prochile.gob.cl", "sernac.cl", "dipres.gob.cl", "cochilco.cl", "bolsadesantiago.com", "fne.gob.cl",
-    "economia.gob.cl", "sofofa.cl", "cnc.cl", "cpc.cl", "imf.org", "worldbank.org", "cepal.org", "oecd.org"}
+    "economia.gob.cl", "sofofa.cl", "cnc.cl", "cpc.cl", "imf.org", "worldbank.org", "cepal.org", "oecd.org",
+    # regionales de Chile y medios extranjeros serios que la prueba del 02-01 encontró con la misma noticia (regla 762)
+    "diarioeldia.cl", "araucanianoticias.cl", "elheraldoaustral.cl", "australtemuco.cl", "australosorno.cl", "australvaldivia.cl",
+    "elllanquihue.cl", "estrellaconce.cl", "estrellaiquique.cl", "estrellaarica.cl", "mercuriovalpo.cl", "mercurioantofagasta.cl",
+    "diarioconcepcion.cl", "elrepuertero.cl", "laprensaaustral.cl", "elpinguino.com", "eldivisadero.cl", "diariolatribuna.cl",
+    "europapress.es", "yahoo.com", "telemundo.com", "radiomitre.com.ar", "valoraanalitik.com", "portafolio.co", "larepublica.co",
+    "elcolombiano.com", "eluniverso.com", "primicias.ec", "gestion.pe", "ambito.com", "iprofesional.com", "xataka.com",
+    "hipertextual.com", "genbeta.com", "tennisworldes.com", "diarioconstitucional.cl", "portalinnova.cl", "ex-ante.cl"}
 NOMBRES_CONOCIDOS_V2 = NOMBRES_CONOCIDOS | {
     "diario estrategia", "estrategia", "america economia", "el libero", "la segunda", "radio universidad de chile", "tvn", "mega",
     "24horas", "interferencia", "duna", "radio bio bio", "chocale", "emprendedores", "plataforma urbana", "portal inmobiliario",
     "archdaily", "bnamericas", "mch", "reporte minero", "el sur", "soychile", "banco central de chile", "cmf", "ministerio de hacienda",
     "ine", "senado", "gobierno de chile", "minvu", "camara chilena de la construccion", "corfo", "sii", "sernac", "cochilco",
-    "bolsa de santiago", "sofofa", "cepal", "fmi", "ocde", "banco mundial", "la tercera pulso", "pulso", "radio duna", "biobio chile"}
+    "bolsa de santiago", "sofofa", "cepal", "fmi", "ocde", "banco mundial", "la tercera pulso", "pulso", "radio duna", "biobio chile",
+    "diario el dia", "araucania noticias", "el heraldo austral", "el austral de temuco", "diario concepcion", "la prensa austral",
+    "el pinguino", "europa press", "yahoo noticias", "yahoo finanzas", "yahoo sports", "telemundo", "radio mitre", "valora analitik",
+    "portafolio", "la republica", "el colombiano", "el universo", "primicias", "gestion", "ambito", "xataka", "hipertextual",
+    "diario constitucional", "portal innova", "tennis world es"}
 
 
 def _confiable_v2(nombre, url, propios):
@@ -955,7 +966,9 @@ def _cruzar_v2(titulo, bajada, propio_dom, propio_nombre, res):
     for n in res:
         wr, wt = _palabras(n["titulo"]), _palabras(n["titulo"] + " " + n["resumen"])
         k = len(w & wr)
-        if k >= 3 and k / len(w) >= 0.5 and len(ws & wt) >= 3:
+        # regla 762: con 0,4 del título basta si además comparten 4 palabras clave con la bajada (la prueba del 02-01 mostró notas
+        # idénticas redactadas con otras palabras, por ejemplo 0,43 en «La Serena sumó 109 días de calor» con Diario El Día)
+        if k >= 3 and len(ws & wt) >= 3 and (k / len(w) >= 0.5 or (k / len(w) >= 0.4 and len(ws & wt) >= 4)):
             cand.append((k / len(w), n))
     cand.sort(key=lambda x: -x[0])
     out, vistos = [], {propio_dom, "nombre:" + _sin_tilde(propio_nombre.lower())}
@@ -1028,7 +1041,7 @@ def fuentes_buscadas_v2(h, hoy=None, pedir=None, tope=None, segundos=None, secs=
             res = buscar(url, lector)
             n_bruto = len(res)
             res = [n for n in res if not n["fecha"] or desde <= n["fecha"] <= hasta]
-            if os.environ.get("CN_DIAG") == "1":
+            if os.environ.get("CN_DIAG") == "1" and False:
                 w = _palabras(titulo)
                 mejor = max(((len(w & _palabras(n["titulo"])) / max(1, len(w)), n["fuente"], n["titulo"][:70],
                               _confiable_v2(n["fuente"], n.get("sitio") or n["url"], propios)) for n in res), default=None)
@@ -1044,7 +1057,7 @@ def fuentes_buscadas_v2(h, hoy=None, pedir=None, tope=None, segundos=None, secs=
                 break
         encontrados = encontrados[: max(0, FUENTES_MAX - 1 - ya)]
         if os.environ.get("CN_DIAG") == "1":
-            print(f"DIAG «{titulo[:70]}» q1=«{q1}» q2=«{q2}» → {len(encontrados)} · " + " | ".join(diag))
+            print(f"DIAG «{titulo[:60]}» → {len(encontrados)}: {', '.join(x[0] for x in encontrados)} · consultas {len(consultas)}")
         li = re.sub(r"<!--f2b\d?-->", "", li)
         if not encontrados:
             marca = "<!--f2b-->" if n_prev == 0 else f"<!--f2b{n_prev + 1}-->"
