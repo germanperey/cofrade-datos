@@ -262,8 +262,11 @@ def cambio_temporada(nombre, texto, texto_previo):
     """Regla 738 (01-01-2027): cuando la tabla del fútbol pasa a otra temporada (cambia su página de origen), la nueva parte
     con pocos datos. Eso no es contenido perdido: no se compara con hace 7 días.
     Regla 741 (01-01-2027): lo mismo con el gráfico del año por mes de los mercados: el 1 de enero parte el año nuevo (campo «anio»)
-    con uno o dos puntos por mercado."""
-    clave = {"liga-primera.json": "tabla_url", "mercados-mes.json": "anio"}.get(nombre)
+    con uno o dos puntos por mercado.
+    Regla 763 (02-01-2027): los contadores de gasto del mes (Exa, Tavily y Firecrawl) se reinician el día 1 (campo «mes»):
+    el 2 de enero el de Exa traía 5 datos contra 20 de diciembre y el Centinela lo acusó como contenido perdido."""
+    clave = {"liga-primera.json": "tabla_url", "mercados-mes.json": "anio", "exa-uso.json": "mes",
+             "exa-comunas.json": "mes", "buscadores-uso.json": "mes"}.get(nombre)
     if not clave:
         return False
     try:

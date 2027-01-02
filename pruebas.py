@@ -15333,6 +15333,28 @@ def fuentes_v2_762():
 PRUEBAS.append(fuentes_v2_762)
 
 
+def centinela_mes_nuevo_gasto_763():
+    """Regla 763: los contadores de gasto del mes se reinician el día 1; eso no es contenido perdido."""
+    import importlib.util, datetime as dt
+    sp = importlib.util.spec_from_file_location("centinela763", os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas", "centinela.py"))
+    C = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(C)
+    hoy = dt.date(2027, 1, 2)
+    cfg = ("exa-uso.json", "max", 3, False, "pulso.yml", "Cupo gratis de Exa (gasto del mes)")
+    dias = lambda n, m: {f"{m}-{i:02d}": 0.01 for i in range(1, n + 1)}
+    prev = json.dumps({"mes": "2026-12", "gasto": 1.2, "llamadas": 90, "dias": dias(20, "2026-12")})
+    hoyt = json.dumps({"mes": "2027-01", "gasto": 0.016, "llamadas": 4, "dias": {"2027-01-02": 0.016}})
+    r = C.evaluar(cfg, hoyt, prev, hoy)
+    assert r["estado"] == "OK", r
+    # dentro del mismo mes, achicarse sí se sigue acusando
+    mismo = json.dumps({"mes": "2027-01", "gasto": 0.1, "dias": dias(20, "2027-01")})
+    assert C.evaluar(cfg, hoyt, mismo, hoy)["estado"] == "ACHICADO"
+    return "gasto del mes: el reinicio del día 1 no se acusa como contenido perdido"
+
+
+PRUEBAS.append(centinela_mes_nuevo_gasto_763)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
