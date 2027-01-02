@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "4ecd84360b7a";
+const VERSION_SITIO = "e4d17effae37";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -9271,7 +9271,7 @@ function heroDia(d, { hoy, ultima, txtHero, piz }) {
 <div class="pd-cab"><p class="pd-dia"><b><span data-iso="${hoy}">${esc(pdDiaCorto(hoy))}</span></b>${c ? `<span class="pd-cl">${pdIcono(c.sim, c.viento)}<span>Santiago ${c.min}° a ${c.max}°</span></span>` : ""}</p>
 <div class="pd-icos"><button type="button" class="pd-ico" id="pdInfo" aria-label="Qué es Cofrade News y suscripción gratis" aria-expanded="false" aria-controls="pdPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.8" r="1.7" fill="currentColor"/><path d="M12 10.8v7.4" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></button>
 <button type="button" class="pd-ico pd-baja" id="pdBaja" aria-label="Instalar Cofrade News en este dispositivo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3.8v11" fill="none" stroke="#F2D58A" stroke-width="2.5" stroke-linecap="round"/><path d="M7 10.4l5 5 5-5" fill="none" stroke="#F2D58A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19.6h14" fill="none" stroke="#F2D58A" stroke-width="2.5" stroke-linecap="round"/></svg></button></div></div>
-<div class="pd-panel" id="pdPanel" hidden>${txtHero}<button type="button" class="pd-cerrar" id="pdCerrar">Cerrar</button></div>
+<div class="pd-panel" id="pdPanel" hidden><button type="button" class="pd-x" id="pdX" aria-label="Cerrar">✕</button>${txtHero}<button type="button" class="pd-cerrar" id="pdCerrar">Cerrar</button></div>
 <span class="kicker pd-kick">Lo que mueve la aguja hoy</span>
 <h1 class="pd-tit${largo}">${esc(t1)}</h1>
 ${resto.length ? `<ol class="pd-mas">${resto.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
@@ -9300,7 +9300,7 @@ background:radial-gradient(circle at 35% 30%,#1F4275,#0B1F3A 70%);box-shadow:0 6
 @media (prefers-reduced-motion:no-preference){.pd-baja{animation:pdLate 2.2s ease-in-out infinite}@keyframes pdLate{0%,100%{box-shadow:0 0 0 0 rgba(226,190,106,.6),0 6px 16px -8px rgba(11,31,58,.7)}50%{box-shadow:0 0 0 8px rgba(226,190,106,0),0 0 24px 6px rgba(226,190,106,.75)}}
 .pd-baja svg{animation:pdFlecha 2.2s ease-in-out infinite}@keyframes pdFlecha{50%{transform:translateY(2px)}}}
 .pd-panel{margin:0 0 20px;padding:18px 18px 12px;border-radius:18px;border:1.5px solid rgba(201,161,74,.6);background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
-.pd-panel[hidden]{display:none}.pd-panel h2{font:600 clamp(28px,4vw,40px)/1.05 var(--display);color:#FFFDF8;margin:10px 0 12px}.pd-panel h2 em{font-style:italic;color:var(--oro-l)}.pd-panel .lede{font-size:17px}.pd-panel .cnl{margin-top:14px}
+.pd-panel{position:relative}.pd-panel[hidden]{display:none}.pd-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(201,161,74,.6);background:transparent;color:inherit;font:700 18px/1 var(--sans);cursor:pointer;display:grid;place-items:center}.pd-x:focus-visible{outline:3px solid #E2BE6A;outline-offset:2px}.pd-panel .kicker{padding-right:52px}.pd-panel h2{font:600 clamp(28px,4vw,40px)/1.05 var(--display);color:#FFFDF8;margin:10px 0 12px}.pd-panel h2 em{font-style:italic;color:var(--oro-l)}.pd-panel .lede{font-size:17px}.pd-panel .cnl{margin-top:14px}
 .pd-cerrar{border:0;background:none;padding:6px 0;min-height:44px;color:var(--oro-l);font:700 16px var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .pd-kick{display:inline-block;border-left:3px solid #C9A14A;padding-left:9px}
 .lujo h1.pd-tit{font-size:clamp(31px,4.6vw,54px);line-height:1.08;margin:10px 0 14px;max-width:none}.lujo h1.pd-tit.pd-largo{font-size:clamp(28px,4vw,48px)}
@@ -9325,10 +9325,12 @@ border-top:1px solid rgba(201,161,74,.4);transform:translateY(110%);transition:t
 @media print{.pd-sol,.pd-icos,.pd-fija,.pd-play{display:none}}`;
 
 const PORTADA_DIA_JS = `<script>(function(){var D=document,w=window,pan=D.getElementById('pdPanel'),bi=D.getElementById('pdInfo'),bb=D.getElementById('pdBaja'),pl=D.getElementById('pdPlay'),acc=D.getElementById('pdAcc'),fija=D.getElementById('pdFija');if(!pan||!bi)return;
-function abre(si){pan.hidden=!si;bi.setAttribute('aria-expanded',si?'true':'false');if(si){var e=pan.querySelector('input[type=email]');try{pan.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(x){}}}
-bi.addEventListener('click',function(){abre(pan.hidden)});D.getElementById('pdCerrar').addEventListener('click',function(){abre(false);bi.focus()});
+function abre(si){pan.hidden=!si;bi.setAttribute('aria-expanded',si?'true':'false');if(si){try{pan.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(x){}}}
+function cierra(){cerro=true;abre(false)}
+bi.addEventListener('click',function(){if(pan.hidden){cerro=false;abre(true)}else cierra()});D.getElementById('pdCerrar').addEventListener('click',function(){cierra();bi.focus()});D.getElementById('pdX').addEventListener('click',function(){cierra();bi.focus()});
 if(location.hash==='#cnLect'||location.hash==='#suscribir')abre(true);
-var nota=D.getElementById('cnLectNota');if(nota&&w.MutationObserver){var t0=nota.textContent;new MutationObserver(function(){if(nota.textContent!==t0)abre(true)}).observe(nota,{childList:true,subtree:true,characterData:true})}
+var nota=D.getElementById('cnLectNota'),cerro=false;if(nota&&w.MutationObserver){new MutationObserver(function(){if(!cerro&&pan.hidden&&/\b(ok|mal)\b/.test(nota.className))abre(true)}).observe(nota,{attributes:true,attributeFilter:['class']})}
+D.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pan.hidden){cierra();bi.focus()}});D.addEventListener('click',function(e){if(pan.hidden)return;var t=e.target;if(pan.contains(t)||bi.contains(t))return;cierra()},true);
 try{var inst=(w.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches))||navigator.standalone===true;var ya=null;try{ya=localStorage.getItem('cn-icono')}catch(e){}if(inst||ya)bb.hidden=true}catch(e){}
 bb.addEventListener('click',function(){var b=D.getElementById('instalar-b');if(b&&!b.hidden){b.click();return}var c=D.getElementById('instalar');if(c){try{c.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){location.hash='#instalar'}}});
 var au=null;function src(){var l=w.__lang||'es';return '/audio/'+pl.getAttribute('data-f')+(l&&l!=='es'?'-'+l:'')+'.mp3'}

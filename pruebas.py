@@ -1958,7 +1958,7 @@ def vigia_revisa_que_en_vivo_tenga_todas_las_cifras():
 
         def json(self):
             return self._j
-    respuestas = {"/": P(txt='<div class="g-fila"></div>' + vieja), "/edicion": P(302, hdr={"Location": "/edicion/" + V.ahora().date().isoformat()}),   # 19-11-2026: con fecha fija la prueba caducó y trabó la bajada de datos
+    respuestas = {"/": P(txt='<h1 class="pd-tit">x</h1>' + vieja), "/edicion": P(302, hdr={"Location": "/edicion/" + V.ahora().date().isoformat()}),   # 19-11-2026: con fecha fija la prueba caducó y trabó la bajada de datos
                   "/salud": P(j={"d1": True, "turnstile": True})}
     viejo_pedir = V.pedir
     try:
@@ -1968,7 +1968,7 @@ def vigia_revisa_que_en_vivo_tenga_todas_las_cifras():
         mal = [x for x in inf.revisiones if not x["ok"]]
         assert [x["nombre"] for x in mal] == ["«En vivo» de la portada con todos los indicadores"] and mal[0]["grave"], inf.revisiones
         assert mal[0]["detalle"] == "no se ven: Dólar observado, UTM", mal[0]
-        respuestas["/"] = P(txt='<div class="g-fila"></div>' + portada)
+        respuestas["/"] = P(txt='<h1 class="pd-tit">x</h1>' + portada)
         inf = V.Informe()
         V.revisar_sitio(inf)
         assert all(x["ok"] for x in inf.revisiones), inf.revisiones
@@ -15198,6 +15198,26 @@ def noticia_del_dia_traducida_757():
 
 
 PRUEBAS.append(noticia_del_dia_traducida_757)
+
+
+def panel_info_no_reabre_758():
+    """Regla 758: el panel de la «i» no se abre por la traducción y no se reabre tras cerrarlo."""
+    m = open("sitio/modulos/portada_dia.js", encoding="utf-8").read()
+    assert "attributeFilter:['class']" in m and "characterData:true" not in m, "solo la respuesta de la suscripción lo abre"
+    assert "if(!cerro&&pan.hidden&&" in m and "function cierra(){cerro=true;abre(false)}" in m
+    assert 'id="pdX" aria-label="Cerrar">✕</button>' in m and "e.key==='Escape'" in m and "if(pan.contains(t)||bi.contains(t))return;cierra()" in m
+
+
+PRUEBAS.append(panel_info_no_reabre_758)
+
+
+def vigia_portada_nueva_759():
+    """Regla 759: el vigía ya no pide la galería; pide la noticia del día (o la presentación) y «En vivo»."""
+    v = open("herramientas/vigia.py", encoding="utf-8").read()
+    assert 'class="g-fila"' not in v and "'class=\"pd-tit' in r.text" in v and '"<h1>Chile y el mundo" in r.text' in v and "'id=\"en-vivo\"' in r.text" in v
+
+
+PRUEBAS.append(vigia_portada_nueva_759)
 
 if __name__ == "__main__":
     malas = 0

@@ -119,8 +119,11 @@ def revisar_sitio(inf):
     try:
         r = pedir(SITIO + "/")
         inf.ok("Portada responde", r.status_code == 200, f"HTTP {r.status_code}")
-        inf.ok("Portada completa (galería y «En vivo»)", 'class="g-fila"' in r.text and 'id="en-vivo"' in r.text,
-               "faltan la galería o el bloque «En vivo»")
+        # 02-01-2027 (regla 759): la galería «Así se ve por dentro» salió de la portada (regla 756); ahora se revisa la portada del día
+        # (noticia principal, regla 753) o, si la edición no trae «Lo que mueve la aguja», la presentación de siempre.
+        arriba = 'class="pd-tit' in r.text or "<h1>Chile y el mundo" in r.text
+        inf.ok("Portada completa (noticia del día y «En vivo»)", arriba and 'id="en-vivo"' in r.text,
+               "faltan la noticia del día o el bloque «En vivo»")
         f = faltan_en_portada(r.text) if r.status_code == 200 else list(VIVO_PORTADA)
         inf.ok("«En vivo» de la portada con todos los indicadores", not f, "no se ven: " + ", ".join(f))
     except requests.RequestException as ex:

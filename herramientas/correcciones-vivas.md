@@ -3615,3 +3615,11 @@ Prueba: sin_galeria_portada_756
 ## 757 · La noticia del día se traduce con las mismas frases del audio (02-01-2027)
 Germán (09:35, con capturas en inglés, portugués, francés y alemán): «el texto de la noticia principal del día siempre se está manteniendo en español y no está cambiando al idioma correspondiente [...] Hay que corregirlo urgente». La traducción automática no alcanzaba a entregar esas frases largas. Ahora la noticia del día y las otras 2 se traducen con las frases del resumen en audio de ese idioma (campo «balas» de Cofrade-News-AAAA-MM-DD-resumen-<idioma>.json, rama audio), así el texto y la voz dicen lo mismo; si el archivo falta, queda la traducción automática. «Santiago 17° a 30°» y «más de N países» se traducen con reglas fijas. Caché nueva (en-portada-v4, tr-portada-v3).
 Prueba: noticia_del_dia_traducida_757
+
+## 758 · El panel de la «i» no se vuelve a abrir solo (02-01-2027)
+Germán (09:49): «cuando yo cambio de idioma [...] automáticamente se me abre la ventana de información para suscribirme [...] cuando yo voy a cerrar esa ventana [...] se cierra y automáticamente se vuelve a abrir [...] debiera cerrarme esa ventana y no volver a abrirse, salvo que uno vuelva a activarla apretando el icono de información». Causa: el panel se abría solo cada vez que cambiaba el texto de la nota de suscripción, y la traducción cambia ese texto. Ahora se abre solo únicamente cuando la suscripción responde (clase ok o mal), y nunca después de que el lector lo cerró. Se cierra con ✕ arriba a la derecha, con «Cerrar», con Escape o tocando fuera; vuelve a abrirse solo con la «i». Probado en los 5 idiomas.
+Prueba: panel_info_no_reabre_758
+
+## 759 · El vigía revisa la portada nueva, no la galería que salió (02-01-2027)
+Germán (09:54, con captura del Panel: «Vigía del sitio · 1 fallas: Portada completa (galería y «En vivo»)»): la regla 756 quitó la galería «Así se ve por dentro», pero el vigía seguía exigiéndola y dejó la luz en rojo sin que la portada tuviera nada malo. Ahora exige la noticia del día (o la presentación de siempre, si la edición no trae «Lo que mueve la aguja») y el bloque «En vivo». Lección: al quitar una sección, buscar en herramientas/, .github/ y pruebas.py todo lo que la vigila.
+Prueba: vigia_portada_nueva_759
