@@ -12173,13 +12173,13 @@ PRUEBAS.append(un_patrocinador_por_seccion_619)
 def brillo_diario_resumen_podcast_620():
     """Regla 620: «Resumen» y «Podcast» brillan hasta que el lector los toca una vez en el día (hora de Chile), cada uno por separado."""
     g = open("sitio/modulos/glow_dia.js", encoding="utf-8").read()
-    assert "@keyframes cnGlowDia" in g and "#cnMenu .cn-pod-btn.cn-glow-dia{animation:cnGlowDia" in g
+    assert "@keyframes cnGlowSec" in g and "#cnMenu .cn-glow-dia{animation:cnGlowSec" in g  # regla 751: ahora en secuencia
     assert "prefers-reduced-motion:reduce" in g and "timeZone:'America/Santiago'" in g
     assert "cn-visto-resumen" in g and "cn-visto-podcast" in g and "classList.contains('cn-res-btn')" in g and "aria-controls')==='cnPod'" in g
     assert "b.classList.remove('cn-glow-dia')},true);" in g, "se apaga al primer toque"
     w = open("sitio/worker.src.js", encoding="utf-8").read()
     assert "e.append(glx + GLOW_DIA + SUBIR_HTML" in w
-    assert "cnGlowDia" in open("sitio/worker.js", encoding="utf-8").read()
+    assert "cnGlowSec" in open("sitio/worker.js", encoding="utf-8").read()
 
 
 PRUEBAS.append(brillo_diario_resumen_podcast_620)
@@ -15090,6 +15090,19 @@ def guionista_frases_repetidas_749():
 
 
 PRUEBAS.append(guionista_frases_repetidas_749)
+
+
+def brillo_en_secuencia_y_volver_751():
+    """Regla 751: el brillo recorre Resumen, Escuchar y Podcast en secuencia con un reloj común, y «Volver al Índice» es más grande."""
+    g = open("sitio/modulos/glow_dia.js", encoding="utf-8").read()
+    assert "OFF={res:0,esc:1400,pod:2800}" in g and "P=4200" in g
+    assert "cn-visto-escuchar" in g and "!m.classList.contains('cn-radio-m')" in g, "Escuchar entra a la secuencia; Radios no"
+    assert "b.style.animationDelay=((OFF[t]-(now%P))/1000)" in g, "sincronía por reloj común"
+    js = open("sitio/modulos/radio_podcast.js", encoding="utf-8").read()
+    assert "#cnMenu .cn-pod-vol{display:inline-flex;align-items:center;min-height:44px" in js and "font:700 17px" in js
+
+
+PRUEBAS.append(brillo_en_secuencia_y_volver_751)
 
 if __name__ == "__main__":
     malas = 0

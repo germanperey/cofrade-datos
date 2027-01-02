@@ -37,6 +37,8 @@ st.textContent=
 +'#cnMenu .cn-pod-lista button.arr{transition:none}'
 +'#cnMenu .cn-pod-arr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}'
 +'#cnMenu .cn-pod-vol{border:0;background:none;padding:4px 0;color:#8A6416;font:600 13px var(--sans,system-ui,sans-serif);cursor:pointer;text-decoration:underline;text-underline-offset:3px}'
+/* Regla 751 (Germán, 02-01-2027): «Volver al Índice» más grande y legible */
++'#cnMenu .cn-pod-vol{display:inline-flex;align-items:center;min-height:44px;padding:6px 2px;color:#7A5610;font:700 17px/1.2 var(--sans,system-ui,sans-serif);text-decoration-thickness:2px;text-underline-offset:4px}html[data-theme="dark"] #cnMenu .cn-pod-vol{color:#E2BE6A}'
 +'#cnMenu .cn-pod-aire{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font:700 11px/1.4 var(--sans,system-ui,sans-serif);letter-spacing:.08em;border:1px solid rgba(201,161,74,.5);color:#8A6416}'
 +'#cnMenu .cn-pod-aire i{width:8px;height:8px;border-radius:50%;background:#B9B2A3}#cnMenu .cn-pod.on .cn-pod-aire{color:#B3261E;border-color:rgba(179,38,30,.45)}#cnMenu .cn-pod.on .cn-pod-aire i{background:#D93A2E;animation:cnPodLat 1.4s infinite}'
 +'@keyframes cnPodLat{50%{opacity:.35}}'
