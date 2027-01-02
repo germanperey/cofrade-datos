@@ -1,8 +1,8 @@
 {
- "generado": "2027-01-02T13:38:12Z",
- "estado": "a",
- "rojos": 0,
- "amarillos": 4,
+ "generado": "2027-01-02T13:45:21Z",
+ "estado": "r",
+ "rojos": 1,
+ "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -33,12 +33,12 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 07:19 · Cloudflare 08:59)."
+   "detalle": "10 de 10 vistas bien (GitHub 10:38 · Cloudflare 08:59)."
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "a",
-   "detalle": "Se están grabando las frases nuevas de hoy (fr: 1 · de: 1 con la voz del aparato mientras tanto). La próxima revisión lo confirma. · 🔧 En reparación automática desde las 09:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "estado": "r",
+   "detalle": "2 idiomas con la voz incompleta: fr: 1 frases con la voz del aparato en la lectura completa (ej.: L'état-major ukrainien a également fait état de 44 blessés ; Moscou a ) · de: 3 frases con la voz del aparato en la lectura completa (ej.: Kast im gleichen Zeitraum: 3 von 8 (38 Prozent seiner 8 Leitverspreche) · 🔧 En reparación automática desde las 09:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -77,12 +77,19 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "25 % del cupo gratis diario de lecturas (1.263.405 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 84 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "26 % del cupo gratis diario de lecturas (1.284.106 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 82 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
- "escalar": [],
+ "escalar": [
+  {
+   "luz": "Auditor de voces",
+   "estado": "r",
+   "detalle": "2 idiomas con la voz incompleta: fr: 1 frases con la voz del aparato en la lectura completa (ej.: L'état-major ukrainien a également fait état de 44 blessés ; Moscou a ) · de: 3 frases con la voz del aparato en la lectura completa (ej.: Kast im gleichen Zeitraum: 3 von 8 (38 Prozent seiner 8 Leitver",
+   "por": "siguió igual después de su reparación"
+  }
+ ],
  "reparando": [
   {
    "luz": "Vigía del sitio",
