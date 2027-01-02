@@ -1,7 +1,7 @@
 {
- "generado": "2027-01-02T15:55:23Z",
- "estado": "r",
- "rojos": 1,
+ "generado": "2027-01-02T16:00:28Z",
+ "estado": "a",
+ "rojos": 0,
  "amarillos": 3,
  "luces": [
   {
@@ -22,9 +22,8 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "r",
-   "detalle": "4 fallas: Edición 2027-01-02: se sirve la edición completa (no la liviana de respaldo). · 🔧 En reparación automática desde las 09:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "49 revisiones en verde (portada, edición, socios, mercados…)."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -77,19 +76,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "30 % del cupo gratis diario de lecturas (1.502.103 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 42 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "30 % del cupo gratis diario de lecturas (1.523.588 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 46 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Vigía del sitio en rojo",
-   "ok": true,
-   "hora": "2027-01-02T15:55:23Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
