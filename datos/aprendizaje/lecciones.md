@@ -79,6 +79,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Divide la anotación de frases por idioma o reduce la carga por ejecución para no superar el límite de tiempo fijado. (vigila: Auditor de audios) · desde 2027-01-02
+  Comprobación: Comprobar mediante un script de control que la acción 'Anotar las frases del lector (5 idiomas)' no supere los 45 minutos de ejecución.
 - REINCIDENCIA · Divide en lotes o aumenta el tiempo límite de ejecución en los pasos masivos de voz para evitar cancelaciones por tiempo agotado. (vigila: Auditor de voces) · desde 2027-01-02
   Comprobación: Monitorear en el flujo que el tiempo de ejecución de la anotación por idioma no sobrepase los 45 minutos.
 - REINCIDENCIA · Sube siempre la prueba nueva en el mismo envío que el código correspondiente tras correr todas las pruebas. (vigila: Centinela de contenidos) · desde 2027-01-01
@@ -161,5 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: voz_moneda_una_cifra_674
 - Un evaluador que avisa en falso enseña a ignorarlo: una sigla explicada («su sigla ISTA», «la consultora EY») o parte de un nombre («Mistral AI») no es defecto. Lo debió ver el evaluador nocturno de diálogos; el guionista usa ahora la misma vara. (vigila: Evaluador de diálogos) · desde 2026-12-29
   Comprobación: evaluador_siglas_explicadas_675
-- Una nota del glosario no se engancha a una palabra suelta con otro sentido (tranque, prospección, flotación, adenda): se usa la forma larga. Lo debió ver el Glosario diario al validar; ahora quita esas formas solo. (vigila: Glosario diario) · desde 2026-12-29
-  Comprobación: glosario_formas_seguras_676

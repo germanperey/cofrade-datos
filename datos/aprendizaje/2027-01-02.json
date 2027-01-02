@@ -2,19 +2,34 @@
  "evidencia": {
   "fecha": "2027-01-02",
   "commits_por_autor": {
-   "cofrade-datos": 23,
-   "reparador-cofrade": 43,
-   "Auditor visual Cofrade News": 9,
-   "Centinela Cofrade News": 12,
+   "Agente de gobierno": 1,
+   "reparador-cofrade": 55,
+   "Auditor visual Cofrade News": 14,
+   "cofrade-datos": 28,
+   "Centinela Cofrade News": 16,
+   "Tu comuna hoy Cofrade News": 1,
+   "Traducir Sé-tantos Cofrade News": 1,
+   "Traducir Tendencias Cofrade News": 1,
+   "Germán Perey": 3,
+   "Auditor de cierre Cofrade News": 1,
    "auditor-voces": 3,
    "vigia-cofrade": 3,
    "fuentes-cofrade": 1,
    "Respaldo Cofrade News": 1,
-   "Germán Perey": 1,
    "probar-idiomas": 1,
    "oido-diario": 1
   },
   "manuales": [
+   {
+    "hash": "fe8d3a52b",
+    "autor": "Germán Perey",
+    "asunto": "¡Sé-tantos! 2027-01-02"
+   },
+   {
+    "hash": "43985a3ec",
+    "autor": "Germán Perey",
+    "asunto": "Tendencias y Datos 2027-01-02"
+   },
    {
     "hash": "b9944482a",
     "autor": "Germán Perey",
@@ -25,69 +40,90 @@
   "reglas": [],
   "flujos": {
    "__total__": {
-    "corridas": 422,
+    "corridas": 533,
     "fallas": 0,
     "canceladas": 0,
     "ok": 0,
     "ultima_falla": ""
    },
    "Agente reparador del Semáforo": {
-    "corridas": 212,
+    "corridas": 266,
     "fallas": 0,
-    "canceladas": 9,
-    "ok": 44,
+    "canceladas": 10,
+    "ok": 56,
     "ultima_falla": ""
    },
    "Auditor de cierre del día": {
-    "corridas": 1,
+    "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 0,
+    "ok": 1,
     "ultima_falla": ""
    },
    "Alertas al celular": {
-    "corridas": 127,
+    "corridas": 157,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 127,
+    "ok": 157,
     "ultima_falla": ""
    },
-   "Revisión visual (5 idiomas)": {
-    "corridas": 12,
+   "Núcleo · sembrar copia privada": {
+    "corridas": 9,
     "fallas": 0,
-    "canceladas": 2,
+    "canceladas": 0,
     "ok": 9,
     "ultima_falla": ""
    },
-   "Centinela de contenidos": {
-    "corridas": 13,
+   "Datos oficiales del día": {
+    "corridas": 16,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 13,
+    "ok": 14,
     "ultima_falla": ""
    },
    "Voz neuronal": {
-    "corridas": 7,
+    "corridas": 9,
     "fallas": 1,
     "canceladas": 0,
-    "ok": 4,
+    "ok": 6,
     "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/53265113762"
    },
-   "Núcleo · sembrar copia privada": {
-    "corridas": 7,
+   "Naves del Estrecho": {
+    "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 7,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Centinela de contenidos": {
+    "corridas": 16,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 16,
+    "ultima_falla": ""
+   },
+   "Revisión visual (5 idiomas)": {
+    "corridas": 16,
+    "fallas": 0,
+    "canceladas": 2,
+    "ok": 14,
     "ultima_falla": ""
    },
    "Vuelos en vivo": {
-    "corridas": 12,
+    "corridas": 14,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 12,
+    "ok": 14,
     "ultima_falla": ""
    },
-   "Pulso del día": {
+   "Oído de radios": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Guardián de idiomas": {
     "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
@@ -95,17 +131,38 @@
     "ultima_falla": ""
    },
    "Repaso en vivo de la voz": {
-    "corridas": 6,
+    "corridas": 7,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 6,
+    "ok": 7,
     "ultima_falla": ""
    },
-   "Datos oficiales del día": {
-    "corridas": 11,
+   "Traducir Sé-tantos": {
+    "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 11,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Tu comuna hoy": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Traducir Tendencias": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Pulso del día": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
     "ultima_falla": ""
    },
    "Auditor de voces": {
@@ -129,13 +186,6 @@
     "ok": 3,
     "ultima_falla": ""
    },
-   "Guardián de idiomas": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
    "Triple respaldo": {
     "corridas": 1,
     "fallas": 0,
@@ -144,13 +194,6 @@
     "ultima_falla": ""
    },
    "Directorio de fuentes": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
-   "Oído de radios": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
@@ -228,7 +271,7 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 12,
+    "corridas_hoy": 16,
     "fallas_hoy": 0,
     "esperado": 3,
     "estado": "informe atrasado"
@@ -259,7 +302,7 @@
     "auditor": "Centinela de contenidos",
     "archivo": "centinela.json",
     "existe": true,
-    "informe_de": "2027-01-02T04:55-03",
+    "informe_de": "2027-01-02T06:25-03",
     "al_dia": true,
     "problemas": {
      "graves": 0,
@@ -269,7 +312,7 @@
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 13,
+    "corridas_hoy": 16,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -303,7 +346,7 @@
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 1,
+    "corridas_hoy": 2,
     "fallas_hoy": 0,
     "esperado": 6,
     "estado": "bien"
@@ -312,7 +355,7 @@
     "auditor": "Semáforo del Panel (Agente reparador)",
     "archivo": "semaforo.json",
     "existe": true,
-    "informe_de": "2027-01-02T08:15:34",
+    "informe_de": "2027-01-02T09:38:39",
     "al_dia": true,
     "problemas": {
      "rojos": 0,
@@ -328,6 +371,20 @@
    }
   ],
   "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2027-01-02T09:10:25Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2027-01-02T09:10:25Z"
+   },
    {
     "tipo": "relanzar",
     "flujo": "auditor-voces.yml",
@@ -349,67 +406,67 @@
     "flujo": "Voz neuronal",
     "hora": "2027-01-02T07:16:55Z",
     "url": "https://github.com/germanperey/cofrade-datos/actions/runs/53265113762",
-    "recuperado": false,
+    "recuperado": true,
     "causa": "tiempo agotado",
     "linea": "The action 'Anotar las frases del lector (5 idiomas)' has timed out after 50 minutes."
    }
   ]
  },
  "analisis": {
-  "resumen": "La jornada registró una falla en el flujo de Voz neuronal por exceder el límite de 50 minutos en la anotación de frases para 5 idiomas. La revisión visual presentó informes atrasados y revisiones pendientes debido a bloqueos 429 de Cloudflare y párrafos en español en la versión en inglés. Los demás sistemas de centinela, vigía e idiomas funcionaron con normalidad.",
+  "resumen": "El flujo de Voz neuronal presentó una falla por superar el límite de 50 minutos durante la anotación de frases en 5 idiomas, la cual fue recuperada. El Auditor de audios no registró corridas en la jornada y las revisiones visuales mantienen informes atrasados con problemas de caché y restricciones de tasa en Cloudflare. El Semáforo del Panel mantiene tres avisos amarillos que requirieron la intervención del Agente reparador.",
   "incidentes": [
    {
-    "que": "Falla del flujo Voz neuronal por tiempo agotado tras 50 minutos en el paso de anotar frases del lector en 5 idiomas.",
-    "causa_raiz": "El paso superó el tiempo máximo asignado de ejecución al procesar la carga completa de frases en cinco idiomas de forma continua.",
-    "por_que_no_se_vio": "El corte ocurrió directamente al expirar el temporizador del ejecutor de GitHub Actions sin alerta intermedia de rendimiento.",
-    "auditor": "Auditor de voces",
-    "leccion": "Divide en lotes o aumenta el tiempo límite de ejecución en los pasos masivos de voz para evitar cancelaciones por tiempo agotado.",
-    "verificacion": "Monitorear en el flujo que el tiempo de ejecución de la anotación por idioma no sobrepase los 45 minutos.",
+    "que": "Falla en flujo Voz neuronal por tiempo agotado de 50 minutos en la acción 'Anotar las frases del lector (5 idiomas)'",
+    "causa_raiz": "Carga excesiva de procesamiento al anotar frases para 5 idiomas de forma centralizada en un solo paso del flujo.",
+    "por_que_no_se_vio": "sin datos suficientes",
+    "auditor": "Auditor de audios",
+    "leccion": "Divide la anotación de frases por idioma o reduce la carga por ejecución para no superar el límite de tiempo fijado.",
+    "verificacion": "Comprobar mediante un script de control que la acción 'Anotar las frases del lector (5 idiomas)' no supere los 45 minutos de ejecución.",
     "reincide_de": "2026-12-18"
    }
   ],
   "auditores": [
    {
     "nombre": "Auditor de audios",
-    "nota": "mejorar",
-    "mejora": "Programar ejecuciones diarias para no quedar sin registro de corridas durante la jornada."
+    "nota": "falla",
+    "mejora": "Asegurar al menos una ejecución diaria para supervisar las emisiones de audio."
    },
    {
     "nombre": "Auditor de voces",
     "nota": "bien",
-    "mejora": "Mantener la respuesta operativa y las reparaciones automáticas ejecutadas en el día."
+    "mejora": "Mantener la corrección automática de voces sin generar errores."
    },
    {
     "nombre": "Revisión visual (GitHub)",
     "nota": "mejorar",
-    "mejora": "Sincronizar la generación de reportes para evitar el estado de informe atrasado."
+    "mejora": "Actualizar oportunamente los informes visuales para evitar el estado de informe atrasado."
    },
    {
     "nombre": "Revisión visual (tarea de Claude 01:29)",
-    "nota": "falla",
-    "mejora": "Gestionar la tasa de consultas frente a límites 429 de Cloudflare y resolver las revisiones pendientes en inglés."
+    "nota": "mejorar",
+    "mejora": "Manejar reintentos ante el límite 429 de Cloudflare y evitar la pérdida de caché."
    },
    {
     "nombre": "Centinela de contenidos",
     "nota": "bien",
-    "mejora": "Mantener el ritmo de revisión sin registrar problemas ni crónicos."
+    "mejora": "Mantener la supervisión continua del contenido sin alertas pendientes."
    },
    {
     "nombre": "Vigía del sitio",
     "nota": "bien",
-    "mejora": "Continuar con las comprobaciones periódicas sin reportes de fallas graves."
+    "mejora": "Continuar con las verificaciones periódicas de disponibilidad del sitio."
    },
    {
     "nombre": "Guardián de idiomas",
     "nota": "bien",
-    "mejora": "Mantener la supervisión diaria de las traducciones del sitio."
+    "mejora": "Mantener el monitoreo de traducciones e idiomas en cada edición."
    },
    {
     "nombre": "Semáforo del Panel (Agente reparador)",
     "nota": "mejorar",
-    "mejora": "Atender los 3 estados amarillos para evitar acumulación de alertas en el panel."
+    "mejora": "Despejar los 3 avisos amarillos pendientes para dejar el panel totalmente en verde."
    }
   ]
  },
- "motor": "Gemini gemini-flash-latest"
+ "motor": "Gemini gemini-3.6-flash"
 }

@@ -410,6 +410,15 @@
  {
   "fecha": "2027-01-02",
   "ultima": "2027-01-02",
+  "leccion": "Divide la anotación de frases por idioma o reduce la carga por ejecución para no superar el límite de tiempo fijado.",
+  "auditor": "Auditor de audios",
+  "verificacion": "Comprobar mediante un script de control que la acción 'Anotar las frases del lector (5 idiomas)' no supere los 45 minutos de ejecución.",
+  "reincide_de": "2026-12-18",
+  "veces": 1
+ },
+ {
+  "fecha": "2027-01-02",
+  "ultima": "2027-01-02",
   "leccion": "Divide en lotes o aumenta el tiempo límite de ejecución en los pasos masivos de voz para evitar cancelaciones por tiempo agotado.",
   "auditor": "Auditor de voces",
   "verificacion": "Monitorear en el flujo que el tiempo de ejecución de la anotación por idioma no sobrepase los 45 minutos.",
@@ -770,15 +779,6 @@
   "leccion": "Un evaluador que avisa en falso enseña a ignorarlo: una sigla explicada («su sigla ISTA», «la consultora EY») o parte de un nombre («Mistral AI») no es defecto. Lo debió ver el evaluador nocturno de diálogos; el guionista usa ahora la misma vara.",
   "auditor": "Evaluador de diálogos",
   "verificacion": "evaluador_siglas_explicadas_675",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-29",
-  "ultima": "2026-12-29",
-  "leccion": "Una nota del glosario no se engancha a una palabra suelta con otro sentido (tranque, prospección, flotación, adenda): se usa la forma larga. Lo debió ver el Glosario diario al validar; ahora quita esas formas solo.",
-  "auditor": "Glosario diario",
-  "verificacion": "glosario_formas_seguras_676",
   "reincide_de": "",
   "veces": 1
  }
