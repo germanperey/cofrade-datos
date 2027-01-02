@@ -14597,7 +14597,7 @@ def fuentes_buscadas_725():
     h3, c3 = A.fuentes_buscadas(h2, pedir=pedir)
     assert len(pedidas) == 2 and c3 == [] and h3 == h2, "no repite búsquedas el mismo día"
     assert A.fuentes_buscadas(h) == (h, []), "sin CN_BUSCAR_FUENTES=1 no sale a internet"
-    assert "h, c = fuentes_buscadas(h)" in open("herramientas/ajustes_dia.py", encoding="utf-8").read()
+    assert "else fuentes_buscadas)(h)" in open("herramientas/ajustes_dia.py", encoding="utf-8").read()   # regla 762: v1 queda de respaldo
     assert 'CN_BUSCAR_FUENTES: "1"' in open(".github/workflows/edicion-segura.yml", encoding="utf-8").read()
     assert A._nombre_lindo("sabes", "https://www.sabes.cl/x") == "Sabes.cl" and A._confiable("Cryptopolitan", "https://cryptopolitan.com/x", set()) is False
 
@@ -15323,6 +15323,8 @@ def fuentes_v2_762():
         assert A.SECS_PRIORIDAD == ("economia", "politica", "emprendimiento", "inmobiliario")
         src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas", "ajustes_dia.py"), encoding="utf-8").read()
         assert 'os.environ.get("CN_FUENTES_V2") == "1"' in src
+        wf = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".github", "workflows", "edicion-segura.yml"), encoding="utf-8").read()
+        assert 'CN_FUENTES_V2: "1"' in wf   # encendida tras la prueba gemela del 02-01
     finally:
         A._dominios_propios = viejo
     return "fuentes v2: Google con medio real, filtro de desconocidos, tope 3 y reintentos"
