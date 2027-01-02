@@ -97,6 +97,36 @@ async function portadaDia(ctx, env, fecha) {
   return d;
 }
 
+// Regla 757 (02-01-2027, Germán 09:35: «el texto de la noticia principal del día siempre se está manteniendo en español [...] corregirlo
+// urgente»): la noticia del día y las otras 2 se traducen con las mismas frases del resumen en audio de ese idioma (el «balas» de
+// Cofrade-News-AAAA-MM-DD-resumen-<idioma>.json, rama «audio»), así el texto y la voz dicen lo mismo. Si ese archivo no está, queda la
+// traducción automática de siempre. La temperatura y «más de N países» se traducen con reglas fijas (sin gastar IA).
+async function pdTraducciones(pd, l, ctx) {
+  if (!pd || !pd.fecha || !Array.isArray(pd.claves) || !pd.claves.length || !/^(en|pt|fr|de)$/.test(l)) return {};
+  const clave = new Request(`https://cache.cofrad.es/pd-balas-v1/${pd.fecha}/${l}`);
+  let balas = null;
+  try { const c = await caches.default.match(clave); if (c) balas = await c.json(); } catch { /* sigue */ }
+  if (!balas) {
+    const r = await fetch(`${AUDIO_REPO}/audio/Cofrade-News-${pd.fecha}-resumen-${l}.json`, { cf: { cacheTtl: 600 } }).catch(() => null);
+    const j = r && r.ok ? await r.json().catch(() => null) : null;
+    balas = j && j.tr && Array.isArray(j.tr.balas) ? j.tr.balas.map((x) => String(x || "").trim()) : [];
+    if (balas.length && ctx) ctx.waitUntil(caches.default.put(clave, new Response(JSON.stringify(balas), { headers: { "Cache-Control": "public, max-age=3600" } })));
+  }
+  const out = {};
+  pd.claves.forEach((es, i) => { if (balas[i] && balas[i].length > 10) out[es] = balas[i]; });
+  return out;
+}
+const PD_FIJO_L = { en: ["to", "more than {n} countries"], pt: ["a", "mais de {n} países"], fr: ["à", "plus de {n} pays"], de: ["bis", "mehr als {n} Ländern"] };
+function pdFijo(t, l) {
+  const L = PD_FIJO_L[l];
+  if (!L) return null;
+  let m = t.match(/^Santiago (-?\d+)° a (-?\d+)°$/);
+  if (m) return `Santiago ${m[1]}° ${L[0]} ${m[2]}°`;
+  m = t.match(/^más de (\d+) países$/);
+  if (m) return L[1].replace("{n}", m[1]);
+  return null;
+}
+
 function pdDiaCorto(iso) {
   return fechaLarga(iso).replace(/,/, "").replace(/ de \d{4}$/, "");
 }

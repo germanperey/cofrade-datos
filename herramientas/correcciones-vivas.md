@@ -3611,3 +3611,7 @@ Prueba: portada_traducida_755
 ## 756 · Fuera la galería «Así se ve por dentro» de la portada (02-01-2027)
 Germán (09:01): «saquémoslos del Home para que el lector entre finalmente a la edición del día, descubra cómo son los gráficos». Se quita la sección con las capturas de gráficos; las imágenes siguen guardadas por si se necesitan en otra parte.
 Prueba: sin_galeria_portada_756
+
+## 757 · La noticia del día se traduce con las mismas frases del audio (02-01-2027)
+Germán (09:35, con capturas en inglés, portugués, francés y alemán): «el texto de la noticia principal del día siempre se está manteniendo en español y no está cambiando al idioma correspondiente [...] Hay que corregirlo urgente». La traducción automática no alcanzaba a entregar esas frases largas. Ahora la noticia del día y las otras 2 se traducen con las frases del resumen en audio de ese idioma (campo «balas» de Cofrade-News-AAAA-MM-DD-resumen-<idioma>.json, rama audio), así el texto y la voz dicen lo mismo; si el archivo falta, queda la traducción automática. «Santiago 17° a 30°» y «más de N países» se traducen con reglas fijas. Caché nueva (en-portada-v4, tr-portada-v3).
+Prueba: noticia_del_dia_traducida_757

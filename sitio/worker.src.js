@@ -439,14 +439,17 @@ async function traducirIA(t, env, l = "en") {
 // 04-12-2026 (ajuste 62): también portugués, francés y alemán (/pt.json, /fr.json, /de.json); su memoria va en la tabla
 // «traducciones_l» de la misma base D1 (es, idioma, traducción), que se crea sola la primera vez.
 async function traduccionesPortada(env, ctx, l = "en") {
-  const { cuerpo, p, hero } = await cuerpoPortada(ctx, env);   // regla 755: también la portada de arriba (noticia del día, botones)
+  const { cuerpo, p, hero, pd } = await cuerpoPortada(ctx, env);   // regla 755: también la portada de arriba (noticia del día, botones)
   const cache = caches.default;
-  const clave = new Request("https://cache.cofrad.es/" + (l === "en" ? "en-portada-v3/" : `tr-portada-v2/${l}/`) + encodeURIComponent((p && p.generado) || "sin-pulso") + "/" + fechaChile());
+  const clave = new Request("https://cache.cofrad.es/" + (l === "en" ? "en-portada-v4/" : `tr-portada-v3/${l}/`) + encodeURIComponent((p && p.generado) || "sin-pulso") + "/" + fechaChile());
   const c = await cache.match(clave);
   if (c) return c.json();
   const res = {};
   const paraIA = [];
+  const pdTr = await pdTraducciones(pd, l, ctx).catch(() => ({}));   // regla 757: la noticia del día con la misma traducción del audio
   for (const t of textos((hero || "") + cuerpo, l)) {
+    const g = pdTr[t] || pdFijo(t, l);
+    if (g) { res[t] = g; continue; }
     const f = fijoL(t, l);
     if (f !== null) res[t] = f;
     else if (/[a-záéíóúñ]{2}/.test(t)) paraIA.push(t);   // cifras como «US$6,30» o siglas no se mandan a traducir
@@ -1998,7 +2001,7 @@ ${lista.length ? `<div class="archivo" id="archivoLista">${lista.map((f, i) => `
 <div class="tarjeta" id="publicite"><span class="kicker">Publicite aquí</span><p style="margin:8px 0 6px">Su marca cada mañana frente a lectores que deciden.</p>
 <div class="precio"><small style="font-size:15px;color:var(--gris)">desde</small> UF ${ufTxt(ufDesde(ausP))} <small style="font-size:15px;color:var(--gris)">al mes</small></div><div class="acciones" style="margin-top:14px"><a class="btn oro" href="/auspicia">Ver planes y audiencia</a><button type="button" class="btn linea pub-abrir" data-interes="Cofrade News" aria-haspopup="dialog">Quiero publicitar</button></div></div></div></section>
 ${INSTALAR_DLG}${INSTALAR_JS}${ALERTAS_JS}`;
-  return { cuerpo, p, hero };
+  return { cuerpo, p, hero, pd };
 }
 
 // 19-11-2026 · «Oído en la nube» (Germán, 18:18: «NO escuchó mi voz (debes repararlo URGENTE!!!!!)... Es de vital importancia que

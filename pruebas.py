@@ -15163,8 +15163,8 @@ def portada_traducida_755():
     """Regla 755: el diccionario de traducción incluye la portada de arriba y el audio sigue al idioma."""
     import json
     w = open("sitio/worker.src.js", encoding="utf-8").read()
-    assert "const { cuerpo, p, hero } = await cuerpoPortada(ctx, env);" in w and 'textos((hero || "") + cuerpo, l)' in w
-    assert '"en-portada-v3/"' in w and "tr-portada-v2/" in w, "caché nueva para no servir el diccionario viejo"
+    assert "const { cuerpo, p, hero, pd } = await cuerpoPortada(ctx, env);" in w and 'textos((hero || "") + cuerpo, l)' in w
+    assert '"en-portada-v4/"' in w and "tr-portada-v3/" in w, "caché nueva para no servir el diccionario viejo"
     assert '"Lo que mueve la aguja hoy": "What moves the needle today"' in w and '"Escúchalo en 2 minutos": "Listen in 2 minutes"' in w
     d = json.load(open("sitio/modulos/portada_idiomas.json", encoding="utf-8"))
     for l in ("pt", "fr", "de"):
@@ -15183,6 +15183,21 @@ def sin_galeria_portada_756():
 
 
 PRUEBAS.append(sin_galeria_portada_756)
+
+
+def noticia_del_dia_traducida_757():
+    """Regla 757: la noticia del día usa las frases traducidas del resumen en audio; clima y países con reglas fijas."""
+    import subprocess, json
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    m = open("sitio/modulos/portada_dia.js", encoding="utf-8").read()
+    assert "return { cuerpo, p, hero, pd };" in w and "const pdTr = await pdTraducciones(pd, l, ctx)" in w and "const g = pdTr[t] || pdFijo(t, l);" in w
+    assert "resumen-${l}.json" in m and "j.tr.balas" in m
+    f = m[m.index("const PD_FIJO_L"):m.index("function pdDiaCorto")]
+    out = subprocess.run(["node", "-e", f + "\nconsole.log(JSON.stringify([pdFijo('Santiago 17° a 30°','en'),pdFijo('Santiago -2° a 9°','de'),pdFijo('más de 40 países','fr'),pdFijo('otra cosa','en'),pdFijo('Santiago 17° a 30°','es')]))"], capture_output=True, text=True, timeout=20).stdout
+    assert json.loads(out) == ["Santiago 17° to 30°", "Santiago -2° bis 9°", "plus de 40 pays", None, None], out
+
+
+PRUEBAS.append(noticia_del_dia_traducida_757)
 
 if __name__ == "__main__":
     malas = 0
