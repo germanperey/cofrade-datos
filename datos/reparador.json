@@ -1,9 +1,9 @@
 {
- "generado": "2027-01-02T15:46:55Z",
+ "generado": "2027-01-02T15:55:23Z",
  "intentos": {
   "luz:Centinela": "2027-01-02T15:30:25Z",
   "luz:Revisión visual en 5 idiomas": "2027-01-02T10:10:51Z",
-  "luz:Vigía del sitio": "2027-01-02T12:55:24Z",
+  "luz:Vigía del sitio": "2027-01-02T15:55:23Z",
   "luz:Auditor de voces": "2027-01-02T15:00:30Z",
   "luz:Auditor de audios": "2027-01-02T11:55:23Z",
   "reloj:centinela.yml": "2026-12-19T00:20:00Z",
@@ -83,6 +83,13 @@
   "flujo:panoramas.yml": 52514379324
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Vigía del sitio en rojo",
+   "ok": true,
+   "hora": "2027-01-02T15:55:23Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
@@ -495,13 +502,6 @@
    "motivo": "Auditor de voces en rojo",
    "ok": true,
    "hora": "2026-12-31T13:00:46Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en amarillo",
-   "ok": true,
-   "hora": "2026-12-31T11:55:25Z"
   }
  ]
 }
