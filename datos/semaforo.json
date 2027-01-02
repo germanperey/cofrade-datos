@@ -1,7 +1,7 @@
 {
- "generado": "2027-01-02T11:55:23Z",
+ "generado": "2027-01-02T12:00:31Z",
  "estado": "r",
- "rojos": 2,
+ "rojos": 1,
  "amarillos": 4,
  "luces": [
   {
@@ -28,13 +28,13 @@
   {
    "nombre": "Idiomas (PT, FR, DE)",
    "estado": "a",
-   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 02-01-2027). 1416 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47, 12:47 o 15:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 02-01-2027). 336 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47, 12:47 o 15:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "reparando": false
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 07:19)."
+   "detalle": "10 de 10 vistas bien (GitHub 07:19 · Cloudflare 08:59)."
   },
   {
    "nombre": "Auditor de voces",
@@ -44,9 +44,8 @@
   },
   {
    "nombre": "Auditor de audios",
-   "estado": "r",
-   "detalle": "1 audios con problemas que no pudo reparar solo: radio-marchile.en: falta publicar marchile.en.mp3 y marchile.en.json · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (02-01-2027, 11:56 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -79,19 +78,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "15 % del cupo gratis diario de lecturas (754.645 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 45 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "16 % del cupo gratis diario de lecturas (775.939 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 61 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-audios.yml",
-   "motivo": "Auditor de audios en rojo",
-   "ok": true,
-   "hora": "2027-01-02T11:55:23Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
