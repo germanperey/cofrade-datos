@@ -1,13 +1,7 @@
 {
  "nota": "Sección «¡Sé-tantos! Felices y Plenos» (regla 641). La renueva cada mañana la tarea «¡Sé-tantos! · Cofrade News». Cada ficha: id, temas (panoramas, salud, comida, social, deporte, aprender, beneficios, seguridad, viajes = «Recorre Chile con Sé-tantos»), etiqueta, titulo, bajada, puntos (**negrita** permitida), fuentes [{n,u}], revisado, pub, vence, plazo (true si vence es un plazo real que se muestra) y boton opcional {t,u}. Se muestran 4 y «Ver (+)» suma 4.",
- "actualizado": "2027-01-01",
+ "actualizado": "2027-01-02",
  "esencial": [
-  {
-   "t": "Mayores de 65: hasta el 30 de junio para pedir la exención de contribuciones.",
-   "d": "Se hace una sola vez, gratis, en sii.cl o en una oficina del SII.",
-   "etq": "Plazo 30-06-2027",
-   "vence": "2027-06-30"
-  },
   {
    "t": "¿Postulaste al Subsidio Eléctrico? Paga o repacta la luz antes del 11 de enero.",
    "d": "Si no estás al día a esa fecha, pierdes el descuento de hasta $32.790.",
@@ -19,9 +13,123 @@
    "d": "100 % en línea, a tu ritmo, con certificado. Parte en enero.",
    "etq": "Postulas hasta el 15-01-2027",
    "vence": "2027-01-15"
+  },
+  {
+   "t": "Si ves humo o fuego en un cerro o pastizal, llama al 130 de CONAF.",
+   "d": "Y sal de casa apenas una Alerta SAE en tu celular diga «EVACUE». No vuelvas por tus cosas.",
+   "etq": "Temporada de incendios",
+   "vence": "2027-03-31"
   }
  ],
  "fichas": [
+  {
+   "id": "incendios-forestales-prepararse-evacuar-2027",
+   "temas": [
+    "seguridad",
+    "social"
+   ],
+   "etiqueta": "Seguridad · temporada de incendios",
+   "titulo": "Incendios forestales: prepárate y sal a tiempo",
+   "bajada": "Enero y febrero son los meses de mayor riesgo. Senapred explica qué hacer antes y cuándo salir de casa sin esperar.",
+   "puntos": [
+    "**Prepárate hoy:** conoce más de una salida desde tu casa, de día y de noche, y acuerda con tus vecinos cómo avisarse.",
+    "**Sal de inmediato** si te lo indican por altoparlante, los equipos municipales, la policía o una Alerta SAE en el celular que dice «EVACUE».",
+    "**Sal aunque nadie te avise** si ves humo denso que avanza, cenizas o brasas en techos y patios, o fuego cerca.",
+    "**Al salir:** zapatos cerrados, un paño húmedo en nariz y boca, y no vuelvas por tus cosas. La prioridad es la vida.",
+    "**Si ves fuego, llama:** CONAF 130, Bomberos 132, Carabineros 133. No supongas que otro ya llamó."
+   ],
+   "fuentes": [
+    {
+     "n": "Senapred, evacuación ante incendios forestales",
+     "u": "https://senapred.cl/evacuacion-ante-incendios-forestales"
+    },
+    {
+     "n": "Senapred, incendios forestales",
+     "u": "https://www.senapred.cl/incendios-forestales"
+    }
+   ],
+   "revisado": "2027-01-02",
+   "pub": "2027-01-02",
+   "vence": "2027-03-31",
+   "plazo": false,
+   "boton": {
+    "t": "Llamar a CONAF 130",
+    "u": "tel:130"
+   }
+  },
+  {
+   "id": "fiestas-costumbristas-ancud-2027",
+   "temas": [
+    "viajes",
+    "panoramas"
+   ],
+   "etiqueta": "Recorre Chile con Sé-tantos · Chiloé",
+   "titulo": "Ancud, en Chiloé: fiestas costumbristas con entrada gratis todo el verano",
+   "bajada": "La Municipalidad de Ancud armó un calendario de fiestas campesinas, música y cocina chilota de enero a marzo.",
+   "puntos": [
+    "**8 al 10 de enero:** Fiesta del Loco en Chepu y Festival Costumbrista de Manao.",
+    "**16 y 17 de enero:** Fiesta del Caldero en Pugueñún, Fiesta de la Esquila en Quilo y Mar Brava, y Festival de El Quilar.",
+    "**23 y 24 de enero:** festivales de Punta Chilen, Estero Chacao y Río Catruman. El **30 y 31**, Muestra Williche en el Parque Bellavista.",
+    "**La entrada es gratis.** Varias fiestas son en sectores rurales: revisa antes cómo llegar. Información de turismo: (65) 2487304.",
+    "La temporada cierra con la **Fiesta de la Chochoca** en Faro Corona, el 6 y 7 de marzo."
+   ],
+   "fuentes": [
+    {
+     "n": "Municipalidad de Ancud, calendario 2027",
+     "u": "https://www.ancud.cl/wp-content/uploads/2026/12/Costumbristas.pdf"
+    },
+    {
+     "n": "Fiestas Costumbristas, Ancud 2027",
+     "u": "https://www.fiestascostumbristas.cl/2026/12/28/fiestas-costumbristas-de-ancud-2027"
+    }
+   ],
+   "revisado": "2027-01-02",
+   "pub": "2027-01-02",
+   "vence": "2027-03-07",
+   "plazo": false,
+   "boton": {
+    "t": "Ver el calendario",
+    "u": "https://www.ancud.cl/wp-content/uploads/2026/12/Costumbristas.pdf"
+   }
+  },
+  {
+   "id": "teatro-aire-libre-rancagua-2027",
+   "temas": [
+    "panoramas",
+    "social"
+   ],
+   "etiqueta": "Panoramas · O'Higgins",
+   "titulo": "Rancagua: 21 noches de teatro al aire libre, con invitaciones gratis",
+   "bajada": "Del 4 al 24 de enero, comedias y dramas con actores conocidos, todas las noches a las 20:30.",
+   "puntos": [
+    "**La función del lunes 4 de enero es gratis**, con invitación. Es en avenida Einstein 290, Rancagua.",
+    "**Para las otras funciones** hay invitaciones gratis limitadas: se retiran a las 10:00 en la Terraza Viva del Teatro Regional Lucho Gatica (Millán 342) o a las 19:00 en su boletería.",
+    "**Máximo dos invitaciones por persona**, mostrando tu cédula, hasta agotar stock.",
+    "Entradas pagadas y consultas: teléfono 72 224 2604. Lleva abrigo, que de noche refresca."
+   ],
+   "fuentes": [
+    {
+     "n": "TVN, Festival de Teatro de Rancagua",
+     "u": "https://www.tvn.cl/hora-25/artes/festival-de-teatro-al-aire-libre-de-rancagua-anuncia-21-obras-para-enero"
+    },
+    {
+     "n": "El Rancagüino",
+     "u": "https://www.elrancaguino.cl/2026/12/30/teatro-al-aire-libre-vuelve-al-plaza-america-en-su-trigesima-primera-edicion"
+    },
+    {
+     "n": "Diario Rancagua",
+     "u": "https://diariorancagua.cl/rancagua-vivira-la-31a-edicion-del-festival-de-teatro-al-aire-libre-con-21-funciones-y-destacados-exponentes-de-la-escena-nacional"
+    }
+   ],
+   "revisado": "2027-01-02",
+   "pub": "2027-01-02",
+   "vence": "2027-01-24",
+   "plazo": false,
+   "boton": {
+    "t": "Llamar para entradas",
+    "u": "tel:722242604"
+   }
+  },
   {
    "id": "exencion-contribuciones-plazo-junio-2027",
    "temas": [
