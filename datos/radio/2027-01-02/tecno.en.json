@@ -1,0 +1,1007 @@
+{
+ "t": "Tech Ahead",
+ "k": "Technology, Trends and Innovation",
+ "h": "11:00",
+ "b": "Robots, chips and big tech, explained for everyone.",
+ "nucleo": "technology",
+ "g": [
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Hello, hello! This is Tech Ahead, on Radio Cofradía. I'm Lorenzo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "And I'm Paloma! Day two of 2027, and tech isn't giving us a break.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Not even on a long weekend! Did you leave your phone alone on New Year's?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "For a little while. Then I checked the news and couldn't stop.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "I get it! So what do we have?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Anthropic admits it sent Claude user data to an anti-fraud vendor. The United States brings in a law that shuts China even further out of advanced chips. Banks in Italy switch off online banking for fear of cyberattacks.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Anything closer to our wallets?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Snap pays 350 million dollars. Google raises Pixel prices. And the mobile carrier WOM finishes its 5G network in Ñuble, a farming region in southern Chile.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Let's go!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Let's start with privacy, because it touches everyone. Anthropic, the company behind the AI assistant Claude, posted in its help center that it mistakenly sent user information to Sift, a company it uses to detect fake accounts and fraud.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "What information, exactly?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The titles of conversations, projects and artifacts, which are the documents and pieces Claude creates. Also page addresses. And in some limited cases, the phone's location.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "What about the full conversations?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The company says full conversations were not shared. But titles can be sensitive. Claude usually writes them as short summaries, but sometimes they repeat your question word for word, and users can edit them.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So if you asked something very personal, the title might say so.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exactly. It's like the mail carrier not reading your letter, but reading what you wrote on the envelope.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Good comparison!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And since when?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "According to Anthropic, on Claude on the web and the desktop app it happened from June 2024 to December 2026, on all plans. On Claude Code on the web, January to May 2026. And on Claude Code inside the desktop app, January to December 2026.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And why do page addresses matter?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Because sometimes they carry text. If you opened Claude from a link with a question already filled in, that question was in the address. In the developer console, the address could include what you searched or the start of a shared prompt. Claude Duet also appears on the list, from September to December 2026.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And the location?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Only if you had given the Claude mobile app location permission, and only in versions released between September 2025 and July 2026.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "What about businesses using Claude through their own software?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The company says it didn't share titles from its developer interface, known as the API, or from the Amazon, Google or Microsoft clouds that also offer Claude.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And what happens to that data now?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Anthropic says Sift is working to delete it and has assured it doesn't use the titles to train its models. According to the site AI Affairs, engineering lead Rahul Patil apologized and admitted the company was too slow to communicate two privacy incidents disclosed the same week.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Two incidents?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "According to an analysis by the site The Edge, the second was an anti-fraud test in the desktop app, from December 15 to 27, that gathered device details from fewer than 10 percent of accounts using it. The company promised audits, privacy principles and more investment.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And how did the company put it?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Very directly. Its notice says Sift doesn't need all this data, and they shouldn't have sent it. The candor is welcome, even though the mistake ran for a long time.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Let's get practical. If I use Claude on my phone, what should I do?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Three simple things. Update the app, because the company says upcoming versions remove that code. Check which apps have location permission on your phone, and turn it off for those that don't need it. And be careful what you put in your conversation titles.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "That works for any app, not just this one.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Right. The golden rule: give every app only the permissions it truly needs.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "From privacy to geopolitics. In the United States, a law took effect that tightens China's access to the most advanced chips.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "How does a law take effect without a signature?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "According to Reuters, quoted by Yahoo Finance, President Donald Trump neither signed nor vetoed it before the January 1 deadline, so it became law. Congress passed it unanimously in December, after the scandal involving Nvidia, the big maker of AI chips.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And Trump was very critical. According to the Associated Press, on December 27 he called it ridiculous, but said he'd let it move forward.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Hadn't he said before that he would sign it?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "According to IFE Analytics, on December 24 he said he'd sign it, and on the 27th he changed course: no signature, no veto. And AP explains it's really three bills bundled together: the MATCH Act, the AI Overwatch Act and the Chip Security Act.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "What does it say, in plain words?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "According to CBS News, the Commerce Department must deny licenses to sell the most advanced AI processors to companies in China and other countries of concern, such as Belarus, Cuba, Iran, North Korea and Russia.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And the tracking part?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Within a year, data center chips and servers shipped abroad must include a way to verify they didn't end up where they shouldn't. It's like putting a tracker on a suitcase, so you know if someone rerouted it.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "What an idea!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And according to Reuters, the law also tightens sales of chipmaking equipment to China by US allies. So the impact reaches the whole sector, with companies like the chipmaker AMD, Broadcom and the Dutch firm ASML, which makes the machines that print chips.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And less advanced chips? Can those still be sold?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Yes, but with more oversight. According to IFE Analytics, to approve sales of lower-end chips to China, the government must notify Congress 15 days in advance. And AP adds that penalties for breaking the rules go up.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And what did China say?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Beijing warned it will take countermeasures and that the law will seriously undermine bilateral relations. According to IFE Analytics, China's Commerce Ministry announced measures without saying what they are.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And right on cue, China opened its first comprehensive AI law for public comment.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Yes, that one comes from the edition's Read more list. According to NPC Observer, the Standing Committee of the National People's Congress published the draft and takes comments until January 29. It requires AI to remain under human control at all times.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "How does this reach us in Chile?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Chips are in everything: the car, the phone, the fridge. When the world's two biggest economies fight over them, prices and delivery times can move.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And Chile in particular?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Chile already has 255 megawatts of data centers, according to the consultancy Colliers, so these rules matter because they decide which equipment can be sold, and to whom.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "There's a real debate here. Let's go with the two views.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Supporters of the law, which in Congress meant everyone, argue it's needed to stop chip smuggling and protect America's technological edge after the Nvidia scandal.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "On the other side is Beijing, which sees it as aggression that will damage relations. And in the US, Trump himself criticized it, though he let it pass. According to AP, his Commerce Secretary, Howard Lutnick, said the administration was already preparing its own chip-tracking rule.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "So almost nobody disputes the goal, but they do argue over who sets the rules, and how hard.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Let's go to Europe, with a story that sounds like a movie. In Italy, many banks switched off their websites and apps over the long weekend.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Switched off? Why?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "According to the Spanish tech site Xataka, for fear of cyberattacks. The IT provider Consorzio Servizi Bancari shut down online banking. And according to the Italian portal Italia Impresa, it affects more than 200 banks, including Banca Generali and Banco di Lucca e del Tirreno.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "For how long?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "From 6 p.m. on December 31 until 7 a.m. on Monday, January 4, Italian time. The same portal describes an alarming rise in cyberattacks.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Is there a number?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "The portal counts 1,422 cyberattacks in that period. It's not an official figure from the consortium, so we take it with care.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "It's like padlocking your shop for the weekend because there are burglars around. You lose sales, but you stay safe. And in 2027, a weekend with no online banking is almost like going back to the last century.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "The lesson for us is simple. Banks depend on tech providers, and if one goes down, many go down at once.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "And for you at home: always have a plan B. Some cash, a second card, and never give out your passwords over the phone, even if they tell you it's for security.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Now, social media. Snap, the owner of Snapchat, reached a settlement with several US states.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "How big is it?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "According to Engadget and the North Carolina Attorney General's office, the initial payment is 350 million dollars for the states involved, and it could rise to 500 million. North Carolina alone gets 16 million.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And what changes in the app?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Quite a lot. All teen accounts will be private by default. Adults will find it harder to find and contact them. And parents will get a notice when their teen adds an adult as a friend.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "That's really good!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "There will also be a default daily limit of 90 minutes, and parents will be able to block access at night or during school hours. Photos that may be inappropriate, sent to or by teens, will be blurred automatically.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Can the teen change their mind before sending?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Yes. According to the Attorney General, they'll have at least a minute to stop a flagged photo. Parents can block those photos completely. And Snap will offer round-the-clock help to police on emergency requests involving minors.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "And for parents in Chile?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "The settlement is with US states, and we don't know if the changes will reach Chile the same way. But it's a good reminder to review your kids' privacy settings with them, and to talk about who they chat with.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Talking works better than banning.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "From parents' wallets to everyone's. Google raised the prices of its Pixel 11 phones in the United States.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "By how much?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "According to The Verge, by up to 350 dollars. The 512-gigabyte Pixel 11 goes from 1,019 to 1,099 dollars. The hardest hit is the 1-terabyte Pixel 11 Pro, from 1,449 to 1,799.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exactly 350 more. And the base model?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "The 256-gigabyte one stays at 899 dollars, according to Notebookcheck. The 1-terabyte Pro Fold goes from 2,249 to 2,599.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And in between, the 512-gigabyte Pixel 11 Pro rises from 1,219 to 1,399, and the 1-terabyte Pro XL from 1,649 to 1,899.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And in other countries?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Notebookcheck says increases reach 29 percent in the US, the UK, Germany and Japan, four months after launch.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And why the hike?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Google didn't answer The Verge's question, so there's no official reason. We'd rather not guess.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "If you're thinking of buying a phone: launch prices aren't always the prices later on. If you're bringing one from abroad, compare calmly and don't rush.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "And we wrap up the main stories in Chile, with good news for the countryside. WOM completed its 5G project in the Ñuble Region.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "What exactly did it complete?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "According to the company, Chile's telecom regulator, known as Subtel, signed off on all 160 sites promised in the region. A site is a spot with antennas that provides signal around it.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And 5G, in plain words?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "It's the fifth generation of mobile internet. Think of roads: 4G is a two-lane road, and 5G is a multi-lane highway where more cars fit and move faster.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Love that one!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "According to the newspaper La Discusión, cited by the site Ñuble Conecta, the company estimates coverage of more than 5,163 square kilometers and 494 thousand people, from the coast to the foothills.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "But read the fine print. The same site says that doesn't guarantee 5G signal inside every home.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And there's an agreement with the town of Trehuaco. WOM will provide free internet to two primary schools, Mataco and Tauco, part of more than 200 schools the company connected in 2024.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "That really changes life in a rural school! Homework, videos, online classes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And a tip if you live there: a 5G-ready phone isn't enough. Your plan has to include it too. Ask your carrier before paying more.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Let's move to other tech stories, several from the edition's Read more list.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "First. Since January 1, New York's law known as the RAISE Act is in force, according to CNBC. It requires developers of the largest AI models, like OpenAI, Anthropic, Google and Meta, to report safety incidents within 72 hours. Illinois brought in similar rules.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Three days to tell what happened! And we were just talking about how slow warnings can be.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Second, and worrying. According to TMC Insight, in Lithuania attackers stole data on 2.9 million users of the state portal: names, birth dates and personal ID codes. Lithuania's digital solutions agency suspects automated AI tools were used.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "What should you do if your data gets stolen like that?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "The usual aftermath of a leak is fake emails or texts that use your real data to seem believable. If someone writes with your name and birth date asking for a password, be suspicious and call the official number yourself.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Third. The US Cybersecurity and Infrastructure Security Agency, known as CISA, ordered federal agencies to patch a flaw in the HaloPSA platform by January 3, because attackers are already exploiting it, according to The Hacker News.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Patch, for anyone wondering?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Install the fix the maker publishes. Like fixing the hole in the roof before it rains.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "And the fourth, back home. The security center of Maipú, a large Santiago district, cut the time to dispatch a municipal patrol car to an emergency from 9 minutes to 3, according to Portal Innova. It uses a computer-aided dispatch platform from the Chilean company SONDA.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Six minutes less can make all the difference!",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "And fifth, for next week. January 6 to 9 brings CES in Las Vegas, the world's biggest tech showcase, and Chile is going for the first time with its own pavilion and 12 startups, according to the Science Ministry.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And how does Chile rank in AI?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Pretty well. In the Latin American Artificial Intelligence Index, known as ILIA, 2026 edition, produced by the UN's Economic Commission for Latin America and Chile's National AI Center, Chile scored 71.4 points. First in the region for the fourth year, according to the newspaper Emol. Brazil follows with 68.4 and Uruguay with 67.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And networks?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "According to Subtel, quoted by Diario Financiero, by September 2026 there were 11.3 million 5G connections and 4.3 million fiber connections. And Colliers counts 255 megawatts of installed data center capacity.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Megawatts, so everyone follows?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "It's the electric power they can use, like the watts of a light bulb, but in the millions. That's why data center talk always comes with energy talk.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And one more figure from the edition: Subtel projects 2 billion dollars of telecom investment by 2036, with 8 to 12 thousand jobs.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "juego",
+   "t": "And it's numbers game time! Lorenzo, ready?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "juego",
+   "t": "Super ready! Fire away.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "juego",
+   "t": "How much does Snap pay in the initial settlement?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "juego",
+   "t": "350 million dollars! And it could rise to 500.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "juego",
+   "t": "How many 5G sites did Subtel sign off on in Ñuble?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "juego",
+   "t": "160.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "juego",
+   "t": "Until when are the Italian banks offline?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "juego",
+   "t": "Until 7 a.m. on Monday, January 4!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "juego",
+   "t": "Within how many hours must big AI labs in New York report incidents?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "juego",
+   "t": "72 hours.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "juego",
+   "t": "And down to how many minutes did Maipú cut its dispatch time?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "juego",
+   "t": "Three minutes! It used to be nine.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "juego",
+   "t": "Last one. How many points did Chile score in the Latin American AI index?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "juego",
+   "t": "71.4! First in the region.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "juego",
+   "t": "Flawless!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "And here's what's coming.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "This Sunday, January 3, CISA's deadline to patch HaloPSA expires. On Monday the 4th, at 7 a.m. in Italy, online banking comes back.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "January 6 to 9, CES in Las Vegas. And until January 29, China takes comments on its AI law.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "And in Anthropic's case, the company promised to audit what data it shares with other vendors. We'll follow the story.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Thanks for joining us on the first Saturday of the year. Guard your passwords and your permissions! And if you're in Las Vegas next week, stop by the Chilean pavilion.",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "Anthropic reconoce que envió datos de usuarios de Claude a un proveedor antifraude: títulos de conversaciones, direcciones de páginas y ubicación de dispositivos",
+   "Engadget y Xataka, 01-01-2027, en la edición de Cofrade News del 02-01-2027"
+  ],
+  [
+   "Anthropic envió sin intención títulos de chats, proyectos y artefactos a Sift, proveedor para detectar cuentas falsas y fraude; en casos limitados, ubicación móvil; Sift trabaja para borrar los datos",
+   "Centro de ayuda de Claude (Anthropic), artículo «Chat titles and location data erroneously shared with our fraud prevention provider», consultado el 02-01-2027"
+  ],
+  [
+   "Periodos: Claude web y Desktop, todos los planes, junio 2024 a diciembre 2026; Claude Code web, enero a mayo 2026; Claude Code en Desktop, enero a diciembre 2026; ubicación en apps publicadas entre septiembre 2025 y julio 2026; conversaciones completas no compartidas; Sift asegura que no usa los títulos para entrenar modelos",
+   "Midwest Business Now, 01-01-2027, citando a The Verge y el aviso de Anthropic"
+  ],
+  [
+   "No se compartieron títulos desde la API de Claude, Amazon Bedrock, Google Vertex AI ni Microsoft Foundry; Rahul Patil, líder de ingeniería, pidió disculpas y reconoció que fueron lentos en comunicar dos incidentes",
+   "AI Affairs, 01-01-2027"
+  ],
+  [
+   "Prueba antifraude en la app de escritorio del 15 al 27 de diciembre de 2026 con datos de menos del 10% de las cuentas que la usaban; auditorías, principios de privacidad y más inversión; las próximas actualizaciones de las apps móviles quitan el código",
+   "The Edge, 01-01-2027"
+  ],
+  [
+   "EE.UU. restringe el acceso de China a los chips de IA tras el escándalo de Nvidia",
+   "Yahoo Finanzas y Debate, 02-01-2027, en la edición de Cofrade News del 02-01-2027"
+  ],
+  [
+   "Trump no firmó ni vetó la ley antes del 1 de enero; el Congreso la aprobó por unanimidad en diciembre; seguimiento de chips; restricciones a equipos de aliados; puede afectar a AMD, Broadcom y ASML; Pekín advirtió contramedidas y que «socavará gravemente las relaciones bilaterales»",
+   "Reuters, vía Yahoo Finanzas, 02-01-2027"
+  ],
+  [
+   "Trump calificó de «ridícula» la ley pero la dejó avanzar; Lutnick dijo que el gobierno trabajaba en una regla propia de rastreo",
+   "AP, 27-12-2026"
+  ],
+  [
+   "La ley ordena negar licencias de procesadores avanzados de IA a China y países de riesgo (Bielorrusia, Cuba, Irán, Corea del Norte, Rusia); en un año, chips y servidores exportados deben incluir un mecanismo de verificación",
+   "CBS News, 30-12-2026"
+  ],
+  [
+   "El Ministerio de Comercio de China anunció contramedidas sin detallarlas",
+   "IFE Analytics, 01-01-2027"
+  ],
+  [
+   "China abre a consulta su primera ley integral de IA; comentarios hasta el 29 de enero; la IA siempre bajo control humano",
+   "NPC Observer, 31-12-2026, en «+ Leer más» de la edición del 02-01-2027"
+  ],
+  [
+   "Bancos de Italia apagan su web y sus apps hasta el lunes por temor a ciberataques; Consorzio Servizi Bancari cerró la banca en línea",
+   "Xataka, 02-01-2027, en la edición de Cofrade News del 02-01-2027"
+  ],
+  [
+   "Canales de internet cerrados desde las 18:00 del 31-12-2026 hasta las 7:00 del 04-01-2027; más de 200 bancos, entre ellos Banca Generali y Banco di Lucca e del Tirreno; aumento alarmante de ataques informáticos",
+   "Italia Impresa, 02-01-2027"
+  ],
+  [
+   "Snap pagará US$350 millones y reforzará la protección de adolescentes",
+   "Engadget, 01-01-2027, en la edición de Cofrade News del 02-01-2027"
+  ],
+  [
+   "Pago inicial de US$350 millones que puede subir a US$500 millones; US$16 millones para Carolina del Norte; cuentas de adolescentes privadas por defecto; aviso a padres; difuminado automático; límite diario de 90 minutos por defecto; bloqueo de noche o en horario escolar (fiscal general Jeff Jackson)",
+   "Engadget, 02-01-2027"
+  ],
+  [
+   "Google sube hasta US$350 los precios del Pixel 11; Pixel 11 de 512 GB de US$1.019 a US$1.099; Pro de 1 TB de US$1.449 a US$1.799; Pro Fold de 1 TB de US$2.249 a US$2.599; Google no respondió la consulta",
+   "The Verge, 01-01-2027"
+  ],
+  [
+   "Pixel 11 de 256 GB sin cambio en US$899; alzas de hasta 29% en EE.UU., Reino Unido, Alemania y Japón, cuatro meses después del lanzamiento",
+   "Notebookcheck, 01-01-2027"
+  ],
+  [
+   "WOM completa su proyecto 5G en Ñuble: 160 sitios recepcionados por Subtel; convenio con Trehuaco para internet gratuito en las escuelas Mataco y Tauco, parte de más de 200 escuelas conectadas en 2024",
+   "WOM, 28-12-2026; Tour Innovación y Portal Innova, 01-01-2027, en la edición de Cofrade News del 02-01-2027"
+  ],
+  [
+   "Alcance estimado de más de 5.163 km² y 494 mil personas; no garantiza señal 5G en interiores",
+   "La Discusión, vía Ñuble Conecta, 30-12-2026"
+  ],
+  [
+   "Ley RAISE de Nueva York desde el 1 de enero: incidentes de seguridad en 72 horas; Illinois con normas similares",
+   "CNBC, 01-01-2027, en «+ Leer más» de la edición del 02-01-2027"
+  ],
+  [
+   "Roban datos de 2,9 millones de usuarios del portal estatal de Lituania; sospecha de herramientas automatizadas de IA",
+   "TMC Insight, 02-01-2027, en «+ Leer más» de la edición del 02-01-2027"
+  ],
+  [
+   "CISA ordena parchar HaloPSA antes del 3 de enero por ataques activos",
+   "The Hacker News, 01-01-2027, en «+ Leer más» de la edición del 02-01-2027"
+  ],
+  [
+   "Maipú reduce de 9 a 3 minutos el tiempo mediano de despacho de móviles con la plataforma CAD de SONDA",
+   "Portal Innova, 02-01-2027, en «+ Leer más» de la edición del 02-01-2027"
+  ],
+  [
+   "CES 2027 del 6 al 9 de enero en Las Vegas; primer pabellón de Chile con 12 startups",
+   "Corfo, 26-11-2026; ENTER.CO, 31-12-2026"
+  ],
+  [
+   "Índice ILIA 2026: Chile 71,4 puntos, 1.º de la región por cuarto año; Brasil 68,4; Uruguay 67,0",
+   "Emol (CEPAL/CENIA), 20-10-2026, en la edición de Cofrade News del 02-01-2027"
+  ],
+  [
+   "11,3 millones de conexiones 5G y 4,3 millones de fibra óptica (septiembre 2026); 255 MW de centros de datos; inversión en telecomunicaciones de US$2.000 millones hacia 2036 con 8.000 a 12.000 empleos",
+   "Subtel y Colliers, vía Diario Financiero, 07-10 y 11-12-2026, en la edición de Cofrade News del 02-01-2027"
+  ],
+  [
+   "Direcciones de páginas con preguntas ya escritas; en Claude Console podían incluir texto de búsqueda, filtros o el inicio de una instrucción de Playground compartida; Claude Duet afectado de septiembre a diciembre de 2026",
+   "Midwest Business Now y AI Affairs, 01-01-2027"
+  ],
+  [
+   "Trump dijo el 24-12 que firmaría y el 27-12 que no firmaría ni vetaría; ventas de chips de menor gama a China requieren aviso de 15 días al Congreso",
+   "IFE Analytics, 01-01-2027"
+  ],
+  [
+   "Paquete de tres medidas: MATCH Act, AI Overwatch Act y Chip Security Act; aumenta las sanciones por violar los controles",
+   "AP, 27 y 28-12-2026"
+  ],
+  [
+   "1.422 ataques informáticos registrados en el periodo (cifra del portal)",
+   "Italia Impresa, 02-01-2027"
+  ],
+  [
+   "Al menos un minuto para detener una foto marcada; los padres pueden bloquear esas fotos; asistencia 24 horas a la policía en pedidos de emergencia con menores",
+   "Engadget, 02-01-2027, citando a la fiscalía de Carolina del Norte"
+  ],
+  [
+   "Pixel 11 Pro de 512 GB de US$1.219 a US$1.399; Pro XL de 1 TB de US$1.649 a US$1.899",
+   "The Verge, 01-01-2027"
+  ],
+  [
+   "«Sift doesn't need all this data, and we shouldn't have sent it»",
+   "Centro de ayuda de Claude (Anthropic), consultado el 02-01-2027"
+  ]
+ ]
+}
