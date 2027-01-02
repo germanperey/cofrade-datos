@@ -12176,7 +12176,7 @@ def brillo_diario_resumen_podcast_620():
     assert "@keyframes cnGlowSec" in g and "#cnMenu .cn-glow-dia{animation:cnGlowSec" in g  # regla 751: ahora en secuencia
     assert "prefers-reduced-motion:reduce" in g and "timeZone:'America/Santiago'" in g
     assert "cn-visto-resumen" in g and "cn-visto-podcast" in g and "classList.contains('cn-res-btn')" in g and "aria-controls')==='cnPod'" in g
-    assert "b.classList.remove('cn-glow-dia')},true);" in g, "se apaga al primer toque"
+    assert "pone(K[t],hoy());" in g and "cn-glow-visto" in g, "al tocarlo queda marcado por el día (regla 754: plateado, no apagado)"
     w = open("sitio/worker.src.js", encoding="utf-8").read()
     assert "e.append(glx + GLOW_DIA + SUBIR_HTML" in w
     assert "cnGlowSec" in open("sitio/worker.js", encoding="utf-8").read()
@@ -15119,6 +15119,44 @@ def portada_amanecer_752():
 
 
 PRUEBAS.append(portada_amanecer_752)
+
+
+def portada_b2_pro_753():
+    """Regla 753: portada con la noticia del día, íconos «i» y descarga, tiempo con ícono, botones juntos y barra fija."""
+    m = open("sitio/modulos/portada_dia.js", encoding="utf-8").read()
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "/*__PORTADA_DIA__*/" in w and "const pd = ultima ? await portadaDia(ctx, env, ultima)" in w and ": heroViejo;" in w, "con respaldo a la portada anterior"
+    assert 'stroke="#F2D58A"' in m and m.count('stroke="#F2D58A"') == 3, "la flecha de descarga lleva su color dibujado"
+    assert "Escúchalo en 2 minutos" in m and "Escúchalo en 1 minuto" not in m
+    assert all(k in m for k in ("tormenta", "granizo", "nieve", "lluvia", "niebla", "viento", "solnube", "nube", "sol:")), "íconos del tiempo"
+    assert "font:500 16.5px/1.35" in m, "fecha y temperatura un poco más grandes"
+    assert ".pd-icos{position:absolute;top:26px;right:16px" in m, "en computador, íconos arriba a la derecha"
+    assert "HAVING COUNT(DISTINCT visitante) >= 5" in m and "Math.floor(d.paises / 10) * 10" in m, "países sin exagerar"
+    assert "getElementById('instalar-b')" in m and "pd-fija-on" in m
+    # la lectura de «Lo que mueve la aguja»
+    import subprocess, json
+    js = m[m.index("function pdClaves"):m.index("function pdClima")]
+    html = "<h2>Lo que mueve la aguja hoy</h2>\n<p>1. Primera noticia importante del día.</p>\n<p>2. Segunda noticia importante.</p>\n<p>3. Tercera noticia del día de hoy.</p>\n<h2>1. Economía</h2><p>1. No cuenta esta.</p>"
+    out = subprocess.run(["node", "-e", js + "\nconsole.log(JSON.stringify(pdClaves(" + json.dumps(html) + ")))"], capture_output=True, text=True, timeout=20).stdout
+    assert json.loads(out) == ["Primera noticia importante del día.", "Segunda noticia importante.", "Tercera noticia del día de hoy."], out
+    t = m[m.index("function pdTipo"):m.index("function pdIcono")]
+    casos = {"clearsky": "sol", "fair": "solnube", "partlycloudy": "solnube", "cloudy": "nube", "fog": "niebla", "lightrain": "lluvia", "rainshowers": "lluvia", "heavysnow": "nieve", "sleet": "granizo", "rainandthunder": "tormenta"}
+    out = subprocess.run(["node", "-e", t + "\nconsole.log(JSON.stringify(" + json.dumps(list(casos)) + ".map(s=>pdTipo(s,2)[0]).concat([pdTipo('clearsky',12)[0]])))"], capture_output=True, text=True, timeout=20).stdout
+    assert json.loads(out) == list(casos.values()) + ["viento"], out
+
+
+PRUEBAS.append(portada_b2_pro_753)
+
+def glow_visto_plateado_754():
+    """Regla 754: el botón ya abierto hoy sigue en la secuencia con un brillo plateado más tenue, sincronizado."""
+    g = open("sitio/modulos/glow_dia.js", encoding="utf-8").read()
+    assert "@keyframes cnGlowSecGris" in g and "#cnMenu .cn-glow-dia.cn-glow-visto{animation-name:cnGlowSecGris" in g
+    assert "var on=true,visto=lee(K[t])===h;b.classList.toggle('cn-glow-visto',visto)" in g, "ya no se apaga"
+    assert "b.classList.remove('cn-glow-dia')" not in g
+    assert g.count("b.style.animationDelay=((OFF[t]-(now%P))/1000)") == 2, "al volverse plateado se resincroniza"
+
+
+PRUEBAS.append(glow_visto_plateado_754)
 
 if __name__ == "__main__":
     malas = 0

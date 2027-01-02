@@ -142,6 +142,7 @@ for k, v in {
     "/*__COMUNAS__*/": leer("modulos", "comunas.js").replace("__TCM_COMUNAS__", leer("modulos", "comunas_cl.json").strip()),   # 20-12-2026 (regla 434): «Tu comuna hoy»
     "/*__VISITANTES__*/": leer("modulos", "visitantes.js"),   # 25-12-2026 (regla 588): «Chile hoy para visitantes» por idioma y ciudad (VIS_ACTIVO hasta aprobar la demo)
     "/*__GLOSARIO__*/": leer("modulos", "glosario.js"),
+    "/*__PORTADA_DIA__*/": leer("modulos", "portada_dia.js"),   # 02-01-2027: portada «B2 Pro» con la noticia del día
     "/*__GLOW_DIA__*/": leer("modulos", "glow_dia.js"),   # 27-12-2026 (regla 620): brillo diario en «Resumen» y «Podcast»   # 27-12-2026 (regla 618): notas explicativas de conceptos difíciles
     "/*__TENDENCIAS__*/": leer("modulos", "tendencias.js"),   # 24-12-2026: piloto «Tendencias y Datos» (TDD_ON hasta aprobar la demo)
     "/*__SETANTOS__*/": leer("modulos", "setantos.js"),   # 27-12-2026 (regla 641): «¡Sé-tantos! Felices y Plenos»
