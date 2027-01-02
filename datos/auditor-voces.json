@@ -1,7 +1,7 @@
 {
  "fecha": "2027-01-02",
- "generado": "2027-01-02T15:18:00Z",
- "ok": true,
+ "generado": "2027-01-02T15:43:28Z",
+ "ok": false,
  "grabacion": {
   "es": {
    "falla": "",
@@ -10,7 +10,7 @@
    "frases": 1168,
    "archivo": "es-280e952289.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.0,
+   "volumen_medio_db": -16.9,
    "cobertura": 1.0
   },
   "en": {
@@ -20,19 +20,18 @@
    "frases": 1179,
    "archivo": "en-9acd357e4f.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.4,
+   "volumen_medio_db": -15.9,
    "cobertura": 1.0
   },
   "pt": {
    "falla": "",
    "avisos": [],
-   "notas": [
-    "cobertura medida con la lectura completa: 849 frases grabadas y 0 con otra voz (regla 712)"
-   ],
+   "notas": [],
    "frases": 1176,
    "archivo": "pt-8b79058bc7.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.5
+   "volumen_medio_db": -16.1,
+   "cobertura": 1.0
   },
   "fr": {
    "falla": "",
@@ -41,7 +40,7 @@
    "frases": 1295,
    "archivo": "fr-be36a6341a.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.1,
+   "volumen_medio_db": -18.2,
    "cobertura": 1.0
   },
   "de": {
@@ -52,7 +51,13 @@
    "archivo": "de-eee27c7840.mp3",
    "muestra": 12,
    "volumen_medio_db": -17.6,
-   "cobertura": 1.0
+   "cobertura": 0.997,
+   "sin_grabar": [
+    "11, Meer und Gezeiten. Darin: Schiffe in der Magellanstraße.",
+    "Bitte lassen Sie mich diese Meldung noch zu Ende bringen; danach geht es weiter mit Schiffe in der Magellanstraße, der Rubrik, die Sie im Menü gewählt haben.",
+    "Meer und Gezeiten: Schiffe in der Magellanstraße.",
+    "Das war Schiffe in der Magellanstraße. Wenn Sie möchten, sagen Sie weiter, Inhalt oder wiederholen; sonst geht es weiter mit Erdbeben der letzten 24 Stunden."
+   ]
   }
  },
  "uso": {
@@ -65,7 +70,7 @@
     "indice": 1168,
     "grabadas": 841,
     "otra_voz": 0,
-    "segundos": 159
+    "segundos": 156
    }
   },
   "en": {
@@ -77,47 +82,51 @@
     "indice": 1179,
     "grabadas": 846,
     "otra_voz": 0,
-    "segundos": 160
+    "segundos": 159
    }
   },
   "pt": {
-   "falla": "",
+   "falla": "2 frases con la voz del aparato en la lectura completa (ej.: Dólar observado: 1.025,86 pesos chilenos, sobe 0,38 por cento (04/01/2)",
    "grabadas": 4,
    "voz_del_aparato": 0,
    "frases_indice": 1176,
    "lectura_completa": {
     "indice": 1176,
-    "grabadas": 849,
-    "otra_voz": 0,
-    "segundos": 160
+    "grabadas": 847,
+    "otra_voz": 2,
+    "segundos": 159
    }
   },
   "fr": {
-   "falla": "",
+   "falla": "1 frases con la voz del aparato en la lectura completa (ej.: Cargos: 2; Bacs: 3; Remorqueurs et soutien: 2.)",
    "grabadas": 4,
    "voz_del_aparato": 0,
    "frases_indice": 1295,
    "lectura_completa": {
     "indice": 1295,
-    "grabadas": 854,
-    "otra_voz": 0,
-    "segundos": 160
+    "grabadas": 853,
+    "otra_voz": 1,
+    "segundos": 157
    }
   },
   "de": {
-   "falla": "",
+   "falla": "1 frases con la voz del aparato en la lectura completa (ej.: Frachter: 2; Fähren: 3; Schlepper und Versorger: 2.)",
    "grabadas": 4,
    "voz_del_aparato": 0,
    "frases_indice": 1256,
    "lectura_completa": {
-    "indice": 1256,
-    "grabadas": 933,
-    "otra_voz": 0,
-    "segundos": 160
+    "indice": 1259,
+    "grabadas": 932,
+    "otra_voz": 1,
+    "segundos": 156
    }
   }
  },
- "fallas": [],
+ "fallas": [
+  "pt: 2 frases con la voz del aparato en la lectura completa (ej.: Dólar observado: 1.025,86 pesos chilenos, sobe 0,38 por cento (04/01/2)",
+  "fr: 1 frases con la voz del aparato en la lectura completa (ej.: Cargos: 2; Bacs: 3; Remorqueurs et soutien: 2.)",
+  "de: 1 frases con la voz del aparato en la lectura completa (ej.: Frachter: 2; Fähren: 3; Schlepper und Versorger: 2.)"
+ ],
  "reparados": [],
  "reparaciones": 1,
  "ultima_reparacion": "2027-01-02T11:40:51Z",
@@ -125,8 +134,8 @@
   "en",
   "fr"
  ],
- "avisos": [],
- "notas": [
-  "pt: cobertura medida con la lectura completa: 849 frases grabadas y 0 con otra voz (regla 712)"
- ]
+ "avisos": [
+  "la grabación sigue corriendo; la próxima vuelta la revisa"
+ ],
+ "notas": []
 }
