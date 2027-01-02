@@ -1,6 +1,6 @@
 {
  "fecha": "2027-01-02",
- "generado": "2027-01-02T14:04:24Z",
+ "generado": "2027-01-02T14:24:00Z",
  "ok": false,
  "grabacion": {
   "es": {
@@ -10,7 +10,7 @@
    "frases": 1168,
    "archivo": "es-095bcdec0f.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.7,
+   "volumen_medio_db": -17.1,
    "cobertura": 1.0
   },
   "en": {
@@ -34,16 +34,37 @@
    "cobertura": 1.0
   },
   "fr": {
-   "falla": "",
+   "falla": "solo 1064 de 1161 frases de hoy están grabadas (92 %): la edición cambió; sin la voz grabada: «Prévisions de croissance au Chili pour les 4 prochaines années.»",
    "avisos": [],
-   "notas": [],
+   "notas": [
+    "3 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
+   ],
    "frases": 1195,
    "archivo": "fr-6140fac6e9.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.2,
-   "cobertura": 0.999,
+   "volumen_medio_db": -17.8,
+   "cobertura": 0.916,
    "sin_grabar": [
-    "11, Mer et marées."
+    "Prévisions de croissance au Chili pour les 4 prochaines années.",
+    "En résumé : Les institutions prévoient que l'économie chilienne croîtra de 2,7 pour cent en 2028 et de 2,3 pour cent en 2029, après 2,4 pour cent en 2027.",
+    "Pour 2030 et 2031, le FMI projette 2,3 pour cent pour les deux années.",
+    "L'inflation de 2028 tournerait autour de 2,9 pour cent, proche de l'objectif de 3 pour cent de la Banque Central.",
+    "Depuis le 16 décembre, le taux de politique monétaire est de 4,75 pour cent (la Banque Central l'a augmenté) ; les économistes interrogés avant ce changement prévoyaient 4,5 pour cent jusqu'en novembre 2028.",
+    "Foire d'entrepreneurs locaux dans le secteur poniente de Temuco, ouverte jusqu'au 3 janvier, dans le cadre du réseau de foires de Noël soutenues par la Municipalité de Temuco.",
+    "Bacs: 2.",
+    "Musée national d'histoire naturelle, musée, gratuit.",
+    "Musée national d'histoire naturelle dans le Parque Quinta Normal, en entrée gratuite depuis 2015.",
+    "Date : Toute l'année (attraction permanente).",
+    "Horaires : Du mardi au samedi de 10 h 00 à 17 h 30 ; dimanches et jours fériés de 11 h 00 à 17 h 30 (dernière entrée à 17 h 30).",
+    "Fermé le lundi.",
+    "Lieu : Quinta Normal, Santiago.",
+    "Adresse : Parque Quinta Normal, Santiago.",
+    "Tarif : Entrée gratuite (sans inscription ni réservation).",
+    "Cerro Santa Lucía, belvédère/patrimoine, gratuit.",
+    "Colline-parc patrimoniale (monument historique) au centre de Santiago, avec terrasses, jardins et chapelle.",
+    "Horaires : Visites guidées gratuites tous les dimanches à 10 h 00 (places limitées).",
+    "Lieu : Santiago Centro.",
+    "Adresse : Avenida Libertador Bernardo O'Higgins 451."
    ]
   },
   "de": {
@@ -53,21 +74,21 @@
    "frases": 1260,
    "archivo": "de-6820d20f0f.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.1,
+   "volumen_medio_db": -17.8,
    "cobertura": 1.0
   }
  },
  "uso": {
   "es": {
-   "falla": "50 frases con la voz del aparato en la lectura completa (ej.: Hoy no hay escalas de cruceros ni naves informadas en las fuentes públ)",
+   "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
    "frases_indice": 1168,
    "lectura_completa": {
     "indice": 1168,
-    "grabadas": 767,
-    "otra_voz": 50,
-    "segundos": 150
+    "grabadas": 841,
+    "otra_voz": 0,
+    "segundos": 159
    }
   },
   "en": {
@@ -79,7 +100,7 @@
     "indice": 1179,
     "grabadas": 846,
     "otra_voz": 0,
-    "segundos": 156
+    "segundos": 163
    }
   },
   "pt": {
@@ -91,19 +112,7 @@
     "indice": 1182,
     "grabadas": 849,
     "otra_voz": 0,
-    "segundos": 156
-   }
-  },
-  "fr": {
-   "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 1195,
-   "lectura_completa": {
-    "indice": 1195,
-    "grabadas": 854,
-    "otra_voz": 0,
-    "segundos": 156
+    "segundos": 163
    }
   },
   "de": {
@@ -115,12 +124,12 @@
     "indice": 1260,
     "grabadas": 933,
     "otra_voz": 0,
-    "segundos": 156
+    "segundos": 159
    }
   }
  },
  "fallas": [
-  "es: 50 frases con la voz del aparato en la lectura completa (ej.: Hoy no hay escalas de cruceros ni naves informadas en las fuentes públ)"
+  "fr: solo 1064 de 1161 frases de hoy están grabadas (92 %): la edición cambió; sin la voz grabada: «Prévisions de croissance au Chili pour les 4 prochaines années.»"
  ],
  "reparados": [],
  "reparaciones": 1,
@@ -132,5 +141,7 @@
  "avisos": [
   "la grabación sigue corriendo; la próxima vuelta la revisa"
  ],
- "notas": []
+ "notas": [
+  "fr: 3 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
+ ]
 }
