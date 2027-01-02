@@ -1,6 +1,6 @@
 {
  "fecha": "2027-01-02",
- "generado": "2027-01-02T13:38:15Z",
+ "generado": "2027-01-02T14:04:24Z",
  "ok": false,
  "grabacion": {
   "es": {
@@ -10,7 +10,7 @@
    "frases": 1168,
    "archivo": "es-095bcdec0f.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.9,
+   "volumen_medio_db": -17.7,
    "cobertura": 1.0
   },
   "en": {
@@ -20,7 +20,7 @@
    "frases": 1179,
    "archivo": "en-18981e1cd7.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.4,
+   "volumen_medio_db": -15.8,
    "cobertura": 1.0
   },
   "pt": {
@@ -30,48 +30,44 @@
    "frases": 1182,
    "archivo": "pt-b0fc129cef.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.0,
+   "volumen_medio_db": -16.3,
    "cobertura": 1.0
   },
   "fr": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1194,
-   "archivo": "fr-d8834121a8.mp3",
+   "frases": 1195,
+   "archivo": "fr-6140fac6e9.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.5,
+   "volumen_medio_db": -18.2,
    "cobertura": 0.999,
    "sin_grabar": [
-    "L'état-major ukrainien a également fait état de 44 blessés ; Moscou a accusé Kiev de plus de 4 000 violations, comme le rapporte EUR."
+    "11, Mer et marées."
    ]
   },
   "de": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1257,
-   "archivo": "de-8a3e631b84.mp3",
+   "frases": 1260,
+   "archivo": "de-6820d20f0f.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.4,
-   "cobertura": 0.998,
-   "sin_grabar": [
-    "Dollar (Referenzkurs): 1.025,86 chilenische Pesos, plus 0,38 Prozent (04.01.2027).",
-    "Euro: 1.087,41 chilenische Pesos, plus 0,05 Prozent (04.01.2027)."
-   ]
+   "volumen_medio_db": -18.1,
+   "cobertura": 1.0
   }
  },
  "uso": {
   "es": {
-   "falla": "",
+   "falla": "50 frases con la voz del aparato en la lectura completa (ej.: Hoy no hay escalas de cruceros ni naves informadas en las fuentes públ)",
    "grabadas": 4,
    "voz_del_aparato": 0,
    "frases_indice": 1168,
    "lectura_completa": {
     "indice": 1168,
-    "grabadas": 841,
-    "otra_voz": 0,
-    "segundos": 153
+    "grabadas": 767,
+    "otra_voz": 50,
+    "segundos": 150
    }
   },
   "en": {
@@ -83,7 +79,7 @@
     "indice": 1179,
     "grabadas": 846,
     "otra_voz": 0,
-    "segundos": 159
+    "segundos": 156
    }
   },
   "pt": {
@@ -95,37 +91,36 @@
     "indice": 1182,
     "grabadas": 849,
     "otra_voz": 0,
-    "segundos": 160
+    "segundos": 156
    }
   },
   "fr": {
-   "falla": "1 frases con la voz del aparato en la lectura completa (ej.: L'état-major ukrainien a également fait état de 44 blessés ; Moscou a )",
+   "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1194,
+   "frases_indice": 1195,
    "lectura_completa": {
-    "indice": 1194,
-    "grabadas": 853,
-    "otra_voz": 1,
+    "indice": 1195,
+    "grabadas": 854,
+    "otra_voz": 0,
     "segundos": 156
    }
   },
   "de": {
-   "falla": "3 frases con la voz del aparato en la lectura completa (ej.: Kast im gleichen Zeitraum: 3 von 8 (38 Prozent seiner 8 Leitverspreche)",
+   "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1257,
+   "frases_indice": 1260,
    "lectura_completa": {
-    "indice": 1257,
-    "grabadas": 930,
-    "otra_voz": 3,
-    "segundos": 159
+    "indice": 1260,
+    "grabadas": 933,
+    "otra_voz": 0,
+    "segundos": 156
    }
   }
  },
  "fallas": [
-  "fr: 1 frases con la voz del aparato en la lectura completa (ej.: L'état-major ukrainien a également fait état de 44 blessés ; Moscou a )",
-  "de: 3 frases con la voz del aparato en la lectura completa (ej.: Kast im gleichen Zeitraum: 3 von 8 (38 Prozent seiner 8 Leitverspreche)"
+  "es: 50 frases con la voz del aparato en la lectura completa (ej.: Hoy no hay escalas de cruceros ni naves informadas en las fuentes públ)"
  ],
  "reparados": [],
  "reparaciones": 1,
@@ -134,6 +129,8 @@
   "en",
   "fr"
  ],
- "avisos": [],
+ "avisos": [
+  "la grabación sigue corriendo; la próxima vuelta la revisa"
+ ],
  "notas": []
 }
