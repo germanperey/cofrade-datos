@@ -2,10 +2,10 @@
  "fecha": "2027-01-02",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: Cupo gratis de Exa (gasto del mes) (trae 2 datos y hace 7 días traía 20 (perdió más de la mitad))",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 106 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
  ],
- "generado": "2027-01-02T11:43-03:00",
+ "generado": "2027-01-02T12:25-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -277,10 +277,10 @@
    "dueno": "vuelos-vivo.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 2619 datos",
+   "detalle": "del 02-01 (0 d) · 2672 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 2619
+   "elementos": 2672
   },
   {
    "archivo": "ciencia-archivo.json",
@@ -604,10 +604,10 @@
    "dueno": "edicion-segura.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 47 datos",
+   "detalle": "del 02-01 (0 d) · 37 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 47
+   "elementos": 37
   },
   {
    "archivo": "busqueda.json",
@@ -636,8 +636,11 @@
    "lector": "Cupo gratis de Exa (gasto del mes)",
    "dueno": "pulso.yml",
    "grave": false,
-   "estado": "OK",
-   "detalle": "en pausa: Exa sigue sin saldo gratis en el mes nuevo (contestó 402), así que aún no hay gasto que anotar. No hay nada roto ni nada que pagar"
+   "estado": "ACHICADO",
+   "detalle": "trae 2 datos y hace 7 días traía 20 (perdió más de la mitad)",
+   "fecha": "2027-01-02",
+   "edad": 0,
+   "elementos": 2
   },
   {
    "archivo": "despliegue.json",
@@ -678,10 +681,10 @@
    "dueno": "auditor-voces.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 75 datos",
+   "detalle": "del 02-01 (0 d) · 57 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 75
+   "elementos": 57
   },
   {
    "archivo": "turistas-hoy.json",
@@ -700,10 +703,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 02-01 (0 d) · 61 datos",
+   "detalle": "del 02-01 (0 d) · 57 datos",
    "fecha": "2027-01-02",
    "edad": 0,
-   "elementos": 61
+   "elementos": 57
   },
   {
    "archivo": "reparador.json",
@@ -1176,11 +1179,9 @@
    "Sube siempre la prueba nueva de pruebas.py en el mismo envío que el código que prueba, tras correr las 308 pruebas completas."
   ],
   "sin_recuperar": [],
-  "voces": [
-   "fr: solo 1064 de 1161 frases de hoy están grabadas (92 %): la edición cambió; sin la voz grabada: «Prévisions de croissance au Chili pour les 4 prochaines"
-  ],
+  "voces": [],
   "memoria": 60
  },
  "graves": 0,
- "avisos": 0
+ "avisos": 1
 }
